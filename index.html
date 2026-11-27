@@ -1,0 +1,1120 @@
+<title>Decipher UF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Valborg i Uppsala, 2022. En person kom aldrig hem. En mordgåta från Decipher UF med förundersökningsprotokoll, obduktionsrapport, förhör, tipstelefon och ett förseglat facit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: filmisk helbildshero, sedan växling mellan svart och papper. Alla foton svartvita, rött är enda färgen (knappar, trådar, stämplar). Bred container 1360, 12 kolumner. */
+:root{
+  --black:#0C0B0B;
+  --black-2:#151313;
+  --line-d:rgba(255,255,255,.12);
+  --paper:#F2EFEA;
+  --paper-2:#FAF8F5;
+  --line-l:#D6D0C7;
+  --white:#F6F3EE;
+  --grey-d:#A39D96;
+  --grey-l:#615A53;
+  --red:#D11A2A;
+  --red-dark:#A51221;
+
+  --sans:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --fs-hero:clamp(46px,7.2vw,112px);
+  --fs-h2:clamp(32px,4.2vw,60px);
+  --fs-h3:clamp(20px,1.7vw,24px);
+  --fs-lead:clamp(18px,1.45vw,21px);
+  --fs-body:17px;
+  --fs-small:14px;
+
+  --wrap:1360px;
+  --gl:max(20px, env(safe-area-inset-left, 0px));
+  --gr:max(20px, env(safe-area-inset-right, 0px));
+  --gap:clamp(16px,2.2vw,32px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--sans);font-size:var(--fs-body);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-small);font-weight:500;letter-spacing:0;color:var(--grey-d)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.paper .eyebrow{color:var(--grey-l)}
+
+/* Knappar */
+.btn{background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:500 16px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s,transform .15s}
+.btn svg{width:16px;height:16px;transition:transform .15s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-line{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-line:hover{background:#fff;color:var(--black);border-color:#fff}
+.btn-dark{background:var(--black);color:#fff}
+.btn-dark:hover{background:#2a2626}
+.btn-sm{min-height:44px;padding:0 20px;font-size:15px}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background-color .2s,border-color .2s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(12,11,11,.94);border-bottom-color:var(--line-d);-webkit-backdrop-filter:saturate(120%);}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.03em;color:#fff}
+.brand i{font-style:normal;font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--red);transform:translateY(-1px)}
+.links{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:15px;color:rgba(255,255,255,.78);transition:color .15s,background-color .15s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-r{display:flex;gap:8px;align-items:center}
+.menu-btn{display:none}
+.panel{background:var(--black);border-top:1px solid var(--line-d)}
+.panel ul{list-style:none;margin:0;padding:8px 0 28px}
+.panel a{display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line-d);text-decoration:none;font-size:26px;font-weight:500;letter-spacing:-.02em}
+@media (max-width:1000px){.links{display:none}.menu-btn{display:inline-flex}}
+@media (max-width:520px){.nav-r .btn-red{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:min(92vh,920px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,11,11,.55) 0%,rgba(12,11,11,0) 28%,rgba(12,11,11,.15) 55%,rgba(12,11,11,.92) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-body{width:100%;padding-top:140px;padding-bottom:clamp(36px,5vw,64px)}
+.hero h1{font-size:var(--fs-hero);font-weight:600;letter-spacing:-.045em;line-height:.98;max-width:12ch;margin-top:22px}
+.hero .sub{margin-top:24px;font-size:var(--fs-lead);color:rgba(255,255,255,.82);max-width:34ch;line-height:1.5}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.case-bar{border-top:1px solid var(--line-d);background:rgba(12,11,11,.6)}
+.case-bar .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.case-bar div{padding-block:18px;display:grid;gap:2px}
+.case-bar div + div{border-left:1px solid var(--line-d);padding-left:clamp(14px,2vw,28px)}
+.case-bar span{font-size:12px;color:var(--grey-d)}
+.case-bar b{font-weight:500;font-size:15px;letter-spacing:-.01em}
+.case-bar .live b{display:inline-flex;align-items:center;gap:8px}
+.case-bar .live b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(209,26,42,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .rise.d2{animation-delay:.08s}.rise.d3{animation-delay:.16s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Papper */
+.paper{background:var(--paper);color:var(--black);color-scheme:light}
+
+/* Intro: fallet */
+.intro{padding-block:clamp(88px,10vw,150px)}
+.intro .g{align-items:center;row-gap:56px}
+.intro figure{grid-column:1 / span 5;margin:0;position:relative}
+.intro figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.intro figcaption{margin-top:12px;font-size:13px;color:var(--grey-l)}
+.intro .text{grid-column:7 / span 6}
+.intro h2{font-size:var(--fs-h2);margin-top:18px}
+.intro .letter{margin-top:32px;font-size:var(--fs-lead);line-height:1.62;color:#2A2522;max-width:52ch}
+.intro .letter p + p{margin-top:1em}
+.intro .letter strong{font-weight:600;color:var(--black)}
+.intro .from{margin-top:28px;font-size:14px;color:var(--grey-l)}
+.keyfacts{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line-l)}
+.keyfacts div{display:flex;align-items:baseline;gap:10px}
+.keyfacts b{font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.keyfacts span{font-size:15px;color:var(--grey-l)}
+
+/* Innehåll */
+.kit{padding-block:clamp(80px,9vw,130px)}
+.kit .head{align-items:end;row-gap:20px;margin-bottom:clamp(40px,5vw,64px)}
+.kit .head h2{grid-column:1 / span 7;font-size:var(--fs-h2)}
+.kit .head p{grid-column:9 / span 4;color:var(--grey-d);font-size:var(--fs-lead);line-height:1.5}
+.kit .body{row-gap:48px;align-items:start}
+.kit figure{grid-column:1 / span 7;margin:0;position:sticky;top:100px}
+.kit figure img{width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:4px}
+.kit .lists{grid-column:9 / span 4;display:grid;gap:36px}
+.kit h3{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--grey-d);padding-bottom:12px;border-bottom:1px solid var(--line-d)}
+.kit ul{list-style:none;margin:0;padding:0}
+.kit li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-d);font-size:17px}
+.kit li small{font-size:13px;color:var(--grey-d);text-align:right}
+.kit li.sealed{color:#fff}
+.kit li.sealed small{color:var(--red);font-weight:500}
+
+/* Dokument på bordet */
+.desk{padding-block:clamp(40px,5vw,80px) clamp(100px,11vw,170px);overflow:hidden}
+.desk .g{align-items:center;row-gap:64px}
+.desk .text{grid-column:1 / span 4}
+.desk .text h2{font-size:var(--fs-h2);margin-top:18px}
+.desk .text p{margin-top:22px;color:var(--grey-d);max-width:38ch}
+.pile{grid-column:6 / span 7;position:relative;min-height:720px}
+.doc{position:absolute;background:var(--paper-2);color:var(--black);border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.2),0 30px 60px -20px rgba(0,0,0,.75),0 12px 24px -12px rgba(0,0,0,.6);padding:clamp(22px,2.6vw,36px)}
+.doc .kind{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-l);border-bottom:2.5px solid var(--black);padding-bottom:10px;margin-bottom:18px}
+.news{width:min(540px,76%);left:0;top:0;transform:rotate(-2.2deg)}
+.news h3{font-size:clamp(24px,2.5vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-transform:uppercase}
+.news .dek{font-weight:600;font-size:17px;margin-top:12px;line-height:1.35}
+.news .dl{font-family:var(--mono);font-size:12px;letter-spacing:.06em;margin-top:14px;color:var(--grey-l)}
+.news .cols{columns:2 200px;column-gap:24px;margin-top:16px;font-size:14px;line-height:1.55;color:#2c2724}
+.news .cols p{margin-bottom:.8em}
+.autopsy{width:min(390px,56%);right:0;top:300px;transform:rotate(2.6deg)}
+.autopsy h3{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-transform:uppercase}
+.autopsy dl{margin:16px 0 0;font-size:14px}
+.autopsy dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line-l)}
+.autopsy dt{font-weight:600}
+.autopsy dd{margin:0}
+.autopsy h4{font-size:14px;font-weight:700;letter-spacing:0;margin:18px 0 8px}
+.bar{display:block;height:12px;background:var(--black);margin:7px 0}
+.w9{width:92%}.w7{width:74%}.w5{width:55%}.w4{width:40%}
+.stamp{position:absolute;right:22px;bottom:22px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:6px 10px 5px;transform:rotate(-8deg);opacity:.9}
+.pile .note{position:absolute;left:4%;bottom:0;font-size:13px;color:var(--grey-d);max-width:30ch}
+
+/* Så går det till */
+.how{padding-block:clamp(90px,10vw,150px) clamp(100px,11vw,160px)}
+.how .head{margin-bottom:clamp(44px,5vw,72px);row-gap:20px;align-items:end}
+.how .head h2{grid-column:1 / span 6;font-size:var(--fs-h2)}
+.how .head p{grid-column:8 / span 4;color:var(--grey-l);font-size:var(--fs-lead);line-height:1.5}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
+.step:nth-child(2){margin-top:clamp(0px,7vw,96px)}
+.step:nth-child(3){margin-top:clamp(0px,3.5vw,48px)}
+.step img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.step .n{display:block;margin-top:22px;font-size:14px;font-weight:500;color:var(--red)}
+.step h3{font-size:clamp(24px,2.2vw,32px);margin-top:6px}
+.step p{margin-top:10px;color:var(--grey-l);max-width:34ch}
+
+/* Spelkväll, helbredd */
+.night{position:relative;isolation:isolate;min-height:clamp(520px,62vw,760px);display:flex;align-items:flex-end;overflow:hidden}
+.night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:50% 40%}
+.night::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,11,11,.9) 0%,rgba(12,11,11,.55) 45%,rgba(12,11,11,.1) 80%),linear-gradient(0deg,rgba(12,11,11,.6),transparent 50%)}
+.night .wrap{width:100%;padding-block:clamp(56px,7vw,100px)}
+.night h2{font-size:clamp(38px,5.4vw,84px);letter-spacing:-.045em;line-height:.98;max-width:11ch}
+.night p{margin-top:22px;font-size:var(--fs-lead);color:rgba(255,255,255,.82);max-width:36ch;line-height:1.5}
+.night .btn{margin-top:32px}
+
+/* Misstänkta + frågor */
+.cast{padding-block:clamp(88px,10vw,140px)}
+.cast .g{row-gap:56px}
+.cast .left{grid-column:1 / span 4}
+.cast .left h2{font-size:var(--fs-h2);margin-top:18px}
+.cast .left p{margin-top:20px;color:var(--grey-d);max-width:34ch}
+.victim{margin-top:40px;padding:22px 0;border-top:1px solid var(--red);border-bottom:1px solid var(--line-d)}
+.victim span{font-size:13px;color:var(--red);font-weight:500}
+.victim b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:4px}
+.victim small{display:block;color:var(--grey-d);font-size:14px;margin-top:4px}
+.names{grid-column:6 / span 7;list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.names li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--line-d)}
+.names .nm{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.05;transition:color .15s}
+.names li:hover .nm{color:var(--red)}
+.names .id{font-family:var(--mono);font-size:12px;color:var(--grey-d);letter-spacing:.08em;white-space:nowrap}
+.questions{margin-top:clamp(80px,9vw,120px);padding-top:40px;border-top:1px solid var(--line-d)}
+.questions .qh{grid-column:1 / span 4}
+.questions .qh h3{font-size:clamp(24px,2.4vw,34px)}
+.questions .qh p{margin-top:14px;color:var(--grey-d);font-size:15px;max-width:30ch}
+.qs{grid-column:6 / span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px var(--gap)}
+.q b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.q span{display:block;color:var(--grey-d);margin-top:6px;font-size:16px;line-height:1.5}
+
+/* Frågor och svar */
+.faq{padding-block:clamp(80px,9vw,120px)}
+.faq .g{row-gap:40px}
+.faq h2{grid-column:1 / span 4;font-size:clamp(30px,3.4vw,48px)}
+.faq dl{grid-column:6 / span 7;margin:0;border-top:1px solid var(--line-l)}
+.faq dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);padding:26px 0;border-bottom:1px solid var(--line-l)}
+.faq dt{font-weight:600;font-size:18px;letter-spacing:-.015em;line-height:1.35}
+.faq dd{margin:0;color:var(--grey-l)}
+
+/* Köp-sektion */
+.order{background:var(--red);color:#fff;color-scheme:light;overflow:hidden}
+.order-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.order .text{padding-block:clamp(80px,9vw,130px);padding-left:max(var(--gl),calc((100vw - var(--wrap)) / 2 + var(--gl)));padding-right:clamp(24px,5vw,80px)}
+.order .eyebrow{color:rgba(255,255,255,.85)}
+.order .eyebrow::before{background:#fff}
+.order h2{font-size:clamp(42px,5.8vw,92px);letter-spacing:-.05em;line-height:.95;max-width:9ch;margin-top:18px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin-top:32px}
+.price-row b{font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.price-row span{font-size:16px;color:rgba(255,255,255,.85)}
+.incl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px;max-width:420px}
+.incl li{display:flex;gap:12px;align-items:center;font-size:16px}
+.incl li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23D11A2A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
+.btn-white{background:#fff;color:var(--black)}
+.btn-white:hover{background:var(--black);color:#fff}
+.order .btn-line{border-color:rgba(255,255,255,.7)}
+.order .btn-line:hover{background:#fff;color:var(--red);border-color:#fff}
+.pay-note{margin-top:20px;font-size:14px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:8px}
+.pay-note svg{width:14px;height:14px;flex:none}
+.order figure{margin:0;position:relative;min-height:420px}
+.order figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Antalsväljare */
+.qty{display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid currentColor;height:52px;padding:0 4px}
+.qty button{width:44px;height:44px;border:0;background:transparent;color:inherit;border-radius:50%;font:500 22px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.qty button:hover{background:rgba(127,127,127,.15)}
+.qty button:disabled{opacity:.35;cursor:default;background:transparent}
+.qty output{min-width:28px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.qty.sm{height:40px;border-width:1px;padding:0 2px}
+.qty.sm button{width:34px;height:34px;font-size:18px}
+.qty.sm output{min-width:22px;font-size:15px}
+
+/* Varukorgsknapp */
+.cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer;transition:background-color .15s,border-color .15s}
+.cart-btn:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.cart-btn svg{width:19px;height:19px}
+.cart-btn .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;line-height:1}
+
+/* Varukorg (låda) */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(12,11,11,.55);opacity:0;transition:opacity .2s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(440px,100%);background:var(--paper-2);color:var(--black);color-scheme:light;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);box-shadow:-20px 0 60px -20px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line-l)}
+.drawer-head h2{font-size:22px;letter-spacing:-.02em}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{background:rgba(0,0,0,.06)}
+.icon-btn svg{width:20px;height:20px}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 24px}
+.drawer-foot{padding:20px 24px 24px;border-top:1px solid var(--line-l);display:grid;gap:14px}
+.line-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-l);align-items:start}
+.line-item img{width:76px;height:76px;object-fit:cover;border-radius:6px}
+.line-item h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.line-item .meta{font-size:13px;color:var(--grey-l);margin-top:2px}
+.line-item .ctrl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.line-item .rm{border:0;background:none;padding:0;font:500 13px var(--sans);color:var(--grey-l);text-decoration:underline;cursor:pointer;min-height:32px}
+.line-item .rm:hover{color:var(--red)}
+.line-item .lp{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum{display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum dd,.sum dt{margin:0}
+.sum dd{font-variant-numeric:tabular-nums}
+.sum .total{font-size:19px;font-weight:600;letter-spacing:-.02em;padding-top:10px;margin-top:4px;border-top:1px solid var(--line-l)}
+.muted{color:var(--grey-l)}
+.empty{padding:56px 0;text-align:center;display:grid;gap:16px;justify-items:center}
+.empty p{color:var(--grey-l)}
+.drawer .btn-red,.co .btn-pay{width:100%}
+
+/* Kassa */
+.co,.done{background:var(--paper);color:var(--black);color-scheme:light;min-height:100%}
+.co-head{background:var(--black);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.co-head .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.co-head .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:15px;color:rgba(255,255,255,.8)}
+.co-head .back:hover{color:#fff}
+.co-head .back svg{width:16px;height:16px}
+.secure{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.8)}
+.secure svg{width:15px;height:15px}
+.co-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);padding-block:clamp(36px,5vw,64px) clamp(64px,7vw,100px);align-items:start}
+.co h1{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.04em}
+.co-form{display:grid;gap:clamp(28px,3vw,40px);margin-top:28px}
+.co-sec{background:var(--paper-2);border:1px solid var(--line-l);border-radius:18px;padding:clamp(20px,2.6vw,32px)}
+.co-sec h2{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.02em;margin-bottom:20px}
+.co-sec h2 span{width:28px;height:28px;border-radius:50%;background:var(--black);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;letter-spacing:0;flex:none}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields .full{grid-column:1 / -1}
+.f{display:grid;gap:6px;min-width:0}
+.f label{font-size:14px;font-weight:500}
+.f label small{font-weight:400;color:var(--grey-l)}
+.f input{font:400 16px/1.4 var(--sans);color:var(--black);background:#fff;border:1.5px solid var(--line-l);border-radius:14px;padding:13px 16px;min-height:52px;width:100%;transition:border-color .15s,box-shadow .15s}
+.f input:hover{border-color:#b9b1a6}
+.f input:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 3px rgba(12,11,11,.12)}
+.f .err{font-size:13px;color:var(--red-dark);min-height:0}
+.f.bad input{border-color:var(--red);box-shadow:0 0 0 3px rgba(209,26,42,.12)}
+.static{font-size:15px;color:var(--grey-l);padding:13px 0}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border:1.5px solid var(--black);border-radius:14px;background:#fff;cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.opt .o-body{flex:1;min-width:0}
+.opt b{display:block;font-weight:600;font-size:16px}
+.opt small{display:block;color:var(--grey-l);font-size:14px;line-height:1.45;margin-top:2px}
+.opt .o-price{font-weight:600;white-space:nowrap}
+.cards{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cards span{font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line-l);border-radius:6px;padding:3px 7px;color:var(--grey-l)}
+.terms{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:18px}
+.terms input{width:20px;height:20px;margin-top:1px;accent-color:var(--red);flex:none}
+.linkish{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.terms.bad{color:var(--red-dark)}
+.pay-box{display:grid;gap:12px;margin-top:20px}
+.btn-pay{min-height:58px;font-size:17px}
+.btn-pay[aria-busy="true"]{opacity:.7;cursor:progress}
+.fine{font-size:13px;color:var(--grey-l);display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+.fine svg{width:14px;height:14px;flex:none}
+.err-sum{font-size:14px;color:var(--red-dark)}
+
+.summary{position:sticky;top:24px;background:var(--black);color:#fff;color-scheme:dark;border-radius:18px;padding:clamp(20px,2.4vw,30px)}
+.summary h2{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.summary .line-item{border-bottom-color:var(--line-d)}
+.summary .line-item .meta,.summary .muted,.summary .line-item .rm{color:var(--grey-d)}
+.summary .sum{margin-top:18px}
+.summary .sum .total{border-top-color:var(--line-d)}
+.summary .note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-d);font-size:13px;color:var(--grey-d);display:grid;gap:6px}
+.sum-toggle{display:none}
+
+.testbar{background:#FFF4D6;color:#5A4300;font-size:14px;line-height:1.45;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.testbar b{font-weight:600}
+
+/* Dialog */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(560px,calc(100vw - 32px));width:100%;background:var(--paper-2);color:var(--black);color-scheme:light;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(12,11,11,.6)}
+.dlg{padding:clamp(22px,3vw,32px);display:grid;gap:14px;max-height:80vh;overflow-y:auto}
+.dlg h2{font-size:24px;letter-spacing:-.03em}
+.dlg h3{font-size:16px;letter-spacing:-.01em;margin-top:6px}
+.dlg p,.dlg li{font-size:15px;color:#3a3430;line-height:1.55}
+.dlg ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.dlg .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn-ghost-d{border-color:var(--line-l);color:var(--black);background:transparent}
+.btn-ghost-d:hover{border-color:var(--black)}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Orderbekräftelse */
+.done-main{padding-block:clamp(48px,7vw,96px) clamp(72px,8vw,120px)}
+.done-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+.check{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff}
+.check svg{width:30px;height:30px}
+.done h1{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.045em;margin-top:28px}
+.done .lead{font-size:var(--fs-lead);color:#3a3430;margin-top:16px;max-width:40ch;line-height:1.5}
+.ordno{display:inline-flex;gap:10px;align-items:center;margin-top:28px;padding:12px 18px;border-radius:999px;background:#fff;border:1px solid var(--line-l);font-size:15px}
+.ordno b{font-family:var(--mono);font-weight:500;letter-spacing:.04em}
+.next{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line-l)}
+.next li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line-l)}
+.next .n{font-weight:600;color:var(--red)}
+.next b{display:block;font-weight:600}
+.next span{color:var(--grey-l);font-size:15px}
+.done .btn{margin-top:32px}
+.receipt{background:var(--paper-2);border:1px solid var(--line-l);border-radius:18px;padding:clamp(20px,2.6vw,30px)}
+.receipt h2{font-size:18px;letter-spacing:-.02em}
+.receipt .addr{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-l);font-size:15px;display:grid;gap:2px}
+.receipt .addr small{font-size:13px;color:var(--grey-l);margin-bottom:4px}
+
+@media (max-width:900px){
+  .co-grid,.done-grid{grid-template-columns:1fr}
+  .summary{position:static;order:-1;padding:0;background:transparent;color:var(--black);color-scheme:light;border-radius:0}
+  .sum-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:1px solid var(--line-l);border-radius:14px;background:var(--paper-2);font:500 15px var(--sans);color:var(--black);cursor:pointer}
+  .sum-toggle b{font-weight:600}
+  .sum-toggle svg{width:14px;height:14px;transition:transform .15s}
+  .sum-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .summary .sum-inner{margin-top:10px;background:var(--black);color:#fff;color-scheme:dark;border-radius:14px;padding:18px}
+  .summary h2{display:none}
+}
+@media (max-width:560px){
+  .fields{grid-template-columns:1fr}
+  .co-head .secure span,.hide-sm{display:none}
+}
+
+/* Sidfot */
+footer{padding-block:80px 40px}
+footer .g{row-gap:40px}
+.f-brand{grid-column:1 / span 5}
+.f-brand p{margin-top:16px;color:var(--grey-d);max-width:36ch;font-size:15px}
+.f-col{grid-column:span 2}
+.f-col h4{font-size:13px;font-weight:500;letter-spacing:0;color:var(--grey-d);margin-bottom:12px}
+.f-col ul{list-style:none;margin:0;padding:0}
+.f-col a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;font-size:15px}
+.f-col a:hover{color:var(--red)}
+.f-col p{font-size:15px}
+.legal{margin-top:64px;padding-top:24px;border-top:1px solid var(--line-d);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:13px;color:var(--grey-d)}
+.legal p{max-width:72ch}
+
+/* Brytpunkter */
+@media (max-width:1080px){
+  .intro figure{grid-column:1 / span 5}
+  .intro .text{grid-column:6 / span 7}
+  .kit .head h2,.kit .head p,.how .head h2,.how .head p{grid-column:1 / span 9}
+  .kit figure,.kit .lists{grid-column:1 / -1}
+  .kit .lists{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+  .desk .text{grid-column:1 / span 9}
+  .pile{grid-column:1 / -1}
+  .cast .left,.names,.questions .qh,.qs{grid-column:1 / -1}
+  .faq h2,.faq dl{grid-column:1 / -1}
+  .f-brand{grid-column:1 / -1}.f-col{grid-column:span 4}
+}
+@media (max-width:760px){
+  :root{--fs-body:16px}
+  .hero{min-height:640px}
+  .hero-img img{object-position:70% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(12,11,11,.7) 0%,rgba(12,11,11,.45) 40%,rgba(12,11,11,.95) 100%)}
+  .case-bar .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-bar div:nth-child(3){border-left:0;padding-left:0}
+  .case-bar div:nth-child(n+3){border-top:1px solid var(--line-d)}
+  .intro figure,.intro .text{grid-column:1 / -1}
+  .intro figure img{aspect-ratio:4/3}
+  .kit .lists{grid-template-columns:1fr}
+  .pile{min-height:0;display:grid;gap:28px}
+  .doc{position:relative;width:100%;left:auto;right:auto;top:auto}
+  .news{transform:rotate(-1.2deg)}
+  .autopsy{transform:rotate(1.4deg);width:92%;justify-self:end}
+  .pile .note{position:static}
+  .steps{grid-template-columns:1fr;gap:56px}
+  .step:nth-child(n){margin-top:0}
+  .step img{aspect-ratio:4/3}
+  .night::before{background:linear-gradient(0deg,rgba(12,11,11,.95) 0%,rgba(12,11,11,.6) 55%,rgba(12,11,11,.2) 100%)}
+  .qs{grid-template-columns:1fr}
+  .faq dl div{grid-template-columns:1fr;gap:8px}
+  .order-grid{grid-template-columns:1fr}
+  .order .text{padding-right:var(--gr)}
+  .order figure{min-height:300px}
+  .f-col{grid-column:span 6}
+}
+</style>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
+    <ul class="links">
+      <li><a href="#fallet">Fallet</a></li>
+      <li><a href="#innehall">Innehåll</a></li>
+      <li><a href="#sa-funkar-det">Så funkar det</a></li>
+      <li><a href="#misstankta">De misstänkta</a></li>
+      <li><a href="#fragor">Frågor</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn btn-red btn-sm" href="#kop">Köp fallet</a>
+      <button class="cart-btn" id="cart-open" type="button" aria-label="Varukorg, 0 varor"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="count" id="cart-count" hidden>0</span></button>
+      <button class="btn btn-line btn-sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel">Meny</button>
+    </div>
+  </div>
+  <div class="panel" id="panel" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#fallet">Fallet</a></li>
+        <li><a href="#innehall">Innehåll</a></li>
+        <li><a href="#sa-funkar-det">Så funkar det</a></li>
+        <li><a href="#misstankta">De misstänkta</a></li>
+        <li><a href="#fragor">Frågor</a></li>
+        <li><a href="#kop" style="color:var(--red)">Köp fallet</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-img"><img src="img/hero.webp" width="2000" height="1333" alt="En ensam person med ficklampa i dimman en mörk natt" fetchpriority="high"></div>
+    <div class="wrap hero-body">
+      <p class="eyebrow rise">En mordgåta från Decipher UF</p>
+      <h1 class="rise d2">En person kom aldrig hem.</h1>
+      <p class="sub rise d3">Valborgsnatten 2022 hittades Emil Lund död vid Fyrisån. Polisen lade ner fallet. Nu är det ert.</p>
+      <div class="ctas rise d3">
+        <a class="btn btn-red" href="#kop">Köp fallet · 349 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="#sa-funkar-det">Så funkar det</a>
+      </div>
+    </div>
+    <div class="case-bar">
+      <div class="wrap">
+        <div><span>Ärende</span><b>22-0430-EL</b></div>
+        <div><span>Plats</span><b>Fyrisån, Uppsala</b></div>
+        <div><span>Tid</span><b>Natten till 1 maj 2022</b></div>
+        <div class="live"><span>Status</span><b>Nedlagt</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper intro" id="fallet">
+    <div class="wrap g">
+      <figure>
+        <img src="img/trad.webp" width="1200" height="1800" alt="En hand pekar på en karta med röda trådar på en anslagstavla" loading="lazy">
+        <figcaption>Ni tar över där polisen gav upp.</figcaption>
+      </figure>
+      <div class="text">
+        <p class="eyebrow">Fallet</p>
+        <h2>Det började som vilket valborg som helst.</h2>
+        <div class="letter">
+          <p>Solen dröjde sig kvar över staden, gatorna fylldes med studenter och skratt och någonstans mellan dagens första och sista skål fanns det fortfarande en känsla av att den här skulle bli en kväll att minnas. <strong>Det blev det.</strong></p>
+          <p>Men inte av den anledningen någon hade tänkt sig. Trots flera års utredning lyckades polisen aldrig hitta tillräckligt med bevis för att lösa mordet. Till slut lades fallet ner.</p>
+        </div>
+        <p class="from">Ur introbrevet som öppnar fallet.</p>
+        <div class="keyfacts">
+          <div><b>10</b><span>delar bevismaterial</span></div>
+          <div><b>6</b><span>misstänkta</span></div>
+          <div><b>1</b><span>förseglat facit</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit" id="innehall">
+    <div class="wrap">
+      <div class="g head">
+        <h2>Allt som finns i utredningen. Inget mer, inget mindre.</h2>
+        <p>Papper att läsa, ledtrådar att undersöka och ett nummer att ringa. Svaret står inte i något av dem. Det måste ni lägga ihop själva.</p>
+      </div>
+      <div class="g body">
+        <figure><img src="img/arkivlada.webp" width="1600" height="1069" alt="Händer bläddrar i en arkivlåda under en skrivbordslampa" loading="lazy"></figure>
+        <div class="lists">
+          <div>
+            <h3>Att läsa</h3>
+            <ul>
+              <li>Introbrev</li>
+              <li>Förundersökningsprotokoll <small>SOS-samtal, första patrull</small></li>
+              <li>Obduktionsrapport</li>
+              <li>Förhör</li>
+              <li>Tidningsartikel</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Att undersöka och ringa</h3>
+            <ul>
+              <li>Emils mobil <small>Bilder, sms, kalender</small></li>
+              <li>Brottsplatsbilder <small>Via QR-kod</small></li>
+              <li>Karta över Uppsala</li>
+              <li>Kvitton och fysiska ledtrådar</li>
+              <li>Tipstelefon <small>Ett riktigt nummer</small></li>
+              <li class="sealed">Facit <small>Förseglat</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk" aria-labelledby="desk-h">
+    <div class="wrap g">
+      <div class="text">
+        <p class="eyebrow">Ur bevismaterialet</p>
+        <h2 id="desk-h">Som en riktig förundersökning.</h2>
+        <p>Tidningsartikeln från dagen efter och rättsläkarens rapport. Läs noga. Det som inte står är ibland lika viktigt som det som står.</p>
+      </div>
+      <div class="pile">
+        <article class="doc news" aria-label="Tidningsartikel">
+          <div class="kind"><span>Uppsala</span><span>1 maj 2022</span></div>
+          <h3>Man hittad död efter valborgsfirande i Uppsala</h3>
+          <p class="dek">Polisen utreder dödsfallet som mord. Flera personer har hörts.</p>
+          <div class="cols">
+            <p>Det som började som ett traditionsenligt valborgsfirande i Uppsala slutade i tragedi. Under natten mot söndagen hittades en ung man död i närheten av Fyrisån.</p>
+            <p>Polisen larmades till platsen strax efter midnatt. Räddningspersonal kallades dit, men mannens liv gick inte att rädda.</p>
+            <p>”Vi håller flera möjligheter öppna och vill inte dra några slutsatser för tidigt”, säger polisens förundersökningsledare.</p>
+          </div>
+        </article>
+        <article class="doc autopsy" aria-label="Obduktionsrapport, delvis maskerad">
+          <div class="kind"><span>Rättsmedicin</span><span>22-0430-EL</span></div>
+          <h3>Obduktionsrapport</h3>
+          <dl>
+            <div><dt>Avliden</dt><dd>Emil Lund</dd></div>
+            <div><dt>Ålder</dt><dd>21 år</dd></div>
+            <div><dt>Plats</dt><dd>Rättsmedicinska avdelningen, Uppsala</dd></div>
+          </dl>
+          <h4>Dödsorsak</h4>
+          <span class="bar w9" role="img" aria-label="Maskerad text"></span>
+          <span class="bar w5" role="img" aria-label="Maskerad text"></span>
+          <h4>Sammanfattande bedömning</h4>
+          <span class="bar w7" role="img" aria-label="Maskerad text"></span>
+          <span class="bar w9" role="img" aria-label="Maskerad text"></span>
+          <span class="bar w4" role="img" aria-label="Maskerad text"></span>
+          <span class="stamp">Sekretess</span>
+        </article>
+        <p class="note">Maskerat här på sidan. I fallet får ni hela rapporten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper how" id="sa-funkar-det">
+    <div class="wrap">
+      <div class="g head">
+        <h2>Så går en kväll till</h2>
+        <p>Samla några vänner kring ett bord, dela upp bevisen mellan er och börja jämföra.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <img src="img/polaroid.webp" style="object-position:72% 80%" width="1400" height="933" alt="Utspridda polaroidbilder på ett bord i svagt ljus" loading="lazy">
+          <span class="n">Steg 1</span>
+          <h3>Öppna fallet</h3>
+          <p>Läs introbrevet och tidningsartikeln. Där får ni veta vad som hände och vilka som var där.</p>
+        </li>
+        <li class="step">
+          <img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" loading="lazy">
+          <span class="n">Steg 2</span>
+          <h3>Gräv i bevisen</h3>
+          <p>Gå igenom mobilen, förhören och obduktionen. Ring tipstelefonen. Jämför klockslag och se vems berättelse som håller.</p>
+        </li>
+        <li class="step">
+          <img src="img/avsparrning.webp" width="1200" height="1800" alt="Avspärrningsband i mörkret" loading="lazy">
+          <span class="n">Steg 3</span>
+          <h3>Peka ut mördaren</h3>
+          <p>Besvara de fyra frågorna i introbrevet. Först när ni är säkra bryter ni förseglingen på facit.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="night-h">
+    <img src="img/spelkvall.webp" width="2000" height="1335" alt="Ett gäng vänner samlade runt ett bord med spelmaterial" loading="lazy">
+    <div class="wrap">
+      <h2 id="night-h">En kväll. Sex misstänkta. Ett svar.</h2>
+      <p>Perfekt för spelkvällen, födelsedagen eller middagen där ni vill göra något annat än vanligt.</p>
+      <a class="btn btn-red" href="#kop">Köp fallet · 349 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <section class="cast" id="misstankta">
+    <div class="wrap">
+      <div class="g">
+        <div class="left">
+          <p class="eyebrow">De misstänkta</p>
+          <h2>Alla var där. Alla har en version.</h2>
+          <p>Kompisgänget från poängjakten firade valborg tillsammans. Någon av dem vet mer än de säger.</p>
+          <div class="victim">
+            <span>Offret</span>
+            <b>Emil Lund</b>
+            <small>21 år, hittad vid Fyrisån</small>
+          </div>
+        </div>
+        <ul class="names">
+          <li><span class="nm">Linus Apelgård</span><span class="id">P-01</span></li>
+          <li><span class="nm">Susan Collins</span><span class="id">P-02</span></li>
+          <li><span class="nm">Linnea Stramberg</span><span class="id">P-03</span></li>
+          <li><span class="nm">Aida Rosén</span><span class="id">P-04</span></li>
+          <li><span class="nm">Matéo García</span><span class="id">P-05</span></li>
+          <li><span class="nm">Vincent Ramqvist</span><span class="id">P-06</span></li>
+        </ul>
+      </div>
+      <div class="g questions">
+        <div class="qh">
+          <h3>Fyra frågor innan facit</h3>
+          <p>Kan ni svara på alla med stöd i bevisen är ni redo.</p>
+        </div>
+        <div class="qs">
+          <div class="q"><b>Bevis</b><span>Vad i utredningen stöder er misstanke?</span></div>
+          <div class="q"><b>Motiv</b><span>Varför skulle någon vilja döda Emil?</span></div>
+          <div class="q"><b>Misstankar</b><span>Vem verkar mest misstänkt, och varför?</span></div>
+          <div class="q"><b>Händelsen</b><span>Vad tror ni egentligen hände den kvällen?</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper faq" id="fragor">
+    <div class="wrap g">
+      <h2>Bra att veta</h2>
+      <dl>
+        <div><dt>Har det här hänt på riktigt?</dt><dd>Nej. Samtliga namn, personer och händelser i fallet är fiktiva.</dd></div>
+        <div><dt>Behöver vi en mobiltelefon?</dt><dd>Ja. Brottsplatsbilderna öppnar ni med en QR-kod och tipstelefonen ringer ni som ett vanligt samtal.</dd></div>
+        <div><dt>Vad händer när vi öppnar facit?</dt><dd>Då är spelet slut. Se till att ni kan besvara alla fyra frågor innan ni bryter förseglingen.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="order" id="kop">
+    <div class="order-grid">
+      <div class="text">
+        <p class="eyebrow">Fall 01 · Valborg</p>
+        <h2>Ta över utredningen.</h2>
+        <div class="price-row"><b data-price="unit">349 kr</b><span>per fall</span></div>
+        <ul class="incl">
+          <li>Allt bevismaterial från utredningen</li>
+          <li>Förseglat facit</li>
+          <li>Skickas som postpaket</li>
+        </ul>
+        <div class="buy">
+          <div class="qty" role="group" aria-label="Antal fall">
+            <button type="button" data-q="-1" aria-label="Minska antal">−</button>
+            <output id="buy-qty" aria-live="polite">1</output>
+            <button type="button" data-q="1" aria-label="Öka antal">+</button>
+          </div>
+          <button class="btn btn-white" type="button" id="add-cart">Lägg i varukorgen</button>
+          <button class="btn btn-line" type="button" id="buy-now">Köp direkt</button>
+        </div>
+        <p class="pay-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg>Säker kortbetalning via Stripe</p>
+      </div>
+      <figure><img src="img/golv.webp" width="1200" height="1800" alt="Tre polaroidbilder på ett mörkt trägolv" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div class="f-brand">
+        <a class="brand" href="#top">Decipher<i>UF</i></a>
+        <p>Mordgåtor att lösa tillsammans. Ett UF-företag inom Ung Företagsamhet.</p>
+      </div>
+      <div class="f-col">
+        <h4>Fallet</h4>
+        <ul>
+          <li><a href="#fallet">Bakgrund</a></li>
+          <li><a href="#innehall">Innehåll</a></li>
+          <li><a href="#misstankta">De misstänkta</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Spela</h4>
+        <ul>
+          <li><a href="#sa-funkar-det">Så funkar det</a></li>
+          <li><a href="#fragor">Frågor</a></li>
+          <li><a href="#kop">Köp fallet</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Ärende</h4>
+        <p>22-0430-EL</p>
+        <p style="color:var(--grey-d);font-size:14px;margin-top:4px">Uppsala, 1 maj 2022</p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Samtliga namn, personer och händelser i detta fall är fiktiva, och alla bilder och illustrationer i spelmaterialet är AI-genererade. Fotona på den här sidan kommer från Pexels.</p>
+      <p>© 2026 Decipher UF</p>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-h">Varukorg</h2>
+    <button class="icon-btn" type="button" id="cart-close" aria-label="Stäng varukorgen"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot" id="drawer-foot"></div>
+</aside>
+
+<div class="co" id="checkout" hidden>
+  <header class="co-head">
+    <div class="wrap">
+      <a class="back" href="#kop"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka<span class="hide-sm"> till butiken</span></a>
+      <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
+      <span class="secure"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg><span>Säker kassa</span></span>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="empty" id="co-empty" hidden><h1>Kassa</h1><p>Varukorgen är tom.</p><a class="btn btn-red" href="#kop">Se fallet</a></div>
+    <div class="co-grid" id="co-grid">
+      <div>
+        <h1>Kassa</h1>
+        <form class="co-form" id="co-form" novalidate>
+          <section class="co-sec" aria-labelledby="s1">
+            <h2 id="s1"><span>1</span>Kontaktuppgifter</h2>
+            <div class="fields">
+              <div class="f full"><label for="c-email">E-post</label><input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err" id="c-email-e"></p></div>
+              <div class="f full"><label for="c-phone">Mobilnummer <small>för avisering om paketet</small></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="070 123 45 67" required><p class="err" id="c-phone-e"></p></div>
+            </div>
+          </section>
+
+          <section class="co-sec" aria-labelledby="s2">
+            <h2 id="s2"><span>2</span>Leverans</h2>
+            <div class="fields">
+              <div class="f"><label for="c-first">Förnamn</label><input id="c-first" name="first" autocomplete="given-name" required><p class="err" id="c-first-e"></p></div>
+              <div class="f"><label for="c-last">Efternamn</label><input id="c-last" name="last" autocomplete="family-name" required><p class="err" id="c-last-e"></p></div>
+              <div class="f full"><label for="c-addr">Gatuadress</label><input id="c-addr" name="addr" autocomplete="address-line1" required><p class="err" id="c-addr-e"></p></div>
+              <div class="f full"><label for="c-co">c/o eller lägenhetsnummer <small>valfritt</small></label><input id="c-co" name="co" autocomplete="address-line2"></div>
+              <div class="f"><label for="c-zip">Postnummer</label><input id="c-zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="123 45" maxlength="6" required><p class="err" id="c-zip-e"></p></div>
+              <div class="f"><label for="c-city">Ort</label><input id="c-city" name="city" autocomplete="address-level2" required><p class="err" id="c-city-e"></p></div>
+              <div class="f full"><label>Land</label><p class="static">Sverige</p></div>
+              <div class="full">
+                <label class="opt" for="c-ship"><input type="radio" id="c-ship" name="ship" value="post" checked><span class="o-body"><b>Postpaket</b><small>Skickas med post till adressen ovan.</small></span><span class="o-price" data-price="ship">Ingår</span></label>
+              </div>
+            </div>
+          </section>
+
+          <section class="co-sec" aria-labelledby="s3">
+            <h2 id="s3"><span>3</span>Betalning</h2>
+            <label class="opt" for="c-card"><input type="radio" id="c-card" name="pay" value="card" checked><span class="o-body"><b>Kort</b><small>Du skickas vidare till Stripes säkra betalsida. Vi ser aldrig dina kortuppgifter.</small><span class="cards" aria-label="Kort som tas emot"><span>VISA</span><span>MASTERCARD</span></span></span></label>
+            <label class="terms" id="terms-wrap" for="c-terms"><input type="checkbox" id="c-terms" name="terms" required><span>Jag har läst och godkänner <button class="linkish" type="button" id="open-terms">köpvillkoren</button>.</span></label>
+            <div class="pay-box">
+              <p class="err-sum" id="err-sum" role="alert"></p>
+              <button class="btn btn-red btn-pay" type="submit" id="pay-btn">Betala <span data-price="total">349 kr</span></button>
+              <p class="fine"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg>Betalningen hanteras av Stripe.</p>
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <aside class="summary" aria-labelledby="sum-h">
+        <button class="sum-toggle" type="button" id="sum-toggle" aria-expanded="false" aria-controls="sum-inner"><span>Visa ordersammanfattning</span><b><span data-price="total">349 kr</span> <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:inline;vertical-align:middle"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>
+        <div class="sum-inner" id="sum-inner">
+          <h2 id="sum-h">Din order</h2>
+          <div id="co-items"></div>
+          <dl class="sum" id="co-sum"></dl>
+          <div class="note"><span>Facit ligger förseglat i paketet.</span><span>Samtliga namn, personer och händelser i fallet är fiktiva.</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="done" id="done" hidden>
+  <header class="co-head">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
+    </div>
+  </header>
+  <div class="wrap done-main">
+    <div class="done-grid">
+      <div>
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h1 id="done-h">Tack. Fallet är ert.</h1>
+        <p class="lead" id="done-lead">Vi har tagit emot er beställning.</p>
+        <p class="ordno">Ordernummer <b id="done-no">–</b></p>
+        <div id="done-test"></div>
+        <ol class="next">
+          <li><span class="n">1</span><div><b>Betalning</b><span id="done-pay">Betalningen är genomförd.</span></div></li>
+          <li><span class="n">2</span><div><b>Vi packar och skickar</b><span>Fallet skickas som postpaket till adressen i ordern.</span></div></li>
+          <li><span class="n">3</span><div><b>Öppna när ni är redo</b><span>Samla gänget och börja med introbrevet. Facit öppnar ni sist.</span></div></li>
+        </ol>
+        <a class="btn btn-red" href="#top">Tillbaka till startsidan</a>
+      </div>
+      <aside class="receipt" aria-labelledby="rc-h">
+        <h2 id="rc-h">Sammanfattning</h2>
+        <div id="done-items"></div>
+        <dl class="sum" id="done-sum" style="margin-top:16px"></dl>
+        <div class="addr" id="done-addr"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<dialog id="terms-dlg" aria-labelledby="terms-h">
+  <div class="dlg">
+    <h2 id="terms-h">Köpvillkor</h2>
+    <h3>Säljare</h3>
+    <p>Decipher UF, ett UF-företag inom Ung Företagsamhet.</p>
+    <h3>Pris och betalning</h3>
+    <p>Priset för ett fall är 349 kr. Betalning sker med kort via Stripe när du lägger beställningen.</p>
+    <h3>Leverans</h3>
+    <p>Fallet skickas som postpaket till den adress du anger i kassan.</p>
+    <h3>Ångerrätt</h3>
+    <p>Du har 14 dagars ångerrätt enligt distansavtalslagen, räknat från dagen du tar emot varan. Kontakta oss inom den tiden om du vill ångra köpet.</p>
+    <h3>Reklamation</h3>
+    <p>Om varan är felaktig har du rätt att reklamera den enligt konsumentköplagen.</p>
+    <h3>Personuppgifter</h3>
+    <p>Vi använder dina uppgifter enbart för att leverera ordern och kontakta dig om den.</p>
+    <div class="acts"><button class="btn btn-dark btn-sm" type="button" data-close>Stäng</button></div>
+  </div>
+</dialog>
+
+<dialog id="test-dlg" aria-labelledby="test-h">
+  <div class="dlg">
+    <h2 id="test-h">Testläge</h2>
+    <p>Stripe är inte kopplat till sidan ännu, så ingen betalning dras och inga kortuppgifter efterfrågas. När Decipher UF har lagt in sin Stripe-länk skickas kunden vidare till Stripes betalsida här.</p>
+    <div class="acts">
+      <button class="btn btn-red btn-sm" type="button" id="sim-pay">Simulera lyckad betalning</button>
+      <button class="btn btn-ghost-d btn-sm" type="button" data-close>Avbryt</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* ===== Inställningar ===== */
+  var CONFIG={
+    product:{id:'fall-01',name:'Fall 01: Valborg',meta:'Mordgåta, Uppsala 2022',price:349,img:'img/arkivlada.webp'},
+    shipping:0,            // fraktkostnad i kronor för postpaket. 0 visas som "Ingår".
+    maxQty:10,
+    stripePaymentLink:''   // t.ex. 'https://buy.stripe.com/xxxx'. Tomt = testläge.
+  };
+
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return new Intl.NumberFormat('sv-SE').format(n)+' kr'};
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+
+  /* ===== Varukorg ===== */
+  var cart=store.get('decipher_cart',{qty:0});
+  if(typeof cart.qty!=='number'||cart.qty<0)cart={qty:0};
+  function saveCart(){store.set('decipher_cart',cart);renderAll()}
+  function setQty(q){cart.qty=Math.max(0,Math.min(CONFIG.maxQty,q));saveCart()}
+  function totals(){var sub=cart.qty*CONFIG.product.price;var ship=cart.qty?CONFIG.shipping:0;return{sub:sub,ship:ship,total:sub+ship}}
+
+  function qtyCtrl(val,cls,label){
+    return '<div class="qty sm '+(cls||'')+'" role="group" aria-label="'+label+'">'+
+      '<button type="button" data-cq="-1" aria-label="Minska antal"'+(val<=1?' disabled':'')+'>−</button>'+
+      '<output aria-live="polite">'+val+'</output>'+
+      '<button type="button" data-cq="1" aria-label="Öka antal"'+(val>=CONFIG.maxQty?' disabled':'')+'>+</button></div>';
+  }
+  function lineItem(qty,editable){
+    var p=CONFIG.product;
+    return '<div class="line-item"><img src="'+p.img+'" alt="" width="76" height="76">'+
+      '<div><h3>'+p.name+'</h3><p class="meta">'+p.meta+' · '+fmt(p.price)+' st</p>'+
+      (editable?'<div class="ctrl">'+qtyCtrl(qty,'','Antal '+p.name)+'<button class="rm" type="button" data-rm>Ta bort</button></div>':'<p class="meta">Antal: '+qty+'</p>')+
+      '</div><span class="lp">'+fmt(qty*p.price)+'</span></div>';
+  }
+  function sumRows(t){
+    return '<div><dt class="muted">Delsumma</dt><dd>'+fmt(t.sub)+'</dd></div>'+
+      '<div><dt class="muted">Frakt, postpaket</dt><dd>'+(t.ship?fmt(t.ship):'Ingår')+'</dd></div>'+
+      '<div class="total"><dt>Totalt</dt><dd>'+fmt(t.total)+'</dd></div>';
+  }
+
+  function renderAll(){
+    var t=totals(),c=$('cart-count');
+    c.hidden=!cart.qty;c.textContent=cart.qty;
+    $('cart-open').setAttribute('aria-label','Varukorg, '+cart.qty+(cart.qty===1?' vara':' varor'));
+    document.querySelectorAll('[data-price="unit"]').forEach(function(e){e.textContent=fmt(CONFIG.product.price)});
+    document.querySelectorAll('[data-price="ship"]').forEach(function(e){e.textContent=CONFIG.shipping?fmt(CONFIG.shipping):'Ingår'});
+    document.querySelectorAll('[data-price="total"]').forEach(function(e){e.textContent=fmt(t.total)});
+    // låda
+    if(cart.qty){
+      $('drawer-body').innerHTML=lineItem(cart.qty,true);
+      $('drawer-foot').innerHTML='<dl class="sum">'+sumRows(t)+'</dl><a class="btn btn-red" href="#kassa">Till kassan</a><p class="fine">Säker kortbetalning via Stripe</p>';
+    }else{
+      $('drawer-body').innerHTML='<div class="empty"><p>Varukorgen är tom.</p><a class="btn btn-dark btn-sm" href="#kop" data-closecart>Se fallet</a></div>';
+      $('drawer-foot').innerHTML='';
+    }
+    // kassa
+    $('co-items').innerHTML=cart.qty?lineItem(cart.qty,true):'';
+    $('co-sum').innerHTML=sumRows(t);
+  }
+
+  /* Köp-sektionen */
+  var buyQty=1;
+  function renderBuy(){$('buy-qty').textContent=buyQty;var b=document.querySelectorAll('[data-q]');b[0].disabled=buyQty<=1;b[1].disabled=buyQty>=CONFIG.maxQty}
+  document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){buyQty=Math.max(1,Math.min(CONFIG.maxQty,buyQty+Number(b.dataset.q)));renderBuy()})});
+  $('add-cart').addEventListener('click',function(){setQty(cart.qty+buyQty);openCart()});
+  $('buy-now').addEventListener('click',function(){if(!cart.qty)setQty(buyQty);location.hash='kassa'});
+
+  /* Antal och ta bort i låda och kassa */
+  document.addEventListener('click',function(e){
+    var q=e.target.closest('[data-cq]');if(q){setQty(cart.qty+Number(q.dataset.cq));return}
+    if(e.target.closest('[data-rm]')){setQty(0);return}
+    if(e.target.closest('[data-closecart]')){closeCart()}
+  });
+
+  /* Låda öppna/stäng */
+  var drawer=$('drawer'),scrim=$('scrim'),lastFocus=null;
+  function openCart(){
+    lastFocus=document.activeElement;drawer.hidden=false;scrim.hidden=false;
+    requestAnimationFrame(function(){drawer.classList.add('on');scrim.classList.add('on')});
+    document.body.style.overflow='hidden';setTimeout(function(){$('cart-close').focus()},50);
+  }
+  function closeCart(){
+    drawer.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';
+    setTimeout(function(){drawer.hidden=true;scrim.hidden=true},250);
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $('cart-open').addEventListener('click',openCart);
+  $('cart-close').addEventListener('click',closeCart);
+  scrim.addEventListener('click',closeCart);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!drawer.hidden)closeCart()});
+  drawer.addEventListener('click',function(e){if(e.target.closest('a[href="#kassa"]'))closeCart()});
+
+  /* ===== Navigation och vyer ===== */
+  var nav=$('nav'),main=document.querySelector('main'),foot=document.querySelector('footer');
+  var btn=$('menu-btn'),panel=$('panel');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>60||!panel.hidden)}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  function setMenu(open){panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Stäng':'Meny';onScroll()}
+  btn.addEventListener('click',function(){setMenu(panel.hidden)});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+
+  var view='shop';
+  function route(){
+    var h=location.hash.replace('#','');
+    var next=h==='kassa'?'checkout':h==='tack'?'done':'shop';
+    if(next==='checkout'&&!cart.qty){next='checkout-empty'}
+    var shop=next==='shop';
+    nav.hidden=!shop;main.hidden=!shop;foot.hidden=!shop;
+    $('checkout').hidden=!(next==='checkout'||next==='checkout-empty');
+    $('done').hidden=next!=='done';
+    $('co-empty').hidden=next!=='checkout-empty';
+    $('co-grid').hidden=next!=='checkout';
+    if(next==='done')renderDone();
+    if(!shop&&view!==next)window.scrollTo(0,0);
+    if(shop&&view!=='shop'&&!h){window.scrollTo(0,0)}
+    if(shop&&view!=='shop'&&h){var el=document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView()},0)}
+    view=next;onScroll();
+  }
+  window.addEventListener('hashchange',route);
+
+  /* Sammanfattning på mobil */
+  var st=$('sum-toggle');
+  st.addEventListener('click',function(){var open=st.getAttribute('aria-expanded')!=='true';st.setAttribute('aria-expanded',String(open));st.querySelector('span').textContent=open?'Dölj ordersammanfattning':'Visa ordersammanfattning';$('sum-inner').hidden=!open});
+  var mq=window.matchMedia('(max-width:900px)');
+  function syncSum(){$('sum-inner').hidden=mq.matches&&st.getAttribute('aria-expanded')!=='true'}
+  (mq.addEventListener?mq.addEventListener('change',syncSum):mq.addListener(syncSum));syncSum();
+
+  /* ===== Dialoger ===== */
+  function openDlg(d){if(d.showModal){d.showModal()}else{d.setAttribute('open','')}}
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});
+  });
+  $('open-terms').addEventListener('click',function(){openDlg($('terms-dlg'))});
+
+  /* ===== Kassa: validering ===== */
+  var form=$('co-form');
+  // Formatera postnummer som "123 45"
+  form.elements.zip.addEventListener('input',function(e){var d=e.target.value.replace(/\D/g,'').slice(0,5);e.target.value=d.length>3?d.slice(0,3)+' '+d.slice(3):d});
+  var rules={
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Skriv en giltig e-postadress, till exempel namn@exempel.se.'},
+    phone:function(v){var d=v.replace(/[\s\-()]/g,'');return /^(\+46|0046|0)7\d{8}$/.test(d)?'':'Skriv ett svenskt mobilnummer, till exempel 070 123 45 67.'},
+    first:function(v){return v?'':'Skriv ditt förnamn.'},
+    last:function(v){return v?'':'Skriv ditt efternamn.'},
+    addr:function(v){return v.length>=3?'':'Skriv gatuadressen dit paketet ska.'},
+    zip:function(v){return /^\d{3} ?\d{2}$/.test(v)?'':'Postnumret ska vara fem siffror.'},
+    city:function(v){return v?'':'Skriv orten.'}
+  };
+  function check(name){
+    var el=form.elements[name],msg=rules[name](el.value.trim()),wrap=el.closest('.f'),err=$(el.id+'-e');
+    wrap.classList.toggle('bad',!!msg);err.textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');
+    if(msg)el.setAttribute('aria-describedby',err.id);else el.removeAttribute('aria-describedby');
+    return !msg;
+  }
+  Object.keys(rules).forEach(function(n){
+    var el=form.elements[n];
+    el.addEventListener('blur',function(){if(el.value.trim())check(n)});
+    el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))check(n)});
+  });
+  $('c-terms').addEventListener('change',function(){$('terms-wrap').classList.remove('bad');$('err-sum').textContent=''});
+
+  function newOrderId(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return 'DEC-'+s}
+  var pending=null;
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!cart.qty)return;
+    var first=null;
+    Object.keys(rules).forEach(function(n){if(!check(n)&&!first)first=form.elements[n]});
+    var terms=$('c-terms').checked;
+    $('terms-wrap').classList.toggle('bad',!terms);
+    if(first){$('err-sum').textContent='Kontrollera de markerade fälten.';first.focus();return}
+    if(!terms){$('err-sum').textContent='Godkänn köpvillkoren för att gå vidare.';$('c-terms').focus();return}
+    $('err-sum').textContent='';
+    var t=totals(),f=form.elements;
+    pending={
+      id:newOrderId(),created:new Date().toISOString(),qty:cart.qty,
+      unit:CONFIG.product.price,sub:t.sub,ship:t.ship,total:t.total,
+      email:f.email.value.trim(),phone:f.phone.value.trim(),
+      first:f.first.value.trim(),last:f.last.value.trim(),addr:f.addr.value.trim(),co:f.co.value.trim(),
+      zip:f.zip.value.trim(),city:f.city.value.trim(),test:!CONFIG.stripePaymentLink
+    };
+    store.set('decipher_pending_order',pending);
+    if(CONFIG.stripePaymentLink){
+      var b=$('pay-btn');b.setAttribute('aria-busy','true');b.innerHTML='<span class="spinner" aria-hidden="true"></span> Skickar dig till Stripe';
+      var u=CONFIG.stripePaymentLink+(CONFIG.stripePaymentLink.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(pending.email)+'&client_reference_id='+encodeURIComponent(pending.id);
+      location.href=u;
+    }else{
+      openDlg($('test-dlg'));
+    }
+  });
+
+  $('sim-pay').addEventListener('click',function(){
+    $('test-dlg').close();
+    var b=$('pay-btn');b.setAttribute('aria-busy','true');b.disabled=true;
+    b.innerHTML='<span class="spinner" aria-hidden="true"></span> Behandlar betalning';
+    setTimeout(function(){
+      store.set('decipher_last_order',pending);
+      try{localStorage.removeItem('decipher_pending_order')}catch(e){}
+      cart.qty=0;saveCart();
+      b.removeAttribute('aria-busy');b.disabled=false;b.innerHTML='Betala <span data-price="total"></span>';renderAll();
+      location.hash='tack';
+    },1100);
+  });
+
+  /* ===== Bekräftelse ===== */
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function renderDone(){
+    var o=store.get('decipher_last_order',null);
+    // Efter riktig Stripe-betalning: flytta väntande order till klar
+    if(!o){var p=store.get('decipher_pending_order',null);if(p&&!p.test){o=p;store.set('decipher_last_order',p);try{localStorage.removeItem('decipher_pending_order')}catch(e){};cart.qty=0;saveCart()}}
+    if(!o){
+      $('done-h').textContent='Ingen order att visa';
+      $('done-lead').textContent='Vi hittar ingen genomförd beställning i den här webbläsaren.';
+      $('done-no').textContent='–';$('done-items').innerHTML='';$('done-sum').innerHTML='';$('done-addr').innerHTML='';$('done-test').innerHTML='';
+      return;
+    }
+    $('done-h').textContent='Tack, '+o.first+'. Fallet är ert.';
+    $('done-lead').textContent=o.test?'Vi har tagit emot er beställning.':'Vi har tagit emot er beställning. Kvittot från Stripe skickas till '+o.email+'.';
+    $('done-no').textContent=o.id;
+    $('done-pay').textContent=o.test?'Testorder. Ingen betalning har dragits.':'Betalningen är genomförd via Stripe.';
+    $('done-test').innerHTML=o.test?'<p class="testbar" style="margin-top:20px"><span><b>Testläge.</b> Stripe är inte kopplat ännu, så den här ordern är bara en förhandsvisning.</span></p>':'';
+    $('done-items').innerHTML=lineItem(o.qty,false);
+    $('done-sum').innerHTML=sumRows({sub:o.sub,ship:o.ship,total:o.total});
+    $('done-addr').innerHTML='<small>Levereras till</small><span>'+esc(o.first+' '+o.last)+'</span>'+(o.co?'<span>'+esc(o.co)+'</span>':'')+'<span>'+esc(o.addr)+'</span><span>'+esc(o.zip+' '+o.city)+'</span><span class="muted" style="margin-top:6px">'+esc(o.phone)+'</span>';
+  }
+
+  renderBuy();renderAll();route();onScroll();
+})();
+</script>
