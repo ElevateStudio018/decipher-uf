@@ -480,6 +480,12 @@ a.cc-img:hover img{transform:scale(1.03)}
 .about + .faq .g{border-top:1px solid var(--line-l);padding-top:clamp(56px,6vw,80px)}
 .about + .faq{padding-top:0}
 
+.elevate{margin-top:24px;display:flex;justify-content:center}
+.elevate a{display:inline-flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;color:rgba(246,243,238,.55);text-decoration:none;transition:color .2s}
+.elevate a:hover{color:var(--white)}
+.elevate .em{display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(img/elevate-mark.png) center / contain no-repeat;mask:url(img/elevate-mark.png) center / contain no-repeat}
+@media (min-width:1024px){.elevate a{font-size:16px}}
+
 /* Brytpunkter */
 @media (max-width:1080px){
   .intro figure{grid-column:1 / span 5}
@@ -908,6 +914,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       <p>Samtliga namn, personer och händelser i våra fall är fiktiva, och alla bilder och illustrationer i spelmaterialet är AI-genererade. Fotona på den här sidan kommer från Pexels.</p>
       <p>© 2026 Decipher UF</p>
     </div>
+    <p class="elevate"><a href="https://elevatestudio.nu" target="_blank" rel="noopener"><span class="em" aria-hidden="true"></span>Byggd av Elevate Studio</a></p>
   </div>
 </footer>
 
