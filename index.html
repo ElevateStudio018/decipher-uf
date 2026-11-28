@@ -415,6 +415,71 @@ footer .g{row-gap:40px}
 .legal{margin-top:64px;padding-top:24px;border-top:1px solid var(--line-d);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:13px;color:var(--grey-d)}
 .legal p{max-width:72ch}
 
+
+/* Startsida: katalog */
+.crumbs{display:flex;gap:10px;align-items:center;font-size:14px;color:rgba(255,255,255,.7);margin-bottom:18px}
+.crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.crumbs a:hover{border-color:#fff}
+.home-hero .hero-img img{object-position:50% 40%}
+.home-hero::before{background:linear-gradient(180deg,rgba(12,11,11,.75) 0%,rgba(12,11,11,.55) 40%,rgba(12,11,11,.95) 100%)}
+.catalog{padding-block:clamp(80px,9vw,130px)}
+.cat-head{align-items:end;row-gap:16px;margin-bottom:clamp(36px,4vw,56px)}
+.cat-head h2{grid-column:1 / span 6;font-size:var(--fs-h2)}
+.cat-head p{grid-column:8 / span 5;color:var(--grey-l);font-size:var(--fs-lead);line-height:1.5}
+.cases{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
+.case-card{background:var(--paper-2);border:1px solid var(--line-l);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.cc-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--black)}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+a.cc-img:hover img{transform:scale(1.03)}
+.cc-tag{position:absolute;left:16px;top:16px;background:var(--red);color:#fff;font-size:13px;font-weight:500;border-radius:999px;padding:6px 12px}
+.cc-body{padding:clamp(20px,2.4vw,32px);display:grid;gap:10px}
+.cc-kicker{font-size:14px;font-weight:500;color:var(--red)}
+.case-card h3{font-size:clamp(30px,3vw,44px);letter-spacing:-.04em}
+.case-card h3 a{text-decoration:none}
+.case-card h3 a:hover{color:var(--red)}
+.cc-text{color:var(--grey-l);max-width:46ch}
+.cc-meta{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cc-meta li{font-size:13px;border:1px solid var(--line-l);border-radius:999px;padding:4px 12px;color:#3a3430}
+.cc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;padding-top:18px;border-top:1px solid var(--line-l)}
+.cc-price{font-size:26px;font-weight:600;letter-spacing:-.03em}
+.cc-acts{display:flex;flex-wrap:wrap;gap:8px}
+.case-card.soon{background:transparent;border-style:dashed}
+.case-card.soon .cc-img{aspect-ratio:16/13}
+.case-card.soon .cc-img img{opacity:.55}
+.cc-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);font-family:var(--mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#fff;border:2px solid var(--red);background:rgba(12,11,11,.5);border-radius:4px;padding:8px 14px;white-space:nowrap}
+.case-card.soon .cc-kicker{color:var(--grey-l)}
+.inside{padding-block:clamp(80px,9vw,120px)}
+.inside-head{align-items:end;row-gap:16px;margin-bottom:44px}
+.inside-head h2{grid-column:1 / span 6;font-size:var(--fs-h2)}
+.inside-head p{grid-column:8 / span 5;color:var(--grey-d);font-size:var(--fs-lead);line-height:1.5}
+.ins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-d)}
+.ins li{padding:24px 20px 8px 0;display:grid;gap:8px;align-content:start}
+.ins li + li{border-left:1px solid var(--line-d);padding-left:20px}
+.ins b{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.ins span{color:var(--grey-d);font-size:15px;line-height:1.5}
+.ins .seal b{color:var(--red)}
+.about{padding-block:clamp(80px,9vw,130px)}
+.about .g{row-gap:32px;align-items:start}
+.ab-l{grid-column:1 / span 5}
+.ab-l h2{font-size:var(--fs-h2);margin-top:18px}
+.ab-r{grid-column:7 / span 6;display:grid;gap:1em;font-size:var(--fs-lead);line-height:1.6;color:#2A2522;max-width:56ch;padding-top:8px}
+@media (max-width:1080px){
+  .cat-head h2,.cat-head p,.inside-head h2,.inside-head p{grid-column:1 / span 10}
+  .cases{grid-template-columns:1fr 1fr}
+  .ins{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ins li:nth-child(4){border-left:0;padding-left:0}
+  .ab-l,.ab-r{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .cat-head h2,.cat-head p,.inside-head h2,.inside-head p{grid-column:1 / -1}
+  .cases{grid-template-columns:1fr}
+  .ins{grid-template-columns:1fr}
+  .ins li,.ins li + li{border-left:0;padding-left:0;border-bottom:1px solid var(--line-d);padding-bottom:20px}
+}
+
+.about + .faq .g{border-top:1px solid var(--line-l);padding-top:clamp(56px,6vw,80px)}
+.about + .faq{padding-top:0}
+
 /* Brytpunkter */
 @media (max-width:1080px){
   .intro figure{grid-column:1 / span 5}
@@ -462,14 +527,13 @@ footer .g{row-gap:40px}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
     <ul class="links">
-      <li><a href="#fallet">Fallet</a></li>
-      <li><a href="#innehall">Innehåll</a></li>
+      <li><a href="#fall">Alla fall</a></li>
       <li><a href="#sa-funkar-det">Så funkar det</a></li>
-      <li><a href="#misstankta">De misstänkta</a></li>
+      <li><a href="#om">Om oss</a></li>
       <li><a href="#fragor">Frågor</a></li>
     </ul>
     <div class="nav-r">
-      <a class="btn btn-red btn-sm" href="#kop">Köp fallet</a>
+      <a class="btn btn-red btn-sm" href="#fall">Se alla fall</a>
       <button class="cart-btn" id="cart-open" type="button" aria-label="Varukorg, 0 varor"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="count" id="cart-count" hidden>0</span></button>
       <button class="btn btn-line btn-sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel">Meny</button>
     </div>
@@ -477,27 +541,166 @@ footer .g{row-gap:40px}
   <div class="panel" id="panel" hidden>
     <div class="wrap">
       <ul>
-        <li><a href="#fallet">Fallet</a></li>
-        <li><a href="#innehall">Innehåll</a></li>
+        <li><a href="#fall">Alla fall</a></li>
         <li><a href="#sa-funkar-det">Så funkar det</a></li>
-        <li><a href="#misstankta">De misstänkta</a></li>
+        <li><a href="#om">Om oss</a></li>
         <li><a href="#fragor">Frågor</a></li>
-        <li><a href="#kop" style="color:var(--red)">Köp fallet</a></li>
+        <li><a href="#fall" style="color:var(--red)">Se alla fall</a></li>
       </ul>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <div id="home-view">
+  <section class="hero home-hero">
+    <div class="hero-img"><img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" fetchpriority="high"></div>
+    <div class="wrap hero-body">
+      <p class="eyebrow rise">Decipher UF · Mordgåtor att lösa hemma</p>
+      <h1 class="rise d2">Mysterier ni löser själva.</h1>
+      <p class="sub rise d3">Protokoll, förhör, ledtrådar och ett förseglat facit. Allt i ett paket som skickas hem till er.</p>
+      <div class="ctas rise d3">
+        <a class="btn btn-red" href="#fall">Se alla fall <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="#sa-funkar-det">Så funkar det</a>
+      </div>
+    </div>
+    <div class="case-bar trust">
+      <div class="wrap">
+        <div><span>Leverans</span><b>Postpaket hem till er</b></div>
+        <div><span>Betalning</span><b>Säker kortbetalning</b></div>
+        <div><span>Svaret</span><b>Förseglat facit</b></div>
+        <div><span>Avsändare</span><b>Ett UF-företag</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper catalog" id="fall">
+    <div class="wrap">
+      <div class="g cat-head">
+        <h2>Alla fall</h2>
+        <p>Varje fall är en egen utredning med egna personer, platser och bevis.</p>
+      </div>
+      <div class="cases">
+        <article class="case-card">
+          <a class="cc-img" href="#fall-01" aria-label="Läs mer om Fall 01: Valborg"><img src="img/hero.webp" width="2000" height="1333" alt="En person med ficklampa i dimman en mörk natt" loading="lazy"><span class="cc-tag">Nyhet</span></a>
+          <div class="cc-body">
+            <p class="cc-kicker">Fall 01 · Mordgåta</p>
+            <h3><a href="#fall-01">Valborg</a></h3>
+            <p class="cc-text">Valborgsnatten 2022 hittas Emil Lund död vid Fyrisån i Uppsala. Polisen lade ner fallet. Sex vänner var där.</p>
+            <ul class="cc-meta"><li>Uppsala, 2022</li><li>6 misstänkta</li><li>10 delar bevis</li></ul>
+            <div class="cc-foot">
+              <b class="cc-price" data-price="unit">349 kr</b>
+              <div class="cc-acts">
+                <a class="btn btn-ghost-d btn-sm" href="#fall-01">Läs mer</a>
+                <button class="btn btn-red btn-sm" type="button" data-add-case>Lägg i varukorgen</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="case-card soon" aria-label="Fall 02, under utredning">
+          <div class="cc-img"><img src="img/avsparrning.webp" width="1200" height="1800" alt="" loading="lazy"><span class="cc-stamp">Under utredning</span></div>
+          <div class="cc-body">
+            <p class="cc-kicker">Fall 02</p>
+            <h3>Nästa fall</h3>
+            <p class="cc-text">Vi skriver på nästa utredning just nu.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper how" id="sa-funkar-det">
+    <div class="wrap">
+      <div class="g head">
+        <h2>Så funkar ett fall</h2>
+        <p>Ni behöver inga förkunskaper. Bara några vänner, ett bord och en kväll.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <img src="img/polaroid.webp" style="object-position:72% 80%" width="1400" height="933" alt="Utspridda polaroidbilder på ett bord i svagt ljus" loading="lazy">
+          <span class="n">Steg 1</span>
+          <h3>Beställ ett fall</h3>
+          <p>Fallet kommer som postpaket. Öppna det när ni är samlade och börja med brevet som ligger överst.</p>
+        </li>
+        <li class="step">
+          <img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" loading="lazy">
+          <span class="n">Steg 2</span>
+          <h3>Utred tillsammans</h3>
+          <p>Dela upp dokumenten, jämför förhören med bevisen och leta efter det som inte stämmer.</p>
+        </li>
+        <li class="step">
+          <img src="img/avsparrning.webp" width="1200" height="1800" alt="Avspärrningsband i mörkret" loading="lazy">
+          <span class="n">Steg 3</span>
+          <h3>Peka ut den skyldige</h3>
+          <p>När ni är överens bryter ni förseglingen på facit och ser om ni hade rätt.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="night-h">
+    <img src="img/spelkvall.webp" width="2000" height="1335" alt="Ett gäng vänner samlade runt ett bord med spelmaterial" loading="lazy">
+    <div class="wrap">
+      <h2 id="night-h">En kväll. Ett fall. Ett svar.</h2>
+      <p>Perfekt för spelkvällen, födelsedagen eller middagen där ni vill göra något annat än vanligt.</p>
+      <a class="btn btn-red" href="#fall">Se alla fall <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <section class="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <div class="g inside-head">
+        <h2 id="inside-h">Det här finns i ett fall</h2>
+        <p>Allt ser ut som material från en riktig utredning. Ingenting pekar rakt på någon.</p>
+      </div>
+      <ul class="ins">
+        <li><b>Dokument</b><span>Protokoll, rapporter och förhör att läsa och jämföra.</span></li>
+        <li><b>Digitala ledtrådar</b><span>Bilder och spår som ni öppnar med mobilen.</span></li>
+        <li><b>Tipstelefon</b><span>Ett riktigt nummer som går att ringa under utredningen.</span></li>
+        <li><b>Fysiska ledtrådar</b><span>Kvitton, kartor och annat som hittats.</span></li>
+        <li class="seal"><b>Förseglat facit</b><span>Öppnas sist. Då är spelet slut.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="paper about" id="om">
+    <div class="wrap g">
+      <div class="ab-l">
+        <p class="eyebrow">Om oss</p>
+        <h2>Vi skriver fallen. Ni löser dem.</h2>
+      </div>
+      <div class="ab-r">
+        <p>Decipher UF är ett UF-företag inom Ung Företagsamhet. Vi gör mysterier som man löser tillsammans runt ett bord, med material som ser ut och känns som en riktig utredning.</p>
+        <p>Vårt första fall, Valborg, utspelar sig i Uppsala natten till den 1 maj 2022.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper faq" id="fragor">
+    <div class="wrap g">
+      <h2>Vanliga frågor</h2>
+      <dl>
+        <div><dt>Har fallen hänt på riktigt?</dt><dd>Nej. Samtliga namn, personer och händelser i våra fall är fiktiva.</dd></div>
+        <div><dt>Hur får vi fallet?</dt><dd>Som postpaket till adressen ni anger i kassan.</dd></div>
+        <div><dt>Hur betalar jag?</dt><dd>Med kort. Betalningen sker på Stripes säkra betalsida.</dd></div>
+        <div><dt>Behöver vi en mobiltelefon?</dt><dd>Ja. I Fall 01: Valborg öppnar ni brottsplatsbilderna med en QR-kod och ringer tipstelefonen som ett vanligt samtal.</dd></div>
+        <div><dt>Vad händer när vi öppnar facit?</dt><dd>Då är spelet slut. Se till att ni är överens innan ni bryter förseglingen.</dd></div>
+      </dl>
+    </div>
+  </section>
+  </div>
+
+  <div id="case-view" hidden>
+  <section class="hero case-hero" id="fall-01">
     <div class="hero-img"><img src="img/hero.webp" width="2000" height="1333" alt="En ensam person med ficklampa i dimman en mörk natt" fetchpriority="high"></div>
     <div class="wrap hero-body">
-      <p class="eyebrow rise">En mordgåta från Decipher UF</p>
+      <nav class="crumbs rise" aria-label="Brödsmulor"><a href="#fall">Alla fall</a><span aria-hidden="true">/</span><span>Fall 01</span></nav>
+      <p class="eyebrow rise">Fall 01 · Mordgåta</p>
       <h1 class="rise d2">En person kom aldrig hem.</h1>
       <p class="sub rise d3">Valborgsnatten 2022 hittades Emil Lund död vid Fyrisån. Polisen lade ner fallet. Nu är det ert.</p>
       <div class="ctas rise d3">
         <a class="btn btn-red" href="#kop">Köp fallet · 349 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-line" href="#sa-funkar-det">Så funkar det</a>
+        <a class="btn btn-line" href="#innehall">Se vad som ingår</a>
       </div>
     </div>
     <div class="case-bar">
@@ -608,44 +811,6 @@ footer .g{row-gap:40px}
     </div>
   </section>
 
-  <section class="paper how" id="sa-funkar-det">
-    <div class="wrap">
-      <div class="g head">
-        <h2>Så går en kväll till</h2>
-        <p>Samla några vänner kring ett bord, dela upp bevisen mellan er och börja jämföra.</p>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <img src="img/polaroid.webp" style="object-position:72% 80%" width="1400" height="933" alt="Utspridda polaroidbilder på ett bord i svagt ljus" loading="lazy">
-          <span class="n">Steg 1</span>
-          <h3>Öppna fallet</h3>
-          <p>Läs introbrevet och tidningsartikeln. Där får ni veta vad som hände och vilka som var där.</p>
-        </li>
-        <li class="step">
-          <img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" loading="lazy">
-          <span class="n">Steg 2</span>
-          <h3>Gräv i bevisen</h3>
-          <p>Gå igenom mobilen, förhören och obduktionen. Ring tipstelefonen. Jämför klockslag och se vems berättelse som håller.</p>
-        </li>
-        <li class="step">
-          <img src="img/avsparrning.webp" width="1200" height="1800" alt="Avspärrningsband i mörkret" loading="lazy">
-          <span class="n">Steg 3</span>
-          <h3>Peka ut mördaren</h3>
-          <p>Besvara de fyra frågorna i introbrevet. Först när ni är säkra bryter ni förseglingen på facit.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="night" aria-labelledby="night-h">
-    <img src="img/spelkvall.webp" width="2000" height="1335" alt="Ett gäng vänner samlade runt ett bord med spelmaterial" loading="lazy">
-    <div class="wrap">
-      <h2 id="night-h">En kväll. Sex misstänkta. Ett svar.</h2>
-      <p>Perfekt för spelkvällen, födelsedagen eller middagen där ni vill göra något annat än vanligt.</p>
-      <a class="btn btn-red" href="#kop">Köp fallet · 349 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </section>
-
   <section class="cast" id="misstankta">
     <div class="wrap">
       <div class="g">
@@ -683,17 +848,6 @@ footer .g{row-gap:40px}
     </div>
   </section>
 
-  <section class="paper faq" id="fragor">
-    <div class="wrap g">
-      <h2>Bra att veta</h2>
-      <dl>
-        <div><dt>Har det här hänt på riktigt?</dt><dd>Nej. Samtliga namn, personer och händelser i fallet är fiktiva.</dd></div>
-        <div><dt>Behöver vi en mobiltelefon?</dt><dd>Ja. Brottsplatsbilderna öppnar ni med en QR-kod och tipstelefonen ringer ni som ett vanligt samtal.</dd></div>
-        <div><dt>Vad händer när vi öppnar facit?</dt><dd>Då är spelet slut. Se till att ni kan besvara alla fyra frågor innan ni bryter förseglingen.</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section class="order" id="kop">
     <div class="order-grid">
       <div class="text">
@@ -719,6 +873,7 @@ footer .g{row-gap:40px}
       <figure><img src="img/golv.webp" width="1200" height="1800" alt="Tre polaroidbilder på ett mörkt trägolv" loading="lazy"></figure>
     </div>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -726,32 +881,31 @@ footer .g{row-gap:40px}
     <div class="g">
       <div class="f-brand">
         <a class="brand" href="#top">Decipher<i>UF</i></a>
-        <p>Mordgåtor att lösa tillsammans. Ett UF-företag inom Ung Företagsamhet.</p>
+        <p>Mysterier att lösa tillsammans. Ett UF-företag inom Ung Företagsamhet.</p>
       </div>
       <div class="f-col">
-        <h4>Fallet</h4>
+        <h4>Butik</h4>
         <ul>
-          <li><a href="#fallet">Bakgrund</a></li>
-          <li><a href="#innehall">Innehåll</a></li>
-          <li><a href="#misstankta">De misstänkta</a></li>
+          <li><a href="#fall">Alla fall</a></li>
+          <li><a href="#fall-01">Fall 01: Valborg</a></li>
         </ul>
       </div>
       <div class="f-col">
-        <h4>Spela</h4>
+        <h4>Hjälp</h4>
         <ul>
           <li><a href="#sa-funkar-det">Så funkar det</a></li>
-          <li><a href="#fragor">Frågor</a></li>
-          <li><a href="#kop">Köp fallet</a></li>
+          <li><a href="#fragor">Vanliga frågor</a></li>
         </ul>
       </div>
       <div class="f-col">
-        <h4>Ärende</h4>
-        <p>22-0430-EL</p>
-        <p style="color:var(--grey-d);font-size:14px;margin-top:4px">Uppsala, 1 maj 2022</p>
+        <h4>Decipher UF</h4>
+        <ul>
+          <li><a href="#om">Om oss</a></li>
+        </ul>
       </div>
     </div>
     <div class="legal">
-      <p>Samtliga namn, personer och händelser i detta fall är fiktiva, och alla bilder och illustrationer i spelmaterialet är AI-genererade. Fotona på den här sidan kommer från Pexels.</p>
+      <p>Samtliga namn, personer och händelser i våra fall är fiktiva, och alla bilder och illustrationer i spelmaterialet är AI-genererade. Fotona på den här sidan kommer från Pexels.</p>
       <p>© 2026 Decipher UF</p>
     </div>
   </div>
@@ -770,13 +924,13 @@ footer .g{row-gap:40px}
 <div class="co" id="checkout" hidden>
   <header class="co-head">
     <div class="wrap">
-      <a class="back" href="#kop"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka<span class="hide-sm"> till butiken</span></a>
+      <a class="back" href="#fall"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka<span class="hide-sm"> till butiken</span></a>
       <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
       <span class="secure"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg><span>Säker kassa</span></span>
     </div>
   </header>
   <div class="wrap">
-    <div class="empty" id="co-empty" hidden><h1>Kassa</h1><p>Varukorgen är tom.</p><a class="btn btn-red" href="#kop">Se fallet</a></div>
+    <div class="empty" id="co-empty" hidden><h1>Kassa</h1><p>Varukorgen är tom.</p><a class="btn btn-red" href="#fall">Se alla fall</a></div>
     <div class="co-grid" id="co-grid">
       <div>
         <h1>Kassa</h1>
@@ -947,7 +1101,7 @@ footer .g{row-gap:40px}
       $('drawer-body').innerHTML=lineItem(cart.qty,true);
       $('drawer-foot').innerHTML='<dl class="sum">'+sumRows(t)+'</dl><a class="btn btn-red" href="#kassa">Till kassan</a><p class="fine">Säker kortbetalning via Stripe</p>';
     }else{
-      $('drawer-body').innerHTML='<div class="empty"><p>Varukorgen är tom.</p><a class="btn btn-dark btn-sm" href="#kop" data-closecart>Se fallet</a></div>';
+      $('drawer-body').innerHTML='<div class="empty"><p>Varukorgen är tom.</p><a class="btn btn-dark btn-sm" href="#fall" data-closecart>Se alla fall</a></div>';
       $('drawer-foot').innerHTML='';
     }
     // kassa
@@ -960,6 +1114,7 @@ footer .g{row-gap:40px}
   function renderBuy(){$('buy-qty').textContent=buyQty;var b=document.querySelectorAll('[data-q]');b[0].disabled=buyQty<=1;b[1].disabled=buyQty>=CONFIG.maxQty}
   document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){buyQty=Math.max(1,Math.min(CONFIG.maxQty,buyQty+Number(b.dataset.q)));renderBuy()})});
   $('add-cart').addEventListener('click',function(){setQty(cart.qty+buyQty);openCart()});
+  document.querySelectorAll('[data-add-case]').forEach(function(b){b.addEventListener('click',function(){setQty(cart.qty+1);openCart()})});
   $('buy-now').addEventListener('click',function(){if(!cart.qty)setQty(buyQty);location.hash='kassa'});
 
   /* Antal och ta bort i låda och kassa */
@@ -996,21 +1151,28 @@ footer .g{row-gap:40px}
   btn.addEventListener('click',function(){setMenu(panel.hidden)});
   panel.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
 
-  var view='shop';
+  var view='home';
+  var homeV=$('home-view'),caseV=$('case-view');
   function route(){
     var h=location.hash.replace('#','');
-    var next=h==='kassa'?'checkout':h==='tack'?'done':'shop';
-    if(next==='checkout'&&!cart.qty){next='checkout-empty'}
-    var shop=next==='shop';
+    var el=h?document.getElementById(h):null;
+    var next;
+    if(h==='kassa')next=cart.qty?'checkout':'checkout-empty';
+    else if(h==='tack')next='done';
+    else if(el&&caseV.contains(el))next='case';
+    else next='home';
+    var shop=next==='home'||next==='case';
     nav.hidden=!shop;main.hidden=!shop;foot.hidden=!shop;
+    homeV.hidden=next!=='home';caseV.hidden=next!=='case';
     $('checkout').hidden=!(next==='checkout'||next==='checkout-empty');
-    $('done').hidden=next!=='done';
     $('co-empty').hidden=next!=='checkout-empty';
     $('co-grid').hidden=next!=='checkout';
+    $('done').hidden=next!=='done';
     if(next==='done')renderDone();
-    if(!shop&&view!==next)window.scrollTo(0,0);
-    if(shop&&view!=='shop'&&!h){window.scrollTo(0,0)}
-    if(shop&&view!=='shop'&&h){var el=document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView()},0)}
+    if(view!==next){
+      if(shop&&el&&h!=='top'&&h!=='fall-01'){setTimeout(function(){el.scrollIntoView()},0)}
+      else window.scrollTo(0,0);
+    }else if(shop&&el){setTimeout(function(){el.scrollIntoView()},0)}
     view=next;onScroll();
   }
   window.addEventListener('hashchange',route);
