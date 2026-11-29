@@ -1017,9 +1017,9 @@ a.cc-img:hover img{transform:scale(1.03)}
 <dialog id="test-dlg" aria-labelledby="test-h">
   <div class="dlg">
     <h2 id="test-h">Testläge</h2>
-    <p>Stripe är inte kopplat till sidan ännu, så ingen betalning dras och inga kortuppgifter efterfrågas. När Decipher UF har lagt in sin Stripe-länk skickas kunden vidare till Stripes betalsida här.</p>
+    <p>Stripe är inte kopplat till sidan ännu, så ingen betalning dras och inga kortuppgifter efterfrågas. Beställningen sparas som testorder och syns i adminpanelen. När Decipher UF har lagt in sin Stripe-länk skickas kunden vidare till Stripes betalsida här.</p>
     <div class="acts">
-      <button class="btn btn-red btn-sm" type="button" id="sim-pay">Simulera lyckad betalning</button>
+      <button class="btn btn-red btn-sm" type="button" id="sim-pay">Lägg testorder</button>
       <button class="btn btn-ghost-d btn-sm" type="button" data-close>Avbryt</button>
     </div>
   </div>
@@ -1032,7 +1032,9 @@ a.cc-img:hover img{transform:scale(1.03)}
     product:{id:'valborg',name:'Valborgsmordet',meta:'Mordgåta i Uppsala',price:249,img:'img/kuvert.webp'},
     shipping:0,            // fraktkostnad i kronor för postpaket. 0 visas som "Ingår".
     maxQty:10,
-    stripePaymentLink:''   // t.ex. 'https://buy.stripe.com/xxxx'. Tomt = testläge.
+    stripePaymentLink:'',  // t.ex. 'https://buy.stripe.com/xxxx'. Tomt = testläge.
+    supabaseUrl:'https://qokznrqncgklfboptvfn.supabase.co',
+    supabaseKey:'sb_publishable_I4YwR_fCjdYSPQnjT9p91g_ldLnZoUd'   // publik nyckel. Beställningar sparas och syns i /admin.
   };
 
   var $=function(id){return document.getElementById(id)};
@@ -1219,25 +1221,38 @@ a.cc-img:hover img{transform:scale(1.03)}
     };
     store.set('decipher_pending_order',pending);
     if(CONFIG.stripePaymentLink){
-      var b=$('pay-btn');b.setAttribute('aria-busy','true');b.innerHTML='<span class="spinner" aria-hidden="true"></span> Skickar dig till Stripe';
-      var u=CONFIG.stripePaymentLink+(CONFIG.stripePaymentLink.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(pending.email)+'&client_reference_id='+encodeURIComponent(pending.id);
-      location.href=u;
+      var b=$('pay-btn');busy(b,'Sparar beställningen');
+      saveOrder(pending,false).then(function(no){
+        pending.id=no;store.set('decipher_pending_order',pending);
+        b.innerHTML='<span class="spinner" aria-hidden="true"></span> Skickar dig till Stripe';
+        location.href=CONFIG.stripePaymentLink+(CONFIG.stripePaymentLink.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(pending.email)+'&client_reference_id='+encodeURIComponent(no);
+      },function(){unbusy(b);$('err-sum').textContent='Beställningen kunde inte sparas. Kontrollera uppkopplingen och försök igen.'});
     }else{
       openDlg($('test-dlg'));
     }
   });
 
+  function busy(b,t){b.setAttribute('aria-busy','true');b.disabled=true;b.innerHTML='<span class="spinner" aria-hidden="true"></span> '+t}
+  function unbusy(b){b.removeAttribute('aria-busy');b.disabled=false;b.innerHTML='Betala <span data-price="total"></span>';renderAll()}
+  // Sparar beställningen i databasen. Priset räknas av servern; svaret är ordernumret.
+  function saveOrder(o,isTest){
+    return fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/place_order',{
+      method:'POST',
+      headers:{'apikey':CONFIG.supabaseKey,'Content-Type':'application/json'},
+      body:JSON.stringify({p_qty:o.qty,p_email:o.email,p_phone:o.phone,p_first_name:o.first,p_last_name:o.last,p_address:o.addr,p_address2:o.co||null,p_zip:o.zip,p_city:o.city,p_test:isTest})
+    }).then(function(r){if(!r.ok)throw new Error('save failed');return r.json()}).then(function(no){if(typeof no!=='string')throw new Error('bad');return no});
+  }
+
   $('sim-pay').addEventListener('click',function(){
     $('test-dlg').close();
-    var b=$('pay-btn');b.setAttribute('aria-busy','true');b.disabled=true;
-    b.innerHTML='<span class="spinner" aria-hidden="true"></span> Behandlar betalning';
-    setTimeout(function(){
+    var b=$('pay-btn');busy(b,'Sparar beställningen');$('err-sum').textContent='';
+    saveOrder(pending,true).then(function(no){
+      pending.id=no;
       store.set('decipher_last_order',pending);
       try{localStorage.removeItem('decipher_pending_order')}catch(e){}
-      cart.qty=0;saveCart();
-      b.removeAttribute('aria-busy');b.disabled=false;b.innerHTML='Betala <span data-price="total"></span>';renderAll();
+      cart.qty=0;saveCart();unbusy(b);
       location.hash='tack';
-    },1100);
+    },function(){unbusy(b);$('err-sum').textContent='Beställningen kunde inte sparas. Kontrollera uppkopplingen och försök igen.'});
   });
 
   /* ===== Bekräftelse ===== */

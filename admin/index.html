@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C0B0B">
+<title>Beställningar · Decipher UF</title>
+<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Adminpanel: samma palett som sajten. Mörkt sidhuvud, papper som arbetsyta, rött bara för handlingar. */
+:root{
+  --black:#0C0B0B; --black-2:#151313; --paper:#F2EFEA; --paper-2:#FAF8F5; --white:#FFFFFF;
+  --line:#D6D0C7; --line-d:rgba(255,255,255,.12); --grey:#615A53; --grey-d:#A39D96;
+  --red:#D11A2A; --red-dark:#A51221; --ok:#1F6F43; --ok-bg:#E3F1E8; --warn:#8A5A00; --warn-bg:#FFF4D6;
+  --sans:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gl:max(20px, env(safe-area-inset-left, 0px)); --gr:max(20px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--black);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:inherit;font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-line{border-color:var(--line);background:var(--white)}.btn-line:hover{border-color:var(--black)}
+.btn-ghost-d{border-color:rgba(255,255,255,.35);color:#fff}.btn-ghost-d:hover{background:#fff;color:var(--black)}
+.btn[aria-busy="true"]{opacity:.65;cursor:progress}
+.btn svg{width:16px;height:16px}
+
+/* Inloggning */
+.login{min-height:100vh;display:grid;place-items:center;background:var(--black);padding:40px var(--gr) 40px var(--gl)}
+.login-card{width:min(420px,100%);background:var(--paper-2);border-radius:22px;padding:clamp(24px,5vw,40px);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.login-card .mark{display:block;margin:0 auto 18px;height:92px;width:auto}
+.login-card h1{font-size:24px;letter-spacing:-.03em;margin:0;text-align:center}
+.login-card p.sub{color:var(--grey);text-align:center;margin:6px 0 24px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-size:14px;font-weight:500}
+.f input{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--black);font-size:16px}
+.f input:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 3px rgba(12,11,11,.1)}
+.login-card .btn{width:100%;margin-top:6px;min-height:52px}
+.msg{font-size:14px;color:var(--red-dark);min-height:1.4em;margin:10px 0 0;text-align:center}
+
+/* Panel */
+.top{background:var(--black);color:#fff;padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
+.brand img{height:50px;width:auto;display:block}
+.brand span{font-weight:600;font-size:17px;letter-spacing:-.01em;padding-left:14px;border-left:1px solid var(--line-d)}
+.top-r{display:flex;align-items:center;gap:10px}
+.who{font-size:13px;color:var(--grey-d)}
+main{padding-block:28px 64px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.head h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;margin:0;line-height:1.1}
+.head p{margin:4px 0 0;color:var(--grey);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat span{display:block;font-size:13px;color:var(--grey)}
+.stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat.todo b{color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.tabs button{border:0;background:transparent;border-radius:999px;min-height:38px;padding:0 16px;font-weight:500;font-size:14px;color:var(--grey);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--black);color:#fff}
+.tabs button .n{font-variant-numeric:tabular-nums;opacity:.7;margin-left:6px}
+.search{position:relative;flex:1;max-width:340px;min-width:200px}
+.search input{width:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 16px 0 40px;font-size:15px}
+.search input:focus{outline:none;border-color:var(--black)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--grey)}
+
+.list{display:grid;gap:10px}
+.order{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1.2fr) 120px 230px;gap:18px;align-items:start;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.order.done{background:#F5F3EF}
+.order.done .who-name,.order.done .no{color:var(--grey)}
+.no{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.03em}
+.date{font-size:13px;color:var(--grey);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px}
+.badge.test{background:var(--warn-bg);color:var(--warn)}
+.badge.wait{background:#F0E9DF;color:#6B5A44}
+.badge.paid{background:var(--ok-bg);color:var(--ok)}
+.who-name{font-weight:600}
+.addr{color:#2A2522;font-size:14px;line-height:1.5}
+.contact{font-size:14px;line-height:1.6;min-width:0}
+.contact a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.contact a:hover{border-color:var(--black)}
+.copy{margin-top:8px;border:0;background:none;padding:0;font-size:13px;color:var(--grey);text-decoration:underline;cursor:pointer;min-height:28px}
+.copy:hover{color:var(--black)}
+.sum{text-align:right}
+.sum b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.sum span{font-size:13px;color:var(--grey)}
+.ship{display:grid;gap:6px;justify-items:end;text-align:right}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:500;font-size:14px;user-select:none}
+.check:hover{border-color:var(--black)}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--grey);display:grid;place-items:center;margin:0;cursor:pointer;background:#fff}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check.on{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.stamp{font-size:13px;color:var(--ok);font-weight:500}
+.stamp.none{color:var(--grey);font-weight:400}
+
+.empty{text-align:center;padding:56px 20px;border:1.5px dashed var(--line);border-radius:18px;color:var(--grey)}
+.empty b{display:block;color:var(--black);font-size:17px;margin-bottom:4px}
+.foot{margin-top:18px;font-size:13px;color:var(--grey);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--black);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);z-index:50;max-width:calc(100vw - 32px)}
+.toast.err{background:var(--red-dark)}
+.skeleton{height:96px;border-radius:16px;background:linear-gradient(90deg,#ebe6de 0%,#f3efe9 50%,#ebe6de 100%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+@media (max-width:1000px){
+  .order{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px}
+  .order .c-no{grid-column:1}
+  .order .sum{grid-column:2;grid-row:1}
+  .order .c-addr{grid-column:1}
+  .order .contact{grid-column:2}
+  .order .ship{grid-column:1 / -1;justify-items:start;text-align:left;grid-template-columns:auto 1fr;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .order{grid-template-columns:1fr}
+  .order .sum,.order .contact,.order .c-addr,.order .c-no{grid-column:1;grid-row:auto}
+  .order .sum{text-align:left}
+  .order .ship{grid-template-columns:1fr}
+  .who{display:none}
+  .brand span{display:none}
+  .search{max-width:none;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="login-view" hidden>
+  <form class="login-card" id="login-form" novalidate>
+    <img class="mark" src="../img/logo-mork.png" alt="Decipher UF" width="431" height="349">
+    <h1>Beställningar</h1>
+    <p class="sub">Logga in för att hantera beställningarna.</p>
+    <div class="f"><label for="u">Användarnamn</label><input id="u" name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="f"><label for="p">Lösenord</label><input id="p" name="p" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-red" type="submit" id="login-btn">Logga in</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </form>
+</section>
+
+<div id="panel-view" hidden>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Till decipheruf.se"><img src="../img/logo-ljus.png" alt="Decipher" width="431" height="349"><span>Beställningar</span></a>
+      <div class="top-r">
+        <span class="who" id="who"></span>
+        <button class="btn btn-ghost-d" type="button" id="logout">Logga ut</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <h1>Beställningar</h1>
+        <p id="updated">Hämtar …</p>
+      </div>
+      <button class="btn btn-line" type="button" id="refresh"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Uppdatera</button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat todo"><span>Att skicka</span><b id="s-todo">–</b></div>
+      <div class="stat"><span>Skickade</span><b id="s-done">–</b></div>
+      <div class="stat"><span>Antal mordgåtor</span><b id="s-qty">–</b></div>
+      <div class="stat"><span>Ordervärde totalt</span><b id="s-sum">–</b></div>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Filtrera beställningar">
+        <button role="tab" aria-selected="true" data-f="ny">Att skicka<span class="n" id="n-ny"></span></button>
+        <button role="tab" aria-selected="false" data-f="skickad">Skickade<span class="n" id="n-skickad"></span></button>
+        <button role="tab" aria-selected="false" data-f="alla">Alla<span class="n" id="n-alla"></span></button>
+      </div>
+      <label class="search"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Sök namn, ordernummer, e-post eller ort" aria-label="Sök beställningar"></label>
+    </div>
+    <div class="list" id="list"><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="foot"><span>Beställningar som läggs i kassan på decipheruf.se hamnar här.</span><span id="count"></span></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  var SUPABASE_URL='https://qokznrqncgklfboptvfn.supabase.co';
+  var SUPABASE_KEY='sb_publishable_I4YwR_fCjdYSPQnjT9p91g_ldLnZoUd';   // publik nyckel, får ligga i koden
+  var USER_DOMAIN='@decipheruf.se';                                     // användarnamn "admin" = admin@decipheruf.se
+
+  var $=function(id){return document.getElementById(id)};
+  var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  var orders=[],filter='ny',query='',timer=null;
+
+  var kr=function(n){return new Intl.NumberFormat('sv-SE').format(n)+' kr'};
+  var dt=function(s){return new Intl.DateTimeFormat('sv-SE',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(s))};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function toast(t,err){var el=$('toast');el.textContent=t;el.classList.toggle('err',!!err);el.hidden=false;clearTimeout(el._t);el._t=setTimeout(function(){el.hidden=true},3200)}
+
+  /* ===== Inloggning ===== */
+  async function boot(){
+    var s=(await sb.auth.getSession()).data.session;
+    if(!s){showLogin();return}
+    var ok=await checkAdmin(s.user);
+    if(!ok){await sb.auth.signOut();showLogin('Kontot har inte behörighet till beställningarna.');return}
+    showPanel(s.user);
+  }
+  async function checkAdmin(user){
+    var r=await sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();
+    return !r.error&&!!r.data;
+  }
+  function showLogin(msg){$('panel-view').hidden=true;$('login-view').hidden=false;$('login-msg').textContent=msg||'';setTimeout(function(){$('u').focus()},50);clearInterval(timer)}
+  function showPanel(user){
+    $('login-view').hidden=true;$('panel-view').hidden=false;
+    var name=(user.user_metadata&&user.user_metadata.username)||user.email;
+    $('who').textContent='Inloggad som '+name;
+    load();clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(true)},60000);
+  }
+  $('login-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var u=$('u').value.trim(),p=$('p').value;
+    if(!u||!p){$('login-msg').textContent='Fyll i användarnamn och lösenord.';return}
+    var email=u.indexOf('@')>-1?u:u.toLowerCase()+USER_DOMAIN;
+    var b=$('login-btn');b.setAttribute('aria-busy','true');b.textContent='Loggar in …';$('login-msg').textContent='';
+    var r=await sb.auth.signInWithPassword({email:email,password:p});
+    b.removeAttribute('aria-busy');b.textContent='Logga in';
+    if(r.error){$('login-msg').textContent='Fel användarnamn eller lösenord.';$('p').select();return}
+    if(!(await checkAdmin(r.data.user))){await sb.auth.signOut();$('login-msg').textContent='Kontot har inte behörighet till beställningarna.';return}
+    $('p').value='';showPanel(r.data.user);
+  });
+  $('logout').addEventListener('click',async function(){await sb.auth.signOut();orders=[];showLogin()});
+
+  /* ===== Beställningar ===== */
+  async function load(quiet){
+    var r=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
+    if(r.error){
+      if(r.error.code==='PGRST301'||/JWT/i.test(r.error.message)){showLogin('Du har loggats ut. Logga in igen.');return}
+      if(!quiet)toast('Kunde inte hämta beställningarna. Försök igen.',true);return;
+    }
+    orders=r.data||[];
+    $('updated').textContent='Senast uppdaterad '+new Intl.DateTimeFormat('sv-SE',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+    render();
+  }
+  function payBadge(s){
+    if(s==='betald')return '<span class="badge paid">Betald</span>';
+    if(s==='väntar')return '<span class="badge wait">Väntar på betalning</span>';
+    return '<span class="badge test">Testorder</span>';
+  }
+  function match(o){
+    if(!query)return true;
+    var h=(o.order_no+' '+o.first_name+' '+o.last_name+' '+o.email+' '+o.city+' '+o.zip+' '+o.phone).toLowerCase();
+    return query.split(/\s+/).every(function(w){return h.indexOf(w)>-1});
+  }
+  function render(){
+    var todo=orders.filter(function(o){return o.status!=='skickad'}),done=orders.filter(function(o){return o.status==='skickad'});
+    $('s-todo').textContent=todo.length;$('s-done').textContent=done.length;
+    $('s-qty').textContent=orders.reduce(function(a,o){return a+o.qty},0);
+    $('s-sum').textContent=kr(orders.reduce(function(a,o){return a+o.total},0));
+    $('n-ny').textContent=todo.length;$('n-skickad').textContent=done.length;$('n-alla').textContent=orders.length;
+    var rows=(filter==='ny'?todo:filter==='skickad'?done:orders).filter(match);
+    $('count').textContent=rows.length+(rows.length===1?' beställning visas':' beställningar visas');
+    if(!rows.length){
+      var t=query?'Inga beställningar matchar sökningen.':filter==='ny'?'Inget att skicka just nu.':filter==='skickad'?'Inga skickade beställningar än.':'Inga beställningar än.';
+      var s=query?'Prova ett annat sökord.':filter==='ny'?'Nya beställningar från kassan dyker upp här.':'Beställningar från kassan på decipheruf.se hamnar här.';
+      $('list').innerHTML='<div class="empty"><b>'+t+'</b>'+s+'</div>';return;
+    }
+    $('list').innerHTML=rows.map(function(o){
+      var shipped=o.status==='skickad';
+      return '<article class="order'+(shipped?' done':'')+'" data-id="'+o.id+'">'+
+        '<div class="c-no"><div class="no">'+esc(o.order_no)+'</div><div class="date">'+dt(o.created_at)+'</div>'+payBadge(o.payment_status)+'</div>'+
+        '<div class="c-addr"><div class="who-name">'+esc(o.first_name+' '+o.last_name)+'</div><div class="addr">'+esc(o.address)+(o.address2?'<br>'+esc(o.address2):'')+'<br>'+esc(o.zip+' '+o.city)+'</div><button class="copy" type="button" data-copy="'+o.id+'">Kopiera adress</button></div>'+
+        '<div class="contact"><a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a><br>'+(o.phone?'<a href="tel:'+esc(o.phone.replace(/\s/g,''))+'">'+esc(o.phone)+'</a>':'')+'</div>'+
+        '<div class="sum"><b>'+kr(o.total)+'</b><span>'+o.qty+' × '+esc(o.product)+'</span></div>'+
+        '<div class="ship"><label class="check'+(shipped?' on':'')+'"><input type="checkbox" data-ship="'+o.id+'"'+(shipped?' checked':'')+'> '+(shipped?'Skickad':'Markera som skickad')+'</label>'+
+        '<span class="stamp'+(shipped?'':' none')+'">'+(shipped?'Skickad '+dt(o.shipped_at):'Inte skickad än')+'</span></div>'+
+      '</article>';
+    }).join('');
+  }
+
+  $('list').addEventListener('change',async function(e){
+    var cb=e.target.closest('[data-ship]');if(!cb)return;
+    var id=cb.getAttribute('data-ship'),want=cb.checked;cb.disabled=true;
+    var r=await sb.rpc('set_order_shipped',{p_id:id,p_shipped:want});
+    cb.disabled=false;
+    if(r.error){cb.checked=!want;toast('Det gick inte att spara. Försök igen.',true);return}
+    orders=orders.map(function(o){return o.id===id?r.data:o});
+    render();
+    toast(want?(r.data.order_no+' är markerad som skickad'):(r.data.order_no+' är flyttad tillbaka till Att skicka'));
+  });
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]');if(!b)return;
+    var o=orders.find(function(x){return x.id===b.getAttribute('data-copy')});if(!o)return;
+    var t=o.first_name+' '+o.last_name+'\n'+o.address+(o.address2?'\n'+o.address2:'')+'\n'+o.zip+' '+o.city;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Adressen är kopierad')},function(){toast('Kunde inte kopiera. Markera adressen och kopiera den själv.',true)});
+  });
+  document.querySelectorAll('.tabs [data-f]').forEach(function(b){b.addEventListener('click',function(){
+    filter=b.getAttribute('data-f');
+    document.querySelectorAll('.tabs [data-f]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
+    render();
+  })});
+  $('q').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
+  $('refresh').addEventListener('click',async function(){var b=this;b.setAttribute('aria-busy','true');await load();b.removeAttribute('aria-busy');toast('Listan är uppdaterad')});
+  sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT')showLogin()});
+
+  boot();
+})();
+</script>
+</body>
+</html>
