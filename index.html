@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B0B">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
 <title>Valborgsmordet · Decipher UF</title>
 <meta name="description" content="Valborgsmordet, en mordgåta som utspelar sig i Uppsala. Valborgsnatten 2022 kom en person aldrig hem. Nu är det upp till er att lösa fallet. Från Decipher UF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,6 +494,17 @@ a.cc-img:hover img{transform:scale(1.03)}
 .case-card.feature .cc-text{font-size:17px;line-height:1.65;max-width:52ch}
 @media (max-width:900px){.case-card.feature{grid-template-columns:1fr}.case-card.feature .cc-img{aspect-ratio:16/10}}
 
+/* Logga */
+.brand.logo{display:inline-flex;align-items:center;line-height:0}
+.brand.logo img{display:block;height:62px;width:auto}
+.co-head .brand.logo img{height:56px}
+.foot-logo img{height:120px!important}
+@media (max-width:760px){
+  .brand.logo img{height:52px}
+  .co-head .brand.logo img{height:46px}
+  .foot-logo img{height:96px!important}
+}
+
 /* Brytpunkter */
 @media (max-width:1080px){
   .intro figure{grid-column:1 / span 5}
@@ -532,12 +545,37 @@ a.cc-img:hover img{transform:scale(1.03)}
   .order figure{min-height:300px}
   .f-col{grid-column:span 6}
 }
+/* Mindre luft på mobil */
+@media (max-width:760px){
+  .catalog{padding-block:56px 36px}
+  .cat-head{margin-bottom:22px}
+  .how{padding-block:44px 64px}
+  .how .head{margin-bottom:28px}
+  .steps{gap:40px}
+  .step .n{margin-top:16px}
+  .night .wrap{padding-block:40px}
+  .about{padding-block:56px}
+  .about + .faq .g{padding-top:44px}
+  .faq{padding-block:0 56px}
+  .faq dl div{padding:20px 0}
+  .intro{padding-block:56px}
+  .intro .g{row-gap:32px}
+  .desk{padding-block:24px 64px}
+  .desk .g{row-gap:36px}
+  .cast{padding-block:56px}
+  .cast .g{row-gap:32px}
+  .questions{margin-top:56px}
+  .order .text{padding-block:56px 36px}
+  footer{padding-block:56px 32px}
+  .legal{margin-top:40px}
+}
+
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
+    <a class="brand logo" href="#top" aria-label="Decipher UF, till start"><img src="img/logo-ljus.png" alt="Decipher" width="431" height="349"></a>
     <ul class="links">
       <li><a href="#fall">Mordgåtan</a></li>
       <li><a href="#sa-funkar-det">Så funkar det</a></li>
@@ -661,7 +699,6 @@ a.cc-img:hover img{transform:scale(1.03)}
         <div><dt>Har det här hänt på riktigt?</dt><dd>Nej. Mordgåtan utspelar sig i Uppsala, men samtliga namn, personer och händelser är fiktiva.</dd></div>
         <div><dt>Hur får vi mordgåtan?</dt><dd>Som postpaket till adressen ni anger i kassan.</dd></div>
         <div><dt>Hur betalar jag?</dt><dd>Med kort. Betalningen sker på Stripes säkra betalsida.</dd></div>
-        <div><dt>Vad händer när vi öppnar facit?</dt><dd>Då är spelet slut. Se till att ni är överens innan ni bryter förseglingen.</dd></div>
       </dl>
     </div>
   </section>
@@ -817,7 +854,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   <div class="wrap">
     <div class="g">
       <div class="f-brand">
-        <a class="brand" href="#top">Decipher<i>UF</i></a>
+        <a class="brand logo foot-logo" href="#top" aria-label="Decipher UF, till start"><img src="img/logo-ljus.png" alt="Decipher" width="431" height="349"></a>
         <p>En mordgåta från Uppsala att lösa tillsammans. Ett UF-företag inom Ung Företagsamhet.</p>
       </div>
       <div class="f-col">
@@ -863,7 +900,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   <header class="co-head">
     <div class="wrap">
       <a class="back" href="#fall"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka<span class="hide-sm"> till butiken</span></a>
-      <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
+      <a class="brand logo" href="#top" aria-label="Decipher UF, till start"><img src="img/logo-ljus.png" alt="Decipher" width="431" height="349"></a>
       <span class="secure"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg><span>Säker kassa</span></span>
     </div>
   </header>
@@ -926,7 +963,7 @@ a.cc-img:hover img{transform:scale(1.03)}
 <div class="done" id="done" hidden>
   <header class="co-head">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
+      <a class="brand logo" href="#top" aria-label="Decipher UF, till start"><img src="img/logo-ljus.png" alt="Decipher" width="431" height="349"></a>
     </div>
   </header>
   <div class="wrap done-main">
