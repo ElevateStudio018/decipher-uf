@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B0B">
 <title>Decipher UF</title>
-<meta name="description" content="Valborg i Uppsala, 2022. En person kom aldrig hem. En mordgåta från Decipher UF med förundersökningsprotokoll, obduktionsrapport, förhör, tipstelefon och ett förseglat facit.">
+<meta name="description" content="Valborg, en mordgåta som utspelar sig i Uppsala. Valborgsnatten 2022 kom en person aldrig hem. Nu är det upp till er att lösa fallet. Från Decipher UF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -486,6 +486,12 @@ a.cc-img:hover img{transform:scale(1.03)}
 .elevate .em{display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(img/elevate-mark.png) center / contain no-repeat;mask:url(img/elevate-mark.png) center / contain no-repeat}
 @media (min-width:1024px){.elevate a{font-size:16px}}
 
+.case-card.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.case-card.feature .cc-img{aspect-ratio:auto;min-height:100%}
+.case-card.feature .cc-body{align-content:center;padding:clamp(24px,3.4vw,52px)}
+.case-card.feature .cc-text{font-size:17px;line-height:1.65;max-width:52ch}
+@media (max-width:900px){.case-card.feature{grid-template-columns:1fr}.case-card.feature .cc-img{aspect-ratio:16/10}}
+
 /* Brytpunkter */
 @media (max-width:1080px){
   .intro figure{grid-column:1 / span 5}
@@ -533,13 +539,13 @@ a.cc-img:hover img{transform:scale(1.03)}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Decipher UF, till start">Decipher<i>UF</i></a>
     <ul class="links">
-      <li><a href="#fall">Alla fall</a></li>
+      <li><a href="#fall">Mordgåtan</a></li>
       <li><a href="#sa-funkar-det">Så funkar det</a></li>
       <li><a href="#om">Om oss</a></li>
       <li><a href="#fragor">Frågor</a></li>
     </ul>
     <div class="nav-r">
-      <a class="btn btn-red btn-sm" href="#fall">Se alla fall</a>
+      <a class="btn btn-red btn-sm" href="#kop">Köp mordgåtan</a>
       <button class="cart-btn" id="cart-open" type="button" aria-label="Varukorg, 0 varor"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="count" id="cart-count" hidden>0</span></button>
       <button class="btn btn-line btn-sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel">Meny</button>
     </div>
@@ -547,11 +553,11 @@ a.cc-img:hover img{transform:scale(1.03)}
   <div class="panel" id="panel" hidden>
     <div class="wrap">
       <ul>
-        <li><a href="#fall">Alla fall</a></li>
+        <li><a href="#fall">Mordgåtan</a></li>
         <li><a href="#sa-funkar-det">Så funkar det</a></li>
         <li><a href="#om">Om oss</a></li>
         <li><a href="#fragor">Frågor</a></li>
-        <li><a href="#fall" style="color:var(--red)">Se alla fall</a></li>
+        <li><a href="#kop" style="color:var(--red)">Köp mordgåtan</a></li>
       </ul>
     </div>
   </div>
@@ -560,14 +566,14 @@ a.cc-img:hover img{transform:scale(1.03)}
 <main id="top">
   <div id="home-view">
   <section class="hero home-hero">
-    <div class="hero-img"><img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" fetchpriority="high"></div>
+    <div class="hero-img"><img src="img/uppsala.webp" width="1600" height="1200" alt="Fyrisån i Uppsala med ett vitt hus och ett stort träd vid vattnet" fetchpriority="high"></div>
     <div class="wrap hero-body">
-      <p class="eyebrow rise">Decipher UF · Mordgåtor att lösa hemma</p>
-      <h1 class="rise d2">Mysterier ni löser själva.</h1>
-      <p class="sub rise d3">Protokoll, förhör, ledtrådar och ett förseglat facit. Allt i ett paket som skickas hem till er.</p>
+      <p class="eyebrow rise">En mordgåta som utspelar sig i Uppsala</p>
+      <h1 class="rise d2">Ett mord i Uppsala. Ni löser det.</h1>
+      <p class="sub rise d3">Valborgsnatten 2022, vid Fyrisån. En mordgåta att lösa hemma, med material som ser ut som en riktig utredning.</p>
       <div class="ctas rise d3">
-        <a class="btn btn-red" href="#fall">Se alla fall <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-line" href="#sa-funkar-det">Så funkar det</a>
+        <a class="btn btn-red" href="#fall">Se mordgåtan <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="#sa-funkar-det">Så går det till</a>
       </div>
     </div>
   </section>
@@ -575,50 +581,40 @@ a.cc-img:hover img{transform:scale(1.03)}
   <section class="paper catalog" id="fall">
     <div class="wrap">
       <div class="g cat-head">
-        <h2>Alla fall</h2>
-        <p>Varje fall är en egen utredning med egna personer, platser och bevis.</p>
+        <h2>Mordgåtan</h2>
+        <p>Den utspelar sig i Uppsala, bland studenter, nationer och valborgsfirande längs Fyrisån.</p>
       </div>
-      <div class="cases">
-        <article class="case-card">
-          <a class="cc-img" href="#fall-01" aria-label="Läs mer om Fall 01: Valborg"><img src="img/hero.webp" width="2000" height="1333" alt="En person med ficklampa i dimman en mörk natt" loading="lazy"><span class="cc-tag">Nyhet</span></a>
-          <div class="cc-body">
-            <p class="cc-kicker">Fall 01 · Mordgåta</p>
-            <h3><a href="#fall-01">Valborg</a></h3>
-            <p class="cc-text">Valborgsnatten 2022 hittas Emil Lund död vid Fyrisån i Uppsala. Polisen lade ner fallet. Sex vänner var där.</p>
-            <ul class="cc-meta"><li>Uppsala, 2022</li><li>6 misstänkta</li><li>10 delar bevis</li></ul>
-            <div class="cc-foot">
-              <b class="cc-price" data-price="unit">349 kr</b>
-              <div class="cc-acts">
-                <a class="btn btn-ghost-d btn-sm" href="#fall-01">Läs mer</a>
-                <button class="btn btn-red btn-sm" type="button" data-add-case>Lägg i varukorgen</button>
-              </div>
+      <article class="case-card feature">
+        <a class="cc-img" href="#fall-01" aria-label="Läs mer om mordgåtan Valborg"><img src="img/hero.webp" width="2000" height="1333" alt="En person med ficklampa i dimman en mörk natt" loading="lazy"></a>
+        <div class="cc-body">
+          <p class="cc-kicker">Mordgåta · Uppsala</p>
+          <h3><a href="#fall-01">Valborg</a></h3>
+          <p class="cc-text">Det som började som en festlig valborgskväll 2022 slutade i tragedi när en person aldrig kom hem igen. Trots flera års utredning förblev fallet olöst. Men nu har fallet öppnat på nytt och det är upp till er att granska bevisen, följa spåren och avslöja sanningen bakom vad som egentligen hände den där kvällen.</p>
+          <ul class="cc-meta"><li>Utspelar sig i Uppsala</li><li>Valborg 2022</li><li>Förseglat facit</li></ul>
+          <div class="cc-foot">
+            <b class="cc-price" data-price="unit">249 kr</b>
+            <div class="cc-acts">
+              <a class="btn btn-ghost-d btn-sm" href="#fall-01">Läs mer</a>
+              <button class="btn btn-red btn-sm" type="button" data-add-case>Lägg i varukorgen</button>
             </div>
           </div>
-        </article>
-        <article class="case-card soon" aria-label="Fall 02, under utredning">
-          <div class="cc-img"><img src="img/avsparrning.webp" width="1200" height="1800" alt="" loading="lazy"><span class="cc-stamp">Under utredning</span></div>
-          <div class="cc-body">
-            <p class="cc-kicker">Fall 02</p>
-            <h3>Nästa fall</h3>
-            <p class="cc-text">Vi skriver på nästa utredning just nu.</p>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="paper how" id="sa-funkar-det">
     <div class="wrap">
       <div class="g head">
-        <h2>Så funkar ett fall</h2>
+        <h2>Så går det till</h2>
         <p>Ni behöver inga förkunskaper. Bara några vänner, ett bord och en kväll.</p>
       </div>
       <ol class="steps">
         <li class="step">
           <img src="img/polaroid.webp" style="object-position:72% 80%" width="1400" height="933" alt="Utspridda polaroidbilder på ett bord i svagt ljus" loading="lazy">
           <span class="n">Steg 1</span>
-          <h3>Beställ ett fall</h3>
-          <p>Fallet kommer som postpaket. Öppna det när ni är samlade och börja med brevet som ligger överst.</p>
+          <h3>Beställ mordgåtan</h3>
+          <p>Den kommer som postpaket. Öppna det när ni är samlade och börja med brevet som ligger överst.</p>
         </li>
         <li class="step">
           <img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" loading="lazy">
@@ -639,25 +635,9 @@ a.cc-img:hover img{transform:scale(1.03)}
   <section class="night" aria-labelledby="night-h">
     <img src="img/spelkvall.webp" width="2000" height="1335" alt="Ett gäng vänner samlade runt ett bord med spelmaterial" loading="lazy">
     <div class="wrap">
-      <h2 id="night-h">En kväll. Ett fall. Ett svar.</h2>
+      <h2 id="night-h">En kväll. Ett mord. Ett svar.</h2>
       <p>Perfekt för spelkvällen, födelsedagen eller middagen där ni vill göra något annat än vanligt.</p>
-      <a class="btn btn-red" href="#fall">Se alla fall <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </section>
-
-  <section class="inside" aria-labelledby="inside-h">
-    <div class="wrap">
-      <div class="g inside-head">
-        <h2 id="inside-h">Det här finns i ett fall</h2>
-        <p>Allt ser ut som material från en riktig utredning. Ingenting pekar rakt på någon.</p>
-      </div>
-      <ul class="ins">
-        <li><b>Dokument</b><span>Protokoll, rapporter och förhör att läsa och jämföra.</span></li>
-        <li><b>Digitala ledtrådar</b><span>Bilder och spår som ni öppnar med mobilen.</span></li>
-        <li><b>Tipstelefon</b><span>Ett riktigt nummer som går att ringa under utredningen.</span></li>
-        <li><b>Fysiska ledtrådar</b><span>Kvitton, kartor och annat som hittats.</span></li>
-        <li class="seal"><b>Förseglat facit</b><span>Öppnas sist. Då är spelet slut.</span></li>
-      </ul>
+      <a class="btn btn-red" href="#kop">Köp mordgåtan · 249 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 
@@ -665,11 +645,11 @@ a.cc-img:hover img{transform:scale(1.03)}
     <div class="wrap g">
       <div class="ab-l">
         <p class="eyebrow">Om oss</p>
-        <h2>Vi skriver fallen. Ni löser dem.</h2>
+        <h2>Vi skrev mordgåtan. Ni löser den.</h2>
       </div>
       <div class="ab-r">
-        <p>Decipher UF är ett UF-företag inom Ung Företagsamhet. Vi gör mysterier som man löser tillsammans runt ett bord, med material som ser ut och känns som en riktig utredning.</p>
-        <p>Vårt första fall, Valborg, utspelar sig i Uppsala natten till den 1 maj 2022.</p>
+        <p>Decipher UF är ett UF-företag inom Ung Företagsamhet. Vi har gjort en mordgåta som man löser tillsammans runt ett bord, med material som ser ut och känns som en riktig utredning.</p>
+        <p>Valborg utspelar sig i Uppsala natten till den 1 maj 2022, bland studenter, nationer och valborgsfirande längs Fyrisån.</p>
       </div>
     </div>
   </section>
@@ -678,10 +658,9 @@ a.cc-img:hover img{transform:scale(1.03)}
     <div class="wrap g">
       <h2>Vanliga frågor</h2>
       <dl>
-        <div><dt>Har fallen hänt på riktigt?</dt><dd>Nej. Samtliga namn, personer och händelser i våra fall är fiktiva.</dd></div>
-        <div><dt>Hur får vi fallet?</dt><dd>Som postpaket till adressen ni anger i kassan.</dd></div>
+        <div><dt>Har det här hänt på riktigt?</dt><dd>Nej. Mordgåtan utspelar sig i Uppsala, men samtliga namn, personer och händelser är fiktiva.</dd></div>
+        <div><dt>Hur får vi mordgåtan?</dt><dd>Som postpaket till adressen ni anger i kassan.</dd></div>
         <div><dt>Hur betalar jag?</dt><dd>Med kort. Betalningen sker på Stripes säkra betalsida.</dd></div>
-        <div><dt>Behöver vi en mobiltelefon?</dt><dd>Ja. I Fall 01: Valborg öppnar ni brottsplatsbilderna med en QR-kod och ringer tipstelefonen som ett vanligt samtal.</dd></div>
         <div><dt>Vad händer när vi öppnar facit?</dt><dd>Då är spelet slut. Se till att ni är överens innan ni bryter förseglingen.</dd></div>
       </dl>
     </div>
@@ -692,13 +671,13 @@ a.cc-img:hover img{transform:scale(1.03)}
   <section class="hero case-hero" id="fall-01">
     <div class="hero-img"><img src="img/hero.webp" width="2000" height="1333" alt="En ensam person med ficklampa i dimman en mörk natt" fetchpriority="high"></div>
     <div class="wrap hero-body">
-      <nav class="crumbs rise" aria-label="Brödsmulor"><a href="#fall">Alla fall</a><span aria-hidden="true">/</span><span>Fall 01</span></nav>
-      <p class="eyebrow rise">Fall 01 · Mordgåta</p>
+      <nav class="crumbs rise" aria-label="Brödsmulor"><a href="#top">Start</a><span aria-hidden="true">/</span><span>Valborg</span></nav>
+      <p class="eyebrow rise">Mordgåta · Uppsala</p>
       <h1 class="rise d2">En person kom aldrig hem.</h1>
       <p class="sub rise d3">Valborgsnatten 2022 hittades Emil Lund död vid Fyrisån. Polisen lade ner fallet. Nu är det ert.</p>
       <div class="ctas rise d3">
-        <a class="btn btn-red" href="#kop">Köp fallet · 349 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-line" href="#innehall">Se vad som ingår</a>
+        <a class="btn btn-red" href="#kop">Köp mordgåtan · 249 kr <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="#fallet">Läs om fallet</a>
       </div>
     </div>
     <div class="case-bar">
@@ -725,46 +704,6 @@ a.cc-img:hover img{transform:scale(1.03)}
           <p>Men inte av den anledningen någon hade tänkt sig. Trots flera års utredning lyckades polisen aldrig hitta tillräckligt med bevis för att lösa mordet. Till slut lades fallet ner.</p>
         </div>
         <p class="from">Ur introbrevet som öppnar fallet.</p>
-        <div class="keyfacts">
-          <div><b>10</b><span>delar bevismaterial</span></div>
-          <div><b>6</b><span>misstänkta</span></div>
-          <div><b>1</b><span>förseglat facit</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="kit" id="innehall">
-    <div class="wrap">
-      <div class="g head">
-        <h2>Allt som finns i utredningen. Inget mer, inget mindre.</h2>
-        <p>Papper att läsa, ledtrådar att undersöka och ett nummer att ringa. Svaret står inte i något av dem. Det måste ni lägga ihop själva.</p>
-      </div>
-      <div class="g body">
-        <figure><img src="img/arkivlada.webp" width="1600" height="1069" alt="Händer bläddrar i en arkivlåda under en skrivbordslampa" loading="lazy"></figure>
-        <div class="lists">
-          <div>
-            <h3>Att läsa</h3>
-            <ul>
-              <li>Introbrev</li>
-              <li>Förundersökningsprotokoll <small>SOS-samtal, första patrull</small></li>
-              <li>Obduktionsrapport</li>
-              <li>Förhör</li>
-              <li>Tidningsartikel</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Att undersöka och ringa</h3>
-            <ul>
-              <li>Emils mobil <small>Bilder, sms, kalender</small></li>
-              <li>Brottsplatsbilder <small>Via QR-kod</small></li>
-              <li>Karta över Uppsala</li>
-              <li>Kvitton och fysiska ledtrådar</li>
-              <li>Tipstelefon <small>Ett riktigt nummer</small></li>
-              <li class="sealed">Facit <small>Förseglat</small></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -849,9 +788,9 @@ a.cc-img:hover img{transform:scale(1.03)}
   <section class="order" id="kop">
     <div class="order-grid">
       <div class="text">
-        <p class="eyebrow">Fall 01 · Valborg</p>
+        <p class="eyebrow">Valborg · Mordgåta i Uppsala</p>
         <h2>Ta över utredningen.</h2>
-        <div class="price-row"><b data-price="unit">349 kr</b><span>per fall</span></div>
+        <div class="price-row"><b data-price="unit">249 kr</b><span>inklusive allt material</span></div>
         <ul class="incl">
           <li>Allt bevismaterial från utredningen</li>
           <li>Förseglat facit</li>
@@ -879,13 +818,13 @@ a.cc-img:hover img{transform:scale(1.03)}
     <div class="g">
       <div class="f-brand">
         <a class="brand" href="#top">Decipher<i>UF</i></a>
-        <p>Mysterier att lösa tillsammans. Ett UF-företag inom Ung Företagsamhet.</p>
+        <p>En mordgåta från Uppsala att lösa tillsammans. Ett UF-företag inom Ung Företagsamhet.</p>
       </div>
       <div class="f-col">
         <h4>Butik</h4>
         <ul>
-          <li><a href="#fall">Alla fall</a></li>
-          <li><a href="#fall-01">Fall 01: Valborg</a></li>
+          <li><a href="#fall-01">Mordgåtan Valborg</a></li>
+          <li><a href="#kop">Köp mordgåtan</a></li>
         </ul>
       </div>
       <div class="f-col">
@@ -903,7 +842,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       </div>
     </div>
     <div class="legal">
-      <p>Samtliga namn, personer och händelser i våra fall är fiktiva, och alla bilder och illustrationer i spelmaterialet är AI-genererade. Fotona på den här sidan kommer från Pexels.</p>
+      <p>Samtliga namn, personer och händelser i mordgåtan är fiktiva, och alla bilder och illustrationer i spelmaterialet är AI-genererade. Fotona på den här sidan kommer från Pexels.</p>
       <p>© 2026 Decipher UF</p>
     </div>
     <p class="elevate"><a href="https://elevatestudio.nu" target="_blank" rel="noopener"><span class="em" aria-hidden="true"></span>Byggd av Elevate Studio</a></p>
@@ -929,7 +868,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     </div>
   </header>
   <div class="wrap">
-    <div class="empty" id="co-empty" hidden><h1>Kassa</h1><p>Varukorgen är tom.</p><a class="btn btn-red" href="#fall">Se alla fall</a></div>
+    <div class="empty" id="co-empty" hidden><h1>Kassa</h1><p>Varukorgen är tom.</p><a class="btn btn-red" href="#fall">Se mordgåtan</a></div>
     <div class="co-grid" id="co-grid">
       <div>
         <h1>Kassa</h1>
@@ -964,7 +903,7 @@ a.cc-img:hover img{transform:scale(1.03)}
             <label class="terms" id="terms-wrap" for="c-terms"><input type="checkbox" id="c-terms" name="terms" required><span>Jag har läst och godkänner <button class="linkish" type="button" id="open-terms">köpvillkoren</button>.</span></label>
             <div class="pay-box">
               <p class="err-sum" id="err-sum" role="alert"></p>
-              <button class="btn btn-red btn-pay" type="submit" id="pay-btn">Betala <span data-price="total">349 kr</span></button>
+              <button class="btn btn-red btn-pay" type="submit" id="pay-btn">Betala <span data-price="total">249 kr</span></button>
               <p class="fine"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg>Betalningen hanteras av Stripe.</p>
             </div>
           </section>
@@ -972,7 +911,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       </div>
 
       <aside class="summary" aria-labelledby="sum-h">
-        <button class="sum-toggle" type="button" id="sum-toggle" aria-expanded="false" aria-controls="sum-inner"><span>Visa ordersammanfattning</span><b><span data-price="total">349 kr</span> <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:inline;vertical-align:middle"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>
+        <button class="sum-toggle" type="button" id="sum-toggle" aria-expanded="false" aria-controls="sum-inner"><span>Visa ordersammanfattning</span><b><span data-price="total">249 kr</span> <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:inline;vertical-align:middle"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>
         <div class="sum-inner" id="sum-inner">
           <h2 id="sum-h">Din order</h2>
           <div id="co-items"></div>
@@ -1021,7 +960,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     <h3>Säljare</h3>
     <p>Decipher UF, ett UF-företag inom Ung Företagsamhet.</p>
     <h3>Pris och betalning</h3>
-    <p>Priset för ett fall är 349 kr. Betalning sker med kort via Stripe när du lägger beställningen.</p>
+    <p>Priset är 249 kr. Betalning sker med kort via Stripe när du lägger beställningen.</p>
     <h3>Leverans</h3>
     <p>Fallet skickas som postpaket till den adress du anger i kassan.</p>
     <h3>Ångerrätt</h3>
@@ -1049,7 +988,7 @@ a.cc-img:hover img{transform:scale(1.03)}
 (function(){
   /* ===== Inställningar ===== */
   var CONFIG={
-    product:{id:'fall-01',name:'Fall 01: Valborg',meta:'Mordgåta, Uppsala 2022',price:349,img:'img/arkivlada.webp'},
+    product:{id:'valborg',name:'Valborg',meta:'Mordgåta i Uppsala',price:249,img:'img/arkivlada.webp'},
     shipping:0,            // fraktkostnad i kronor för postpaket. 0 visas som "Ingår".
     maxQty:10,
     stripePaymentLink:''   // t.ex. 'https://buy.stripe.com/xxxx'. Tomt = testläge.
@@ -1100,7 +1039,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       $('drawer-body').innerHTML=lineItem(cart.qty,true);
       $('drawer-foot').innerHTML='<dl class="sum">'+sumRows(t)+'</dl><a class="btn btn-red" href="#kassa">Till kassan</a><p class="fine">Säker kortbetalning via Stripe</p>';
     }else{
-      $('drawer-body').innerHTML='<div class="empty"><p>Varukorgen är tom.</p><a class="btn btn-dark btn-sm" href="#fall" data-closecart>Se alla fall</a></div>';
+      $('drawer-body').innerHTML='<div class="empty"><p>Varukorgen är tom.</p><a class="btn btn-dark btn-sm" href="#fall" data-closecart>Se mordgåtan</a></div>';
       $('drawer-foot').innerHTML='';
     }
     // kassa
