@@ -1035,7 +1035,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     product:{id:'valborg',name:'Valborgsmordet',meta:'Mordgåta i Uppsala',price:249,img:'img/kuvert.webp'},
     shipping:49,           // frakt med PostNord i kronor per beställning (samma värde som i databasfunktionen place_order)
     maxQty:10,
-    stripePaymentLink:'',  // t.ex. 'https://buy.stripe.com/xxxx'. Tomt = testläge.
+    stripeCheckout:false,  // true = betalning via Stripe Checkout (funktionen create-checkout). false = testorder utan betalning.
     supabaseUrl:'https://qokznrqncgklfboptvfn.supabase.co',
     supabaseKey:'sb_publishable_I4YwR_fCjdYSPQnjT9p91g_ldLnZoUd'   // publik nyckel. Beställningar sparas och syns i /admin.
   };
@@ -1220,16 +1220,16 @@ a.cc-img:hover img{transform:scale(1.03)}
       unit:CONFIG.product.price,sub:t.sub,ship:t.ship,total:t.total,
       email:f.email.value.trim(),phone:f.phone.value.trim(),
       first:f.first.value.trim(),last:f.last.value.trim(),addr:f.addr.value.trim(),co:f.co.value.trim(),
-      zip:f.zip.value.trim(),city:f.city.value.trim(),test:!CONFIG.stripePaymentLink
+      zip:f.zip.value.trim(),city:f.city.value.trim(),test:!CONFIG.stripeCheckout
     };
     store.set('decipher_pending_order',pending);
-    if(CONFIG.stripePaymentLink){
+    if(CONFIG.stripeCheckout){
       var b=$('pay-btn');busy(b,'Sparar beställningen');
       saveOrder(pending,false).then(function(no){
         pending.id=no;store.set('decipher_pending_order',pending);
         b.innerHTML='<span class="spinner" aria-hidden="true"></span> Skickar dig till Stripe';
-        location.href=CONFIG.stripePaymentLink+(CONFIG.stripePaymentLink.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(pending.email)+'&client_reference_id='+encodeURIComponent(no);
-      },function(){unbusy(b);$('err-sum').textContent='Beställningen kunde inte sparas. Kontrollera uppkopplingen och försök igen.'});
+        return startCheckout(no);
+      }).then(function(url){location.href=url},function(){unbusy(b);$('err-sum').textContent='Betalningen kunde inte startas. Kontrollera uppkopplingen och försök igen.'});
     }else{
       openDlg($('test-dlg'));
     }
@@ -1244,6 +1244,13 @@ a.cc-img:hover img{transform:scale(1.03)}
       headers:{'apikey':CONFIG.supabaseKey,'Content-Type':'application/json'},
       body:JSON.stringify({p_qty:o.qty,p_email:o.email,p_phone:o.phone,p_first_name:o.first,p_last_name:o.last,p_address:o.addr,p_address2:o.co||null,p_zip:o.zip,p_city:o.city,p_test:isTest})
     }).then(function(r){if(!r.ok)throw new Error('save failed');return r.json()}).then(function(no){if(typeof no!=='string')throw new Error('bad');return no});
+  }
+
+  // Skapar Stripes betalsida på servern utifrån den sparade beställningen och returnerar adressen dit.
+  function startCheckout(no){
+    return fetch(CONFIG.supabaseUrl+'/functions/v1/create-checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_no:no})
+    }).then(function(r){return r.json().then(function(d){if(!r.ok||!d.url)throw new Error(d.error||'checkout');return d.url})});
   }
 
   $('sim-pay').addEventListener('click',function(){

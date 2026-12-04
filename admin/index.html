@@ -85,6 +85,7 @@ main{padding-block:28px 64px}
 .badge.test{background:var(--warn-bg);color:var(--warn)}
 .badge.wait{background:#F0E9DF;color:#6B5A44}
 .badge.paid{background:var(--ok-bg);color:var(--ok)}
+.badge.fail{background:#FBE3E5;color:var(--red-dark)}
 .who-name{font-weight:600}
 .addr{color:#2A2522;font-size:14px;line-height:1.5}
 .contact{font-size:14px;line-height:1.6;min-width:0}
@@ -250,6 +251,7 @@ main{padding-block:28px 64px}
   function payBadge(s){
     if(s==='betald')return '<span class="badge paid">Betald</span>';
     if(s==='väntar')return '<span class="badge wait">Väntar på betalning</span>';
+    if(s==='misslyckad')return '<span class="badge fail">Betalning misslyckades</span>';
     return '<span class="badge test">Testorder</span>';
   }
   function match(o){
