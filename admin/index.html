@@ -276,7 +276,7 @@ main{padding-block:28px 64px}
         '<div class="c-no"><div class="no">'+esc(o.order_no)+'</div><div class="date">'+dt(o.created_at)+'</div>'+payBadge(o.payment_status)+'</div>'+
         '<div class="c-addr"><div class="who-name">'+esc(o.first_name+' '+o.last_name)+'</div><div class="addr">'+esc(o.address)+(o.address2?'<br>'+esc(o.address2):'')+'<br>'+esc(o.zip+' '+o.city)+'</div><button class="copy" type="button" data-copy="'+o.id+'">Kopiera adress</button></div>'+
         '<div class="contact"><a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a><br>'+(o.phone?'<a href="tel:'+esc(o.phone.replace(/\s/g,''))+'">'+esc(o.phone)+'</a>':'')+'</div>'+
-        '<div class="sum"><b>'+kr(o.total)+'</b><span>'+o.qty+' × '+esc(o.product)+'</span></div>'+
+        '<div class="sum"><b>'+kr(o.total)+'</b><span>'+o.qty+' × '+esc(o.product)+(o.shipping?'<br>inkl. frakt '+kr(o.shipping):'')+'</span></div>'+
         '<div class="ship"><label class="check'+(shipped?' on':'')+'"><input type="checkbox" data-ship="'+o.id+'"'+(shipped?' checked':'')+'> '+(shipped?'Skickad':'Markera som skickad')+'</label>'+
         '<span class="stamp'+(shipped?'':' none')+'">'+(shipped?'Skickad '+dt(o.shipped_at):'Inte skickad än')+'</span></div>'+
       '</article>';

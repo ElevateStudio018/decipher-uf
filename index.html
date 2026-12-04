@@ -509,6 +509,9 @@ a.cc-img:hover img{transform:scale(1.03)}
 .case-card.feature .cc-img img{object-fit:contain;width:100%;height:100%;max-height:640px}
 @media (max-width:900px){.case-card.feature .cc-img{aspect-ratio:1/1}}
 
+.cc-pricebox{display:grid;gap:0}
+.cc-pricebox small{font-size:13px;color:var(--grey-l)}
+
 /* Brytpunkter */
 @media (max-width:1080px){
   .intro figure{grid-column:1 / span 5}
@@ -634,7 +637,7 @@ a.cc-img:hover img{transform:scale(1.03)}
           <p class="cc-text">Det som började som en festlig valborgskväll 2022 slutade i tragedi när en person aldrig kom hem igen. Trots en tids utredning lades ärendet ner och fallet förblev olöst. Men nu har fallet öppnat på nytt och det är upp till er att granska bevisen, följa spåren och avslöja sanningen bakom vad som egentligen hände den där kvällen.</p>
           <ul class="cc-meta"><li>Utspelar sig i Uppsala</li><li>Valborg 2022</li></ul>
           <div class="cc-foot">
-            <b class="cc-price" data-price="unit">249 kr</b>
+            <span class="cc-pricebox"><b class="cc-price" data-price="unit">249 kr</b><small>+ 49 kr frakt</small></span>
             <div class="cc-acts">
               <a class="btn btn-ghost-d btn-sm" href="#fall-01">Läs mer</a>
               <button class="btn btn-red btn-sm" type="button" data-add-case>Lägg i varukorgen</button>
@@ -656,7 +659,7 @@ a.cc-img:hover img{transform:scale(1.03)}
           <img src="img/kuvert-steg.webp" width="960" height="1200" alt="Decipher UF:s utredningskuvert med texten Valborgsmordet" loading="lazy">
           <span class="n">Steg 1</span>
           <h3>Beställ mordgåtan</h3>
-          <p>Den kommer som postpaket. Öppna det när ni är samlade och börja med brevet som ligger överst.</p>
+          <p>Den kommer med PostNord. Öppna paketet när ni är samlade och börja med brevet som ligger överst.</p>
         </li>
         <li class="step">
           <img src="img/tavla2.webp" width="1600" height="1066" alt="Anslagstavla med foton, kartor och trådar mellan ledtrådar" loading="lazy">
@@ -701,7 +704,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       <h2>Vanliga frågor</h2>
       <dl>
         <div><dt>Har det här hänt på riktigt?</dt><dd>Nej. Mordgåtan utspelar sig i Uppsala, men samtliga namn, personer och händelser är fiktiva.</dd></div>
-        <div><dt>Hur får vi mordgåtan?</dt><dd>Som postpaket till adressen ni anger i kassan.</dd></div>
+        <div><dt>Hur får vi mordgåtan?</dt><dd>Med PostNord till adressen ni anger i kassan. Frakten kostar 49 kr per beställning.</dd></div>
         <div><dt>Hur betalar jag?</dt><dd>Med kort. Betalningen sker på Stripes säkra betalsida.</dd></div>
       </dl>
     </div>
@@ -835,7 +838,7 @@ a.cc-img:hover img{transform:scale(1.03)}
         <ul class="incl">
           <li>Allt bevismaterial från utredningen</li>
           <li>Förseglat facit</li>
-          <li>Skickas som postpaket</li>
+          <li>Skickas med PostNord, frakt 49 kr</li>
         </ul>
         <div class="buy">
           <div class="qty" role="group" aria-label="Antal fall">
@@ -933,7 +936,7 @@ a.cc-img:hover img{transform:scale(1.03)}
               <div class="f"><label for="c-city">Ort</label><input id="c-city" name="city" autocomplete="address-level2" required><p class="err" id="c-city-e"></p></div>
               <div class="f full"><label>Land</label><p class="static">Sverige</p></div>
               <div class="full">
-                <label class="opt" for="c-ship"><input type="radio" id="c-ship" name="ship" value="post" checked><span class="o-body"><b>Postpaket</b><small>Skickas med post till adressen ovan.</small></span><span class="o-price" data-price="ship">Ingår</span></label>
+                <label class="opt" for="c-ship"><input type="radio" id="c-ship" name="ship" value="post" checked><span class="o-body"><b>PostNord</b><small>Skickas med PostNord till adressen ovan.</small></span><span class="o-price" data-price="ship">Ingår</span></label>
               </div>
             </div>
           </section>
@@ -980,7 +983,7 @@ a.cc-img:hover img{transform:scale(1.03)}
         <div id="done-test"></div>
         <ol class="next">
           <li><span class="n">1</span><div><b>Betalning</b><span id="done-pay">Betalningen är genomförd.</span></div></li>
-          <li><span class="n">2</span><div><b>Vi packar och skickar</b><span>Fallet skickas som postpaket till adressen i ordern.</span></div></li>
+          <li><span class="n">2</span><div><b>Vi packar och skickar</b><span>Vi skickar mordgåtan med PostNord till adressen i ordern.</span></div></li>
           <li><span class="n">3</span><div><b>Öppna när ni är redo</b><span>Samla gänget och börja med introbrevet. Facit öppnar ni sist.</span></div></li>
         </ol>
         <a class="btn btn-red" href="#top">Tillbaka till startsidan</a>
@@ -1001,9 +1004,9 @@ a.cc-img:hover img{transform:scale(1.03)}
     <h3>Säljare</h3>
     <p>Decipher UF, ett UF-företag inom Ung Företagsamhet.</p>
     <h3>Pris och betalning</h3>
-    <p>Priset är 249 kr. Betalning sker med kort via Stripe när du lägger beställningen.</p>
+    <p>Priset är 249 kr per mordgåta. Till det kommer frakt med PostNord för 49 kr per beställning. Betalning sker med kort via Stripe när du lägger beställningen.</p>
     <h3>Leverans</h3>
-    <p>Fallet skickas som postpaket till den adress du anger i kassan.</p>
+    <p>Mordgåtan skickas med PostNord till den adress du anger i kassan. Frakten kostar 49 kr per beställning.</p>
     <h3>Ångerrätt</h3>
     <p>Du har 14 dagars ångerrätt enligt distansavtalslagen, räknat från dagen du tar emot varan. Kontakta oss inom den tiden om du vill ångra köpet.</p>
     <h3>Reklamation</h3>
@@ -1030,7 +1033,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   /* ===== Inställningar ===== */
   var CONFIG={
     product:{id:'valborg',name:'Valborgsmordet',meta:'Mordgåta i Uppsala',price:249,img:'img/kuvert.webp'},
-    shipping:0,            // fraktkostnad i kronor för postpaket. 0 visas som "Ingår".
+    shipping:49,           // frakt med PostNord i kronor per beställning (samma värde som i databasfunktionen place_order)
     maxQty:10,
     stripePaymentLink:'',  // t.ex. 'https://buy.stripe.com/xxxx'. Tomt = testläge.
     supabaseUrl:'https://qokznrqncgklfboptvfn.supabase.co',
@@ -1066,7 +1069,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   }
   function sumRows(t){
     return '<div><dt class="muted">Delsumma</dt><dd>'+fmt(t.sub)+'</dd></div>'+
-      '<div><dt class="muted">Frakt, postpaket</dt><dd>'+(t.ship?fmt(t.ship):'Ingår')+'</dd></div>'+
+      '<div><dt class="muted">Frakt, PostNord</dt><dd>'+(t.ship?fmt(t.ship):'Ingår')+'</dd></div>'+
       '<div class="total"><dt>Totalt</dt><dd>'+fmt(t.total)+'</dd></div>';
   }
 

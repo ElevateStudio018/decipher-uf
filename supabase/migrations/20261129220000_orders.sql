@@ -47,7 +47,7 @@ grant select on public.orders to authenticated;
 revoke all on public.admins from anon;
 grant select on public.admins to authenticated;
 
--- Kassan anropar denna. Priset (249 kr) och frakten räknas här, inte i webbläsaren.
+-- Kassan anropar denna. Priset (249 kr) och frakten med PostNord (49 kr) räknas här, inte i webbläsaren.
 create or replace function public.place_order(
   p_qty integer, p_email text, p_phone text, p_first_name text, p_last_name text,
   p_address text, p_address2 text, p_zip text, p_city text, p_test boolean default true
@@ -55,7 +55,7 @@ create or replace function public.place_order(
 language plpgsql security definer set search_path = public as $$
 declare
   v_unit constant integer := 249;
-  v_ship constant integer := 0;
+  v_ship constant integer := 49;
   v_no text;
   v_chars constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   i integer;
