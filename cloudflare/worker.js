@@ -67,7 +67,12 @@ async function stripe(env, path, { method = "GET", body, idem } = {}) {
   if (idem) headers["Idempotency-Key"] = idem;
   const r = await fetch(`https://api.stripe.com/v1/${path}`, { method, headers, body });
   const data = await r.json();
-  if (!r.ok) throw new Error(data?.error?.message || `Stripe ${r.status}`);
+  if (!r.ok) {
+    const err = new Error(data?.error?.message || `Stripe ${r.status}`);
+    // Felkod som går att visa utan att avslöja något: behörighet, fel nyckel eller annat.
+    err.code = r.status === 401 ? "stripe_nyckel_ogiltig" : r.status === 403 || /permission/i.test(err.message) ? "stripe_behorighet_saknas" : "stripe_fel";
+    throw err;
+  }
   return data;
 }
 
@@ -132,10 +137,10 @@ async function createCheckout(req, env) {
   const prices = await stripe(env, "prices?active=true&lookup_keys[]=valborgsmordet_sek&lookup_keys[]=frakt_postnord_sek");
   const game = prices.data.find((p) => p.lookup_key === "valborgsmordet_sek");
   const ship = prices.data.find((p) => p.lookup_key === "frakt_postnord_sek");
-  if (!game || !ship) throw new Error("Priser saknas i Stripe");
+  if (!game || !ship) throw Object.assign(new Error("Priser saknas i Stripe"), { code: "stripe_priser_saknas" });
   // Stripes priser måste stämma med beloppet i databasen.
   if (game.unit_amount !== o.unit_price * 100 || ship.unit_amount !== o.shipping * 100 || o.total !== o.qty * o.unit_price + o.shipping) {
-    throw new Error("Priset i Stripe stämmer inte med beställningen");
+    throw Object.assign(new Error("Priset i Stripe stämmer inte med beställningen"), { code: "stripe_pris_avviker" });
   }
   const p = new URLSearchParams();
   p.set("mode", "payment");
@@ -232,7 +237,7 @@ export default {
     } catch (e) {
       console.error(pathname, e && e.message);
       if (pathname === "/api/stripe-webhook") return new Response("Error", { status: 500 }); // Stripe försöker igen
-      return json(req, { error: "Något gick fel. Försök igen." }, 500);
+      return json(req, { error: "Något gick fel. Försök igen.", code: (e && e.code) || "serverfel" }, 500);
     }
   },
 };
