@@ -22,6 +22,8 @@ const INTEGRATION_ID = "decipher-checkout-qkzmvbtr";
 const ALLOWED_ORIGINS = ["https://decipheruf.se", "https://www.decipheruf.se", "https://elevatestudio018.github.io"];
 const SESSION_HOURS = 12;
 const enc = new TextEncoder();
+// Stripe-nyckeln får heta STRIPE_SECRET_KEY eller STRIPE_SECRET_KEY_sandbox (testnyckel).
+const stripeKey = (env) => env.STRIPE_SECRET_KEY || env.STRIPE_SECRET_KEY_sandbox || "";
 
 /* ---------- hjälpfunktioner ---------- */
 function corsHeaders(req) {
@@ -63,7 +65,7 @@ function newOrderNo() {
 const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 async function stripe(env, path, { method = "GET", body, idem } = {}) {
-  const headers = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Stripe-Version": STRIPE_VERSION };
+  const headers = { Authorization: `Bearer ${stripeKey(env)}`, "Stripe-Version": STRIPE_VERSION };
   if (body) headers["Content-Type"] = "application/x-www-form-urlencoded";
   if (idem) headers["Idempotency-Key"] = idem;
   const r = await fetch(`https://api.stripe.com/v1/${path}`, { method, headers, body });
@@ -127,7 +129,7 @@ async function createOrder(req, env) {
 }
 
 async function createCheckout(req, env) {
-  if (!env.STRIPE_SECRET_KEY) return json(req, { error: "Betalningen är inte konfigurerad" }, 503);
+  if (!stripeKey(env)) return json(req, { error: "Betalningen är inte konfigurerad" }, 503);
   const { order_no } = await req.json().catch(() => ({}));
   if (typeof order_no !== "string" || !/^DEC-[A-Z0-9]{6}$/.test(order_no)) return json(req, { error: "Ogiltigt ordernummer" }, 400);
   const o = await env.DB.prepare("SELECT * FROM orders WHERE order_no = ?1").bind(order_no).first();
@@ -164,7 +166,7 @@ async function createCheckout(req, env) {
 
 // Reserv till webhooken: när kunden kommer tillbaka kontrolleras betalningen direkt hos Stripe.
 async function confirmPayment(req, env) {
-  if (!env.STRIPE_SECRET_KEY) return json(req, { error: "Betalningen är inte konfigurerad" }, 503);
+  if (!stripeKey(env)) return json(req, { error: "Betalningen är inte konfigurerad" }, 503);
   const { session_id } = await req.json().catch(() => ({}));
   if (typeof session_id !== "string" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(session_id)) return json(req, { error: "Ogiltig session" }, 400);
   const s = await stripe(env, `checkout/sessions/${session_id}`);
