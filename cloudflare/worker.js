@@ -3,13 +3,14 @@
 //   POST /api/orders                 kassan sparar en beställning (pris räknas här)
 //   POST /api/checkout               skapar Stripe Checkout för en sparad beställning
 //   POST /api/stripe-webhook         Stripe meddelar betalning (signaturen verifieras)
+//   POST /api/confirm                reserv: kontrollerar betalningen när kunden kommer tillbaka
 //   POST /api/admin/login            inloggning till adminpanelen
 //   GET  /api/admin/orders           lista beställningar (kräver inloggning)
 //   POST /api/admin/orders/shipped   markera skickad / inte skickad (kräver inloggning)
 //
 // Bindningar och hemligheter (Cloudflare → Workers → decipher-api → Settings):
 //   DB                     D1-databasen decipher-uf
-//   STRIPE_SECRET_KEY      Stripe-nyckel (helst begränsad, rk_)
+//   STRIPE_SECRET_KEY      Stripe-nyckel (helst begränsad, rk_, med Checkout Sessions: Write)
 //   STRIPE_WEBHOOK_SECRET  signeringsnyckel för Stripe-webhooken
 //   SESSION_SECRET         slumpad nyckel som signerar inloggningar
 
@@ -134,19 +135,18 @@ async function createCheckout(req, env) {
   if (o.payment_status === "betald") return json(req, { error: "Beställningen är redan betald" }, 409);
   if (Date.now() - Date.parse(o.created_at) > 24 * 3600e3) return json(req, { error: "Beställningen är för gammal, gör en ny" }, 410);
 
-  const prices = await stripe(env, "prices?active=true&lookup_keys[]=valborgsmordet_sek&lookup_keys[]=frakt_postnord_sek");
-  const game = prices.data.find((p) => p.lookup_key === "valborgsmordet_sek");
-  const ship = prices.data.find((p) => p.lookup_key === "frakt_postnord_sek");
-  if (!game || !ship) throw Object.assign(new Error("Priser saknas i Stripe"), { code: "stripe_priser_saknas" });
-  // Stripes priser måste stämma med beloppet i databasen.
-  if (game.unit_amount !== o.unit_price * 100 || ship.unit_amount !== o.shipping * 100 || o.total !== o.qty * o.unit_price + o.shipping) {
-    throw Object.assign(new Error("Priset i Stripe stämmer inte med beställningen"), { code: "stripe_pris_avviker" });
-  }
+  if (o.total !== o.qty * o.unit_price + o.shipping) throw Object.assign(new Error("Beloppet stämmer inte"), { code: "belopp_avviker" });
   const p = new URLSearchParams();
   p.set("mode", "payment");
-  p.set("line_items[0][price]", game.id);
+  // Namn och belopp skickas direkt (från databasen), så inga produkter behöver finnas i Stripe-kontot.
+  p.set("line_items[0][price_data][currency]", "sek");
+  p.set("line_items[0][price_data][unit_amount]", String(o.unit_price * 100));
+  p.set("line_items[0][price_data][product_data][name]", o.product || "Valborgsmordet");
+  p.set("line_items[0][price_data][product_data][description]", "Mordgåta som utspelar sig i Uppsala");
   p.set("line_items[0][quantity]", String(o.qty));
-  p.set("line_items[1][price]", ship.id);
+  p.set("line_items[1][price_data][currency]", "sek");
+  p.set("line_items[1][price_data][unit_amount]", String(o.shipping * 100));
+  p.set("line_items[1][price_data][product_data][name]", "Frakt PostNord");
   p.set("line_items[1][quantity]", "1");
   p.set("customer_email", o.email);
   p.set("client_reference_id", o.order_no);
@@ -154,12 +154,28 @@ async function createCheckout(req, env) {
   p.set("payment_intent_data[metadata][order_no]", o.order_no);
   p.set("payment_intent_data[description]", `Decipher UF ${o.order_no}`);
   p.set("locale", "sv");
-  p.set("success_url", `${SITE}/?betalning=klar#tack`);
+  p.set("success_url", `${SITE}/?betalning=klar&session_id={CHECKOUT_SESSION_ID}#tack`);
   p.set("cancel_url", `${SITE}/#kassa`);
   p.set("integration_identifier", INTEGRATION_ID);
   const session = await stripe(env, "checkout/sessions", { method: "POST", body: p, idem: `checkout-${o.order_no}` });
   await env.DB.prepare("UPDATE orders SET stripe_session_id = ?1 WHERE id = ?2").bind(session.id, o.id).run();
   return json(req, { url: session.url });
+}
+
+// Reserv till webhooken: när kunden kommer tillbaka kontrolleras betalningen direkt hos Stripe.
+async function confirmPayment(req, env) {
+  if (!env.STRIPE_SECRET_KEY) return json(req, { error: "Betalningen är inte konfigurerad" }, 503);
+  const { session_id } = await req.json().catch(() => ({}));
+  if (typeof session_id !== "string" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(session_id)) return json(req, { error: "Ogiltig session" }, 400);
+  const s = await stripe(env, `checkout/sessions/${session_id}`);
+  const orderNo = s.client_reference_id;
+  if (!orderNo) return json(req, { error: "Okänd beställning" }, 404);
+  const paid = s.payment_status && s.payment_status !== "unpaid";
+  if (paid) {
+    await env.DB.prepare("UPDATE orders SET payment_status = 'betald', paid_at = ?1, stripe_session_id = ?2 WHERE order_no = ?3 AND payment_status <> 'betald'")
+      .bind(new Date().toISOString(), s.id, orderNo).run();
+  }
+  return json(req, { order_no: orderNo, paid: !!paid });
 }
 
 async function stripeWebhook(req, env) {
@@ -229,6 +245,7 @@ export default {
       if (req.method === "POST" && pathname === "/api/orders") return await createOrder(req, env);
       if (req.method === "POST" && pathname === "/api/checkout") return await createCheckout(req, env);
       if (req.method === "POST" && pathname === "/api/stripe-webhook") return await stripeWebhook(req, env);
+      if (req.method === "POST" && pathname === "/api/confirm") return await confirmPayment(req, env);
       if (req.method === "POST" && pathname === "/api/admin/login") return await adminLogin(req, env);
       if (req.method === "GET" && pathname === "/api/admin/orders") return await adminOrders(req, env);
       if (req.method === "POST" && pathname === "/api/admin/orders/shipped") return await adminShipped(req, env);

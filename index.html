@@ -1035,7 +1035,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     product:{id:'valborg',name:'Valborgsmordet',meta:'Mordgåta i Uppsala',price:249,img:'img/kuvert.webp'},
     shipping:49,           // frakt med PostNord i kronor per beställning (samma värde som i databasfunktionen place_order)
     maxQty:10,
-    stripeCheckout:false,  // true = betalning via Stripe Checkout (funktionen create-checkout). false = testorder utan betalning.
+    stripeCheckout:true,   // true = betalning via Stripe Checkout (Workern skapar betalsidan). false = testorder utan betalning.
     apiUrl:'https://decipher-api.per-j-mattsson.workers.dev'   // serverdelen på Cloudflare Workers. Beställningar sparas där och syns i /admin.
   };
 
@@ -1285,6 +1285,14 @@ a.cc-img:hover img{transform:scale(1.03)}
     $('done-sum').innerHTML=sumRows({sub:o.sub,ship:o.ship,total:o.total});
     $('done-addr').innerHTML='<small>Levereras till</small><span>'+esc(o.first+' '+o.last)+'</span>'+(o.co?'<span>'+esc(o.co)+'</span>':'')+'<span>'+esc(o.addr)+'</span><span>'+esc(o.zip+' '+o.city)+'</span><span class="muted" style="margin-top:6px">'+esc(o.phone)+'</span>';
   }
+
+  // Kommer kunden tillbaka från Stripe: be Workern kontrollera betalningen (reserv till webhooken).
+  (function(){
+    var sid=new URLSearchParams(location.search).get('session_id');
+    if(!sid)return;
+    fetch(CONFIG.apiUrl+'/api/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})}).catch(function(){});
+    try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  })();
 
   renderBuy();renderAll();route();onScroll();
 })();
