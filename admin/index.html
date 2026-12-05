@@ -188,15 +188,22 @@ main{padding-block:28px 64px}
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
-  var SUPABASE_URL='https://qokznrqncgklfboptvfn.supabase.co';
-  var SUPABASE_KEY='sb_publishable_I4YwR_fCjdYSPQnjT9p91g_ldLnZoUd';   // publik nyckel, får ligga i koden
-  var USER_DOMAIN='@decipheruf.se';                                     // användarnamn "admin" = admin@decipheruf.se
+  var API='https://decipher-api.per-j-mattsson.workers.dev';   // serverdelen på Cloudflare Workers
+  var TOKEN_KEY='decipher_admin_token';
 
   var $=function(id){return document.getElementById(id)};
-  var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  function getToken(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return ''}}
+  function setToken(t){try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+  // Anropar Workern. Svarar den 401 är inloggningen ogiltig eller har gått ut.
+  async function api(path,opts){
+    opts=opts||{};
+    var h={'Content-Type':'application/json'};var t=getToken();if(t)h.Authorization='Bearer '+t;
+    var r=await fetch(API+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined});
+    var d=await r.json().catch(function(){return {}});
+    return {ok:r.ok,status:r.status,data:d};
+  }
   var orders=[],filter='ny',query='',timer=null;
 
   var kr=function(n){return new Intl.NumberFormat('sv-SE').format(n)+' kr'};
@@ -206,47 +213,37 @@ main{padding-block:28px 64px}
 
   /* ===== Inloggning ===== */
   async function boot(){
-    var s=(await sb.auth.getSession()).data.session;
-    if(!s){showLogin();return}
-    var ok=await checkAdmin(s.user);
-    if(!ok){await sb.auth.signOut();showLogin('Kontot har inte behörighet till beställningarna.');return}
-    showPanel(s.user);
-  }
-  async function checkAdmin(user){
-    var r=await sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();
-    return !r.error&&!!r.data;
+    if(!getToken()){showLogin();return}
+    var r=await api('/api/admin/orders');
+    if(r.status===401){setToken('');showLogin();return}
+    showPanel(r.data.username||'admin',r.ok?r.data.orders:null);
   }
   function showLogin(msg){$('panel-view').hidden=true;$('login-view').hidden=false;$('login-msg').textContent=msg||'';setTimeout(function(){$('u').focus()},50);clearInterval(timer)}
-  function showPanel(user){
+  function showPanel(name,initial){
     $('login-view').hidden=true;$('panel-view').hidden=false;
-    var name=(user.user_metadata&&user.user_metadata.username)||user.email;
     $('who').textContent='Inloggad som '+name;
-    load();clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(true)},60000);
+    if(initial){orders=initial;stamp();render()}else{load()}
+    clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(true)},60000);
   }
   $('login-form').addEventListener('submit',async function(e){
     e.preventDefault();
     var u=$('u').value.trim(),p=$('p').value;
     if(!u||!p){$('login-msg').textContent='Fyll i användarnamn och lösenord.';return}
-    var email=u.indexOf('@')>-1?u:u.toLowerCase()+USER_DOMAIN;
     var b=$('login-btn');b.setAttribute('aria-busy','true');b.textContent='Loggar in …';$('login-msg').textContent='';
-    var r=await sb.auth.signInWithPassword({email:email,password:p});
+    var r;try{r=await api('/api/admin/login',{method:'POST',body:{username:u,password:p}})}catch(err){r={ok:false,status:0}}
     b.removeAttribute('aria-busy');b.textContent='Logga in';
-    if(r.error){$('login-msg').textContent='Fel användarnamn eller lösenord.';$('p').select();return}
-    if(!(await checkAdmin(r.data.user))){await sb.auth.signOut();$('login-msg').textContent='Kontot har inte behörighet till beställningarna.';return}
-    $('p').value='';showPanel(r.data.user);
+    if(!r.ok||!r.data.token){$('login-msg').textContent=r.status===401?'Fel användarnamn eller lösenord.':'Det gick inte att logga in. Kontrollera uppkopplingen och försök igen.';$('p').select();return}
+    setToken(r.data.token);$('p').value='';showPanel(r.data.username);
   });
-  $('logout').addEventListener('click',async function(){await sb.auth.signOut();orders=[];showLogin()});
+  $('logout').addEventListener('click',function(){setToken('');orders=[];showLogin()});
 
   /* ===== Beställningar ===== */
+  function stamp(){$('updated').textContent='Senast uppdaterad '+new Intl.DateTimeFormat('sv-SE',{hour:'2-digit',minute:'2-digit'}).format(new Date())}
   async function load(quiet){
-    var r=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
-    if(r.error){
-      if(r.error.code==='PGRST301'||/JWT/i.test(r.error.message)){showLogin('Du har loggats ut. Logga in igen.');return}
-      if(!quiet)toast('Kunde inte hämta beställningarna. Försök igen.',true);return;
-    }
-    orders=r.data||[];
-    $('updated').textContent='Senast uppdaterad '+new Intl.DateTimeFormat('sv-SE',{hour:'2-digit',minute:'2-digit'}).format(new Date());
-    render();
+    var r;try{r=await api('/api/admin/orders')}catch(err){r={ok:false,status:0}}
+    if(r.status===401){setToken('');showLogin('Du har loggats ut. Logga in igen.');return}
+    if(!r.ok){if(!quiet)toast('Kunde inte hämta beställningarna. Försök igen.',true);return}
+    orders=r.data.orders||[];stamp();render();
   }
   function payBadge(s){
     if(s==='betald')return '<span class="badge paid">Betald</span>';
@@ -288,12 +285,14 @@ main{padding-block:28px 64px}
   $('list').addEventListener('change',async function(e){
     var cb=e.target.closest('[data-ship]');if(!cb)return;
     var id=cb.getAttribute('data-ship'),want=cb.checked;cb.disabled=true;
-    var r=await sb.rpc('set_order_shipped',{p_id:id,p_shipped:want});
+    var r;try{r=await api('/api/admin/orders/shipped',{method:'POST',body:{id:id,shipped:want}})}catch(err){r={ok:false,status:0}}
     cb.disabled=false;
-    if(r.error){cb.checked=!want;toast('Det gick inte att spara. Försök igen.',true);return}
-    orders=orders.map(function(o){return o.id===id?r.data:o});
+    if(r.status===401){setToken('');showLogin('Du har loggats ut. Logga in igen.');return}
+    if(!r.ok||!r.data.order){cb.checked=!want;toast('Det gick inte att spara. Försök igen.',true);return}
+    var o2=r.data.order;
+    orders=orders.map(function(o){return o.id===id?o2:o});
     render();
-    toast(want?(r.data.order_no+' är markerad som skickad'):(r.data.order_no+' är flyttad tillbaka till Att skicka'));
+    toast(want?(o2.order_no+' är markerad som skickad'):(o2.order_no+' är flyttad tillbaka till Att skicka'));
   });
   $('list').addEventListener('click',function(e){
     var b=e.target.closest('[data-copy]');if(!b)return;
@@ -308,7 +307,6 @@ main{padding-block:28px 64px}
   })});
   $('q').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
   $('refresh').addEventListener('click',async function(){var b=this;b.setAttribute('aria-busy','true');await load();b.removeAttribute('aria-busy');toast('Listan är uppdaterad')});
-  sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT')showLogin()});
 
   boot();
 })();

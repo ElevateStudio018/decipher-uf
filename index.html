@@ -1036,8 +1036,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     shipping:49,           // frakt med PostNord i kronor per beställning (samma värde som i databasfunktionen place_order)
     maxQty:10,
     stripeCheckout:false,  // true = betalning via Stripe Checkout (funktionen create-checkout). false = testorder utan betalning.
-    supabaseUrl:'https://qokznrqncgklfboptvfn.supabase.co',
-    supabaseKey:'sb_publishable_I4YwR_fCjdYSPQnjT9p91g_ldLnZoUd'   // publik nyckel. Beställningar sparas och syns i /admin.
+    apiUrl:'https://decipher-api.per-j-mattsson.workers.dev'   // serverdelen på Cloudflare Workers. Beställningar sparas där och syns i /admin.
   };
 
   var $=function(id){return document.getElementById(id)};
@@ -1239,16 +1238,16 @@ a.cc-img:hover img{transform:scale(1.03)}
   function unbusy(b){b.removeAttribute('aria-busy');b.disabled=false;b.innerHTML='Betala <span data-price="total"></span>';renderAll()}
   // Sparar beställningen i databasen. Priset räknas av servern; svaret är ordernumret.
   function saveOrder(o,isTest){
-    return fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/place_order',{
+    return fetch(CONFIG.apiUrl+'/api/orders',{
       method:'POST',
-      headers:{'apikey':CONFIG.supabaseKey,'Content-Type':'application/json'},
-      body:JSON.stringify({p_qty:o.qty,p_email:o.email,p_phone:o.phone,p_first_name:o.first,p_last_name:o.last,p_address:o.addr,p_address2:o.co||null,p_zip:o.zip,p_city:o.city,p_test:isTest})
-    }).then(function(r){if(!r.ok)throw new Error('save failed');return r.json()}).then(function(no){if(typeof no!=='string')throw new Error('bad');return no});
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({qty:o.qty,email:o.email,phone:o.phone,first_name:o.first,last_name:o.last,address:o.addr,address2:o.co||'',zip:o.zip,city:o.city,test:isTest})
+    }).then(function(r){return r.json().then(function(d){if(!r.ok||typeof d.order_no!=='string')throw new Error(d.error||'save failed');return d.order_no})});
   }
 
   // Skapar Stripes betalsida på servern utifrån den sparade beställningen och returnerar adressen dit.
   function startCheckout(no){
-    return fetch(CONFIG.supabaseUrl+'/functions/v1/create-checkout',{
+    return fetch(CONFIG.apiUrl+'/api/checkout',{
       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_no:no})
     }).then(function(r){return r.json().then(function(d){if(!r.ok||!d.url)throw new Error(d.error||'checkout');return d.url})});
   }
