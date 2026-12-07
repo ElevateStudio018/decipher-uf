@@ -84,7 +84,8 @@ p{margin:0}
 .panel ul{list-style:none;margin:0;padding:8px 0 28px}
 .panel a{display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line-d);text-decoration:none;font-size:26px;font-weight:500;letter-spacing:-.02em}
 @media (max-width:1000px){.links{display:none}.menu-btn{display:inline-flex}}
-@media (max-width:520px){.nav-r .btn-red{display:none}}
+@media (max-width:520px){.nav-r{gap:6px}.nav-buy{padding-left:16px;padding-right:16px}.nav-buy .xs-hide{display:none}}
+[id]{scroll-margin-top:84px}
 
 /* Hero */
 .hero{position:relative;min-height:min(92vh,920px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
@@ -590,7 +591,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       <li><a href="#fragor">Frågor</a></li>
     </ul>
     <div class="nav-r">
-      <a class="btn btn-red btn-sm" href="#kop">Köp mordgåtan</a>
+      <a class="btn btn-red btn-sm nav-buy" href="#kop">Köp<span class="xs-hide"> mordgåtan</span></a>
       <button class="cart-btn" id="cart-open" type="button" aria-label="Varukorg, 0 varor"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="count" id="cart-count" hidden>0</span></button>
       <button class="btn btn-line btn-sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel">Meny</button>
     </div>
@@ -1099,6 +1100,8 @@ a.cc-img:hover img{transform:scale(1.03)}
   $('add-cart').addEventListener('click',function(){setQty(cart.qty+buyQty);openCart()});
   document.querySelectorAll('[data-add-case]').forEach(function(b){b.addEventListener('click',function(){setQty(cart.qty+1);openCart()})});
   $('buy-now').addEventListener('click',function(){if(!cart.qty)setQty(buyQty);location.hash='kassa'});
+  /* Alla "Köp mordgåtan"-länkar går direkt till kassan (lägger 1 st i varukorgen om den är tom) */
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href="#kop"]');if(!a)return;e.preventDefault();if(!cart.qty)setQty(1);location.hash='kassa'});
 
   /* Antal och ta bort i låda och kassa */
   document.addEventListener('click',function(e){
