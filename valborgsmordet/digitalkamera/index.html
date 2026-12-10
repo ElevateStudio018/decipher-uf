@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<title>Digitalkamera</title>
+<style>
+/* Uppspelningsläget på en kompaktkamera: svart skärm, LCD-text, rutnät och helskärmsvisning. */
+@font-face { font-family: "LCD"; src: url("lcd.ttf"); }
+:root { --bg: #0b0c0e; --panel: #15171b; --ink: #e9ece8; --dim: #8b918c; --lcd: #b9f3c4; --line: #2a2d33; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: "LCD", ui-monospace, Menlo, monospace; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+header { max-width: 1100px; margin: 0 auto 14px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.play { width: 0; height: 0; border-left: 14px solid var(--lcd); border-top: 9px solid transparent; border-bottom: 9px solid transparent; flex: none; }
+header h1 { font-size: 17px; font-weight: 400; letter-spacing: 0.08em; color: var(--lcd); }
+header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-space: nowrap; text-align: right; line-height: 1.35; }
+.bat { display: inline-block; width: 22px; height: 11px; border: 1.5px solid var(--dim); border-radius: 2px; position: relative; vertical-align: -1px; margin-left: 6px; }
+.bat::before { content: ""; position: absolute; inset: 1.5px; right: 9px; background: var(--dim); }
+.bat::after { content: ""; position: absolute; right: -4px; top: 2.5px; width: 2px; height: 4px; background: var(--dim); }
+
+.day { max-width: 1100px; margin: 0 auto 10px; font-size: 15px; color: var(--dim); letter-spacing: 0.06em; }
+.grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.cell { position: relative; aspect-ratio: 4 / 3; background: #1d2024; border: 0; padding: 0; cursor: pointer; overflow: hidden; border-radius: 4px; outline-offset: 2px; }
+.cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cell span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; font-size: 13px; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,0.75)); font-family: "LCD", monospace; }
+.cell:focus-visible { outline: 2px solid var(--lcd); }
+
+/* helskärm */
+.view { position: fixed; inset: 0; background: #000; display: none; flex-direction: column; z-index: 10; }
+.view.open { display: flex; }
+.stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; }
+.stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.osd { position: absolute; font-size: 15px; color: var(--lcd); text-shadow: 0 0 3px #000, 0 0 6px #000; pointer-events: none; letter-spacing: 0.05em; }
+.osd.tl { top: max(12px, env(safe-area-inset-top)); left: 14px; }
+.osd.tr { top: max(12px, env(safe-area-inset-top)); right: 64px; }
+.osd.bl { bottom: max(14px, env(safe-area-inset-bottom)); left: 14px; font-size: 17px; }
+.osd.br { bottom: max(14px, env(safe-area-inset-bottom)); right: 14px; color: #fff; }
+.btn { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(20,22,26,0.7); color: #fff; font: 26px/48px "LCD", monospace; cursor: pointer; }
+.btn:focus-visible { outline: 2px solid var(--lcd); }
+.close { top: max(6px, env(safe-area-inset-top)); right: 8px; font-size: 22px; }
+.prev, .next { top: 50%; transform: translateY(-50%); }
+.prev { left: 8px; } .next { right: 8px; }
+@media (hover: none) { .prev, .next { opacity: 0.55; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="play" aria-hidden="true"></div>
+  <h1>UPPSPELNING</h1>
+  <div class="meta">MAPP 100 · <span id="count">18</span> BILDER<span class="bat" aria-hidden="true"></span></div>
+</header>
+<p class="day">30/04/2022</p>
+<div class="grid" id="grid"></div>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="Bild">
+  <div class="stage" id="stage">
+    <img id="big" alt="">
+    <div class="osd tl" id="file"></div>
+    <div class="osd tr" id="pos"></div>
+    <div class="osd bl" id="stamp"></div>
+    <div class="osd br">1200×900</div>
+    <button class="btn close" id="close" aria-label="Stäng">✕</button>
+    <button class="btn prev" id="prev" aria-label="Föregående bild">‹</button>
+    <button class="btn next" id="next" aria-label="Nästa bild">›</button>
+  </div>
+</div>
+
+<script>
+{
+  const PICS = [
+    ["0381", "09:18"], ["0382", "11:23"], ["0383", "12:11"], ["0384", "12:55"], ["0385", "13:36"], ["0386", "13:59"],
+    ["0387", "14:29"], ["0388", "14:30"], ["0389", "15:12"], ["0390", "15:14"], ["0391", "15:23"], ["0392", "15:34"],
+    ["0393", "15:48"], ["0394", "18:27"], ["0395", "18:58"], ["0396", "19:35"], ["0397", "20:46"], ["0398", "23:22"]
+  ];
+  const DATE = "30/04/2022";
+  const grid = document.getElementById("grid");
+  const view = document.getElementById("view");
+  const big = document.getElementById("big");
+  let cur = 0, lastFocus = null;
+
+  document.getElementById("count").textContent = PICS.length;
+  PICS.forEach(([n, t], i) => {
+    const b = document.createElement("button");
+    b.className = "cell";
+    b.setAttribute("aria-label", "Bild " + (i + 1) + ", tagen " + t);
+    const img = document.createElement("img");
+    img.src = "img/t_" + n + ".jpg"; img.alt = ""; img.loading = "lazy";
+    const s = document.createElement("span"); s.textContent = t;
+    b.append(img, s);
+    b.addEventListener("click", () => open(i, b));
+    grid.append(b);
+  });
+
+  function show(i) {
+    cur = (i + PICS.length) % PICS.length;
+    const [n, t] = PICS[cur];
+    big.src = "img/IMG_" + n + ".jpg";
+    big.alt = "Bild " + (cur + 1) + ", tagen " + DATE + " " + t;
+    document.getElementById("file").textContent = "100-" + n;
+    document.getElementById("pos").textContent = (cur + 1) + "/" + PICS.length;
+    document.getElementById("stamp").textContent = DATE + "  " + t;
+    const nx = new Image(); nx.src = "img/IMG_" + PICS[(cur + 1) % PICS.length][0] + ".jpg";
+  }
+  function open(i, from) { lastFocus = from; show(i); view.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("close").focus(); }
+  function close() { view.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+
+  document.getElementById("close").addEventListener("click", close);
+  document.getElementById("prev").addEventListener("click", () => show(cur - 1));
+  document.getElementById("next").addEventListener("click", () => show(cur + 1));
+  document.addEventListener("keydown", e => {
+    if (!view.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  let x0 = null;
+  const stage = document.getElementById("stage");
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
+  });
+}
+</script>
+</body>
+</html>
