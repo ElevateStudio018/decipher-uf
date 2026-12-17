@@ -24,7 +24,7 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
 .bat::after { content: ""; position: absolute; right: -4px; top: 2.5px; width: 2px; height: 4px; background: var(--dim); }
 
 .day { max-width: 1100px; margin: 0 auto 10px; font-size: 15px; color: var(--dim); letter-spacing: 0.06em; }
-.grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.grid { max-width: 1100px; margin: 0 auto 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
 @media (min-width: 980px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .cell { position: relative; aspect-ratio: 4 / 3; background: #1d2024; border: 0; padding: 0; cursor: pointer; overflow: hidden; border-radius: 4px; outline-offset: 2px; }
@@ -58,10 +58,9 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
 <header>
   <div class="play" aria-hidden="true"></div>
   <h1>UPPSPELNING</h1>
-  <div class="meta">MAPP 100 · <span id="count">18</span> BILDER<span class="bat" aria-hidden="true"></span></div>
+  <div class="meta">MAPP 100 · <span id="count">19</span> BILDER<span class="bat" aria-hidden="true"></span></div>
 </header>
-<p class="day">30/04/2022</p>
-<div class="grid" id="grid"></div>
+<div id="days"></div>
 
 <div class="view" id="view" role="dialog" aria-modal="true" aria-label="Bild">
   <div class="stage" id="stage">
@@ -84,21 +83,30 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
 <script>
 {
   const PICS = [
+    ["0380", "15:41", "09/04/2022"],
     ["0381", "09:18"], ["0382", "11:23"], ["0383", "12:11"], ["0384", "12:55"], ["0385", "13:36"], ["0386", "13:59"],
     ["0387", "14:29"], ["0388", "14:30"], ["0389", "15:12"], ["0390", "15:14"], ["0391", "15:23"], ["0392", "15:34"],
     ["0393", "15:48"], ["0394", "18:27"], ["0395", "18:58"], ["0396", "19:35"], ["0397", "20:46"], ["0398", "23:22"]
   ];
-  const DATE = "30/04/2022";
-  const grid = document.getElementById("grid");
+  const DEF = "30/04/2022";
+  const dateOf = p => p[2] || DEF;
+  const days = document.getElementById("days");
   const view = document.getElementById("view");
   const big = document.getElementById("big");
   let cur = 0, lastFocus = null;
 
   document.getElementById("count").textContent = PICS.length;
-  PICS.forEach(([n, t], i) => {
+  let grid = null, lastDay = null;
+  PICS.forEach((p, i) => {
+    const [n, t] = p, d = dateOf(p);
+    if (d !== lastDay) {
+      const h = document.createElement("p"); h.className = "day"; h.textContent = d;
+      grid = document.createElement("div"); grid.className = "grid";
+      days.append(h, grid); lastDay = d;
+    }
     const b = document.createElement("button");
     b.className = "cell";
-    b.setAttribute("aria-label", "Bild " + (i + 1) + ", tagen " + t);
+    b.setAttribute("aria-label", "Bild " + (i + 1) + ", tagen " + d + " " + t);
     const img = document.createElement("img");
     img.src = "img/t_" + n + ".jpg"; img.alt = ""; img.loading = "lazy";
     const s = document.createElement("span"); s.textContent = t;
@@ -109,7 +117,7 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
 
   function show(i) {
     cur = (i + PICS.length) % PICS.length;
-    const [n, t] = PICS[cur];
+    const [n, t] = PICS[cur], DATE = dateOf(PICS[cur]);
     big.src = "img/IMG_" + n + ".jpg";
     big.alt = "Bild " + (cur + 1) + ", tagen " + DATE + " " + t;
     document.getElementById("file").textContent = "100-" + n;
