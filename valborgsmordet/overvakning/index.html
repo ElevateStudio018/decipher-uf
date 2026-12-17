@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Övervakningskamera – CAM 02</title>
+<style>
+  :root { --osd: #e9f1e4; --dim: #8e9a8a; --rec: #e03a2f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #070807; color: var(--osd);
+    font-family: "DejaVu Sans Mono", "Menlo", "Consolas", monospace; }
+  body { display: flex; flex-direction: column; min-height: 100%; }
+  header { padding: 14px 16px 10px; border-bottom: 1px solid #1d221d; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 15px; letter-spacing: 2px; font-weight: 700; }
+  header p { margin: 0; font-size: 12px; color: var(--dim); letter-spacing: 1px; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 14px 12px 20px; gap: 14px; }
+  .screen { position: relative; width: 100%; max-width: 1100px; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border: 1px solid #1d221d; }
+  video { width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(0.55) contrast(1.12) brightness(0.9) blur(0.4px); }
+  canvas.noise { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.16; mix-blend-mode: screen; }
+  .scan { position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
+  .vig { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px rgba(0,0,0,.65); }
+  .osd { position: absolute; font-size: clamp(11px, 2.1vw, 20px); letter-spacing: 1px; text-shadow: 0 0 2px #000, 1px 1px 0 #000; pointer-events: none; }
+  .tl { top: 3%; left: 2.5%; } .tr { top: 3%; right: 2.5%; text-align: right; }
+  .bl { bottom: 3.5%; left: 2.5%; } .br { bottom: 3.5%; right: 2.5%; }
+  .rec::before { content: ""; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--rec); margin-right: .45em; vertical-align: -.05em; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .start { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); border: 0; color: var(--osd); font: inherit; font-size: 16px; letter-spacing: 2px; cursor: pointer; }
+  .start[hidden] { display: none; }
+  .clips { width: 100%; max-width: 1100px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .clip { text-align: left; background: #0f120f; border: 1px solid #263026; color: var(--osd); font: inherit; padding: 12px 14px; cursor: pointer; min-height: 44px; }
+  .clip b { display: block; font-size: 13px; letter-spacing: 1px; }
+  .clip span { display: block; font-size: 12px; color: var(--dim); margin-top: 4px; }
+  .clip[aria-pressed="true"] { border-color: var(--osd); background: #162016; }
+  .controls { width: 100%; max-width: 1100px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .controls button { background: #0f120f; border: 1px solid #263026; color: var(--osd); font: inherit; font-size: 13px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+  footer { font-size: 11px; color: var(--dim); text-align: center; padding: 0 12px 18px; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>JÄMTLANDS NATION · CAM 02 ENTRÉ</h1>
+  <p>Utdrag ur inspelning · 2 klipp</p>
+</header>
+<main>
+  <div class="screen">
+    <video id="v" playsinline muted preload="auto"></video>
+    <canvas class="noise" id="n" width="320" height="180"></canvas>
+    <div class="scan"></div><div class="vig"></div>
+    <div class="osd tl">CAM 02<br>ENTRÉ UTSIDA</div>
+    <div class="osd tr" id="ts">01-05-2022<br>00:00:00</div>
+    <div class="osd bl rec">REC</div>
+    <div class="osd br" id="cl">KLIPP 1/2</div>
+    <button class="start" id="go">▶ SPELA UPP</button>
+  </div>
+  <div class="clips" id="clips"></div>
+  <div class="controls">
+    <button id="pp">Paus</button>
+    <button id="back">−5 s</button>
+    <button id="slow">Halv hastighet</button>
+  </div>
+</main>
+<footer>Spelmaterial från Decipher UF. Alla namn, personer och händelser är fiktiva.</footer>
+<script>
+const CLIPS = [
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3JMRCS5Gqr1i91oYJAjDfAzmWyZ/hf_20261217_133341_c457adc2-12bd-4149-98a6-91e935204d65.mp4",
+    start: 0*3600 + 4*60 + 57, label: "Klipp 1", from: "01-05-2022 00:04:57" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3JMRCS5Gqr1i91oYJAjDfAzmWyZ/hf_20261217_133514_5d955e60-3ec4-4cc8-82b8-7efc445f158d.mp4",
+    start: 0*3600 + 23*60 + 52, label: "Klipp 2", from: "01-05-2022 00:23:52" }
+];
+const v = document.getElementById("v"), ts = document.getElementById("ts"), cl = document.getElementById("cl");
+const go = document.getElementById("go"), wrap = document.getElementById("clips");
+let cur = 0;
+function pad(x) { return String(x).padStart(2, "0"); }
+function fmt(s) { s = Math.floor(s); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60); }
+function tick() { ts.innerHTML = "01-05-2022<br>" + fmt(CLIPS[cur].start + (v.currentTime || 0)); requestAnimationFrame(tick); }
+CLIPS.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "clip"; b.innerHTML = "<b>" + c.label + "</b><span>Från " + c.from + "</span>";
+  b.addEventListener("click", () => load(i, true));
+  wrap.appendChild(b);
+});
+function load(i, play) {
+  cur = i; v.src = CLIPS[i].src; v.playbackRate = slow ? 0.5 : 1;
+  cl.textContent = "KLIPP " + (i + 1) + "/" + CLIPS.length;
+  [...wrap.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
+  if (play) { go.hidden = true; v.play().catch(() => { go.hidden = false; }); }
+}
+let slow = false;
+go.addEventListener("click", () => { go.hidden = true; v.play(); });
+document.getElementById("pp").addEventListener("click", e => { if (v.paused) { v.play(); e.target.textContent = "Paus"; } else { v.pause(); e.target.textContent = "Spela"; } });
+document.getElementById("back").addEventListener("click", () => { v.currentTime = Math.max(0, v.currentTime - 5); });
+document.getElementById("slow").addEventListener("click", e => { slow = !slow; v.playbackRate = slow ? 0.5 : 1; e.target.textContent = slow ? "Normal hastighet" : "Halv hastighet"; });
+v.addEventListener("ended", () => { if (cur < CLIPS.length - 1) load(cur + 1, true); else go.hidden = false; });
+// brus
+const n = document.getElementById("n"), ctx = n.getContext("2d"), img = ctx.createImageData(n.width, n.height);
+function noise() { const d = img.data; for (let i = 0; i < d.length; i += 4) { const g = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255; } ctx.putImageData(img, 0, 0); setTimeout(noise, 70); }
+noise(); load(0, false); tick();
+</script>
+</body>
+</html>
