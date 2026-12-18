@@ -221,7 +221,8 @@ async function adminLogin(req, env) {
 async function adminOrders(req, env) {
   const user = await readSession(env, req);
   if (!user) return json(req, { error: "Inte inloggad" }, 401);
-  const { results } = await env.DB.prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT 1000").all();
+  // Adminpanelen visar bara betalda beställningar. Påbörjade köp som aldrig betalades ligger kvar i databasen men syns inte.
+  const { results } = await env.DB.prepare("SELECT * FROM orders WHERE payment_status = 'betald' ORDER BY created_at DESC LIMIT 1000").all();
   return json(req, { orders: results, username: user });
 }
 
