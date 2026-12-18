@@ -83,10 +83,10 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
 <script>
 {
   const PICS = [
-    ["0380", "15:41", "09/04/2022"],
     ["0381", "09:18"], ["0382", "11:23"], ["0383", "12:11"], ["0384", "12:55"], ["0385", "13:36"], ["0386", "13:59"],
     ["0387", "14:29"], ["0388", "14:30"], ["0389", "15:12"], ["0390", "15:14"], ["0391", "15:23"], ["0392", "15:34"],
-    ["0393", "15:48"], ["0394", "18:27"], ["0395", "18:58"], ["0396", "19:35"], ["0397", "20:46"], ["0398", "23:22"]
+    ["0393", "15:48"], ["0394", "18:27"], ["0395", "18:40"], ["0396", "18:58"], ["0397", "19:35"], ["0398", "20:46"],
+    ["0399", "23:22"]
   ];
   const DEF = "30/04/2022";
   const dateOf = p => p[2] || DEF;
@@ -108,7 +108,7 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
     b.className = "cell";
     b.setAttribute("aria-label", "Bild " + (i + 1) + ", tagen " + d + " " + t);
     const img = document.createElement("img");
-    img.src = "img/t_" + n + ".jpg?v=2"; img.alt = ""; img.loading = "lazy";
+    img.src = "img/t_" + n + ".jpg?v=3"; img.alt = ""; img.loading = "lazy";
     const s = document.createElement("span"); s.textContent = t;
     b.append(img, s);
     b.addEventListener("click", () => open(i, b));
@@ -118,12 +118,12 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
   function show(i) {
     cur = (i + PICS.length) % PICS.length;
     const [n, t] = PICS[cur], DATE = dateOf(PICS[cur]);
-    big.src = "img/IMG_" + n + ".jpg?v=2";
+    big.src = "img/IMG_" + n + ".jpg?v=3";
     big.alt = "Bild " + (cur + 1) + ", tagen " + DATE + " " + t;
     document.getElementById("file").textContent = "100-" + n;
     document.getElementById("pos").textContent = (cur + 1) + "/" + PICS.length;
     document.getElementById("stamp").textContent = DATE + "  " + t;
-    const nx = new Image(); nx.src = "img/IMG_" + PICS[(cur + 1) % PICS.length][0] + ".jpg?v=2";
+    const nx = new Image(); nx.src = "img/IMG_" + PICS[(cur + 1) % PICS.length][0] + ".jpg?v=3";
   }
   function open(i, from) { lastFocus = from; show(i); view.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("close").focus(); }
   function close() { view.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
