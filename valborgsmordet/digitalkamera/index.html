@@ -108,7 +108,7 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
     b.className = "cell";
     b.setAttribute("aria-label", "Bild " + (i + 1) + ", tagen " + d + " " + t);
     const img = document.createElement("img");
-    img.src = "img/t_" + n + ".jpg?v=5"; img.alt = ""; img.loading = "lazy";
+    img.src = "img/t_" + n + ".jpg?v=6"; img.alt = ""; img.loading = "lazy";
     const s = document.createElement("span"); s.textContent = t;
     b.append(img, s);
     b.addEventListener("click", () => open(i, b));
@@ -118,12 +118,12 @@ header .meta { margin-left: auto; font-size: 14px; color: var(--dim); white-spac
   function show(i) {
     cur = (i + PICS.length) % PICS.length;
     const [n, t] = PICS[cur], DATE = dateOf(PICS[cur]);
-    big.src = "img/IMG_" + n + ".jpg?v=5";
+    big.src = "img/IMG_" + n + ".jpg?v=6";
     big.alt = "Bild " + (cur + 1) + ", tagen " + DATE + " " + t;
     document.getElementById("file").textContent = "100-" + n;
     document.getElementById("pos").textContent = (cur + 1) + "/" + PICS.length;
     document.getElementById("stamp").textContent = DATE + "  " + t;
-    const nx = new Image(); nx.src = "img/IMG_" + PICS[(cur + 1) % PICS.length][0] + ".jpg?v=5";
+    const nx = new Image(); nx.src = "img/IMG_" + PICS[(cur + 1) % PICS.length][0] + ".jpg?v=6";
   }
   function open(i, from) { lastFocus = from; show(i); view.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("close").focus(); }
   function close() { view.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
