@@ -874,7 +874,7 @@ R.weather = () => {
   const DY = [["Idag", "☁️", 10, 17], ["Mån", "🌤", 9, 18], ["Tis", "⛅", 10, 19], ["Ons", "🌧", 9, 15], ["Tors", "⛅", 9, 17], ["Fre", "☀️", 11, 21], ["Lör", "🌤", 12, 22], ["Sön", "⛅", 11, 19]];
   frame(`${sbar(1)}<div class="nav">${HB("#fff")}<span class="rt" style="color:#fff">☰</span></div><div class="body">
   <div class="wxh"><div class="c">Uppsala</div><div class="t">15°</div><div class="s">Mest molnigt</div><div class="s">H:17° L:10°</div></div>
-  <div class="wxc"><div class="ch">Molnigt med uppehåll efter nattens regn. Svag vind.</div><div class="hrly">${H.map(h => `<div><span>${h[0]}</span><span style="font-size:20px">${h[1]}</span><b style="font-weight:600">${h[2]}°</b></div>`).join("")}</div></div>
+  <div class="wxc"><div class="ch">Mest molnigt och torrt. Svag vind.</div><div class="hrly">${H.map(h => `<div><span>${h[0]}</span><span style="font-size:20px">${h[1]}</span><b style="font-weight:600">${h[2]}°</b></div>`).join("")}</div></div>
   <div class="wxc"><div class="ch">Prognos 8 dagar</div>${DY.map(d => `<div class="dly"><span class="dn">${d[0]}</span><span style="width:30px">${d[1]}</span><span style="width:30px;opacity:.7">${d[2]}°</span><span class="dr"><i style="left:${(d[2] - 7) / 17 * 100}%;right:${100 - (d[3] - 7) / 17 * 100}%"></i></span><span style="width:30px;text-align:right">${d[3]}°</span></div>`).join("")}</div>
   <div class="wxc"><div class="ch" style="border:0;margin:0">Luftfuktighet</div><b style="font-size:26px">71 %</b></div>
   <div style="height:30px"></div></div>`, "wx");
