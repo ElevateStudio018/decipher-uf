@@ -1117,8 +1117,8 @@ a.cc-img:hover img{transform:scale(1.03)}
   $('add-cart').addEventListener('click',function(){setQty(cart.qty+buyQty);openCart()});
   document.querySelectorAll('[data-add-case]').forEach(function(b){b.addEventListener('click',function(){setQty(cart.qty+1);openCart()})});
   $('buy-now').addEventListener('click',function(){if(!cart.qty)setQty(buyQty);location.hash='kassa'});
-  /* Alla "Köp mordgåtan"-länkar går direkt till kassan (lägger 1 st i varukorgen om den är tom) */
-  document.addEventListener('click',function(e){var a=e.target.closest('a[href="#kop"]');if(!a)return;e.preventDefault();if(!cart.qty)setQty(1);location.hash='kassa'});
+  /* Alla "Köp mordgåtan"-knappar lägger 1 st i varukorgen (om den är tom) och öppnar varukorgen, därifrån går man vidare till kassan */
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href="#kop"]');if(!a)return;e.preventDefault();if(!cart.qty)setQty(1);openCart()});
 
   /* Antal och ta bort i låda och kassa */
   document.addEventListener('click',function(e){
