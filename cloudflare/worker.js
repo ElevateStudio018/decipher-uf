@@ -7,6 +7,11 @@
 //   POST /api/admin/login            inloggning till adminpanelen
 //   GET  /api/admin/orders           lista beställningar (kräver inloggning)
 //   POST /api/admin/orders/shipped   markera skickad / inte skickad (kräver inloggning)
+//   GET  /api/reviews                publicerade recensioner (för hemsidan)
+//   POST /api/reviews                ny recension; bara den som köpt och betalat (e-post + postnummer)
+//   GET  /api/admin/reviews          alla recensioner (kräver inloggning)
+//   POST /api/admin/reviews/status   publicera / dölj (kräver inloggning)
+//   POST /api/admin/reviews/delete   ta bort (kräver inloggning)
 //
 // Bindningar och hemligheter (Cloudflare → Workers → decipher-api → Settings):
 //   DB                     D1-databasen decipher-uf
@@ -239,6 +244,71 @@ async function adminShipped(req, env) {
   return json(req, { order });
 }
 
+/* ---------- recensioner ---------- */
+// Publika: bara publicerade, och bara namn, betyg, text och datum (inget om beställningen).
+async function listReviews(req, env) {
+  const { results } = await env.DB.prepare(
+    "SELECT name, rating, text, created_at FROM reviews WHERE status = 'publicerad' ORDER BY created_at DESC LIMIT 200"
+  ).all();
+  const count = results.length;
+  const avg = count ? Math.round((results.reduce((a, r) => a + r.rating, 0) / count) * 10) / 10 : null;
+  return json(req, { reviews: results, count, avg });
+}
+
+async function createReview(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const email = clean(b.email, 200).toLowerCase();
+  const zip = clean(b.zip, 10).replace(/\s/g, "");
+  const name = clean(b.name, 60), text = clean(b.text, 1500);
+  const rating = Number(b.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return json(req, { error: "Välj ett betyg mellan 1 och 5." }, 400);
+  if (name.length < 2) return json(req, { error: "Skriv ett namn som kan visas." }, 400);
+  if (text.length < 10) return json(req, { error: "Skriv några ord om vad ni tyckte." }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !/^\d{5}$/.test(zip)) return json(req, { error: "Kontrollera e-post och postnummer." }, 400);
+  // Hitta ett betalt köp med samma e-post och postnummer som ännu inte har en recension.
+  const order = await env.DB.prepare(
+    `SELECT o.id FROM orders o LEFT JOIN reviews r ON r.order_id = o.id
+     WHERE lower(o.email) = ?1 AND replace(o.zip, ' ', '') = ?2 AND o.payment_status = 'betald' AND r.id IS NULL
+     ORDER BY o.created_at DESC LIMIT 1`
+  ).bind(email, zip).first();
+  if (!order) {
+    await new Promise((r) => setTimeout(r, 400));
+    return json(req, { error: "Vi hittar inget köp med den e-postadressen och det postnumret som inte redan har en recension. Använd samma uppgifter som när ni beställde." }, 404);
+  }
+  await env.DB.prepare("INSERT INTO reviews (id, order_id, name, rating, text) VALUES (?1, ?2, ?3, ?4, ?5)")
+    .bind(crypto.randomUUID(), order.id, name, rating, text).run();
+  return json(req, { ok: true });
+}
+
+async function adminReviews(req, env) {
+  const user = await readSession(env, req);
+  if (!user) return json(req, { error: "Inte inloggad" }, 401);
+  const { results } = await env.DB.prepare(
+    `SELECT r.*, o.order_no, o.first_name, o.last_name, o.email FROM reviews r JOIN orders o ON o.id = r.order_id ORDER BY r.created_at DESC LIMIT 1000`
+  ).all();
+  return json(req, { reviews: results });
+}
+
+async function adminReviewStatus(req, env) {
+  const user = await readSession(env, req);
+  if (!user) return json(req, { error: "Inte inloggad" }, 401);
+  const { id, status } = await req.json().catch(() => ({}));
+  if (typeof id !== "string" || !["publicerad", "dold"].includes(status)) return json(req, { error: "Ogiltig ändring" }, 400);
+  await env.DB.prepare("UPDATE reviews SET status = ?1, reviewed_at = ?2, reviewed_by = ?3 WHERE id = ?4").bind(status, new Date().toISOString(), user, id).run();
+  const review = await env.DB.prepare("SELECT * FROM reviews WHERE id = ?1").bind(id).first();
+  if (!review) return json(req, { error: "Hittade inte recensionen" }, 404);
+  return json(req, { review });
+}
+
+async function adminReviewDelete(req, env) {
+  const user = await readSession(env, req);
+  if (!user) return json(req, { error: "Inte inloggad" }, 401);
+  const { id } = await req.json().catch(() => ({}));
+  if (typeof id !== "string") return json(req, { error: "Ogiltig recension" }, 400);
+  await env.DB.prepare("DELETE FROM reviews WHERE id = ?1").bind(id).run();
+  return json(req, { ok: true });
+}
+
 /* ---------- router ---------- */
 export default {
   async fetch(req, env) {
@@ -252,6 +322,11 @@ export default {
       if (req.method === "POST" && pathname === "/api/admin/login") return await adminLogin(req, env);
       if (req.method === "GET" && pathname === "/api/admin/orders") return await adminOrders(req, env);
       if (req.method === "POST" && pathname === "/api/admin/orders/shipped") return await adminShipped(req, env);
+      if (req.method === "GET" && pathname === "/api/reviews") return await listReviews(req, env);
+      if (req.method === "POST" && pathname === "/api/reviews") return await createReview(req, env);
+      if (req.method === "GET" && pathname === "/api/admin/reviews") return await adminReviews(req, env);
+      if (req.method === "POST" && pathname === "/api/admin/reviews/status") return await adminReviewStatus(req, env);
+      if (req.method === "POST" && pathname === "/api/admin/reviews/delete") return await adminReviewDelete(req, env);
       if (pathname === "/" || pathname === "/api") return json(req, { ok: true, service: "decipher-api" });
       return json(req, { error: "Hittades inte" }, 404);
     } catch (e) {

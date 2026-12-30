@@ -499,6 +499,57 @@ a.cc-img:hover img{transform:scale(1.03)}
 
 .about + .faq .g{border-top:1px solid var(--line-l);padding-top:clamp(56px,6vw,80px)}
 .about + .faq{padding-top:0}
+/* Recensioner */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.reviews{padding-block:clamp(80px,9vw,130px)}
+.reviews + .about{padding-top:0}
+.reviews + .about .g{border-top:1px solid var(--line-l);padding-top:clamp(56px,6vw,80px)}
+.rv-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:28px;align-items:end}
+.rv-head .l{grid-column:1 / span 7}
+.rv-head h2{font-size:var(--fs-h2);margin-top:18px}
+.rv-head .r{grid-column:9 / span 4;display:grid;gap:18px;justify-items:start}
+.rv-score{display:flex;align-items:center;gap:14px}
+.rv-score b{font-size:clamp(40px,4.4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.rv-score small{display:block;font-size:14px;color:var(--grey-l);margin-top:4px}
+.rv-lead{color:var(--grey-l);font-size:var(--fs-lead);line-height:1.5;max-width:36ch}
+.stars{display:inline-flex;gap:3px;color:var(--red)}
+.stars svg{width:18px;height:18px;flex:none}
+.stars .off{color:var(--line-l)}
+.rv-list{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
+.rv{background:var(--paper-2);border:1px solid var(--line-l);border-radius:18px;padding:clamp(20px,2.4vw,28px);display:grid;gap:14px}
+.rv blockquote{margin:0;font-size:16px;line-height:1.6;color:#2A2522;white-space:pre-line;overflow-wrap:anywhere}
+.rv-by{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-top:14px;border-top:1px solid var(--line-l)}
+.rv-by b{font-weight:600}
+.rv-by span{color:var(--grey-l)}
+.rv-more{margin-top:28px}
+/* Recensionsformulär */
+.rate{display:flex;gap:4px;border:0;margin:0;padding:0;min-width:0}
+.rate legend{font-size:14px;font-weight:500;padding:0;margin-bottom:8px}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{cursor:pointer;color:var(--line-l);padding:2px;border-radius:8px;line-height:0;transition:color .1s,transform .1s}
+.rate label svg{width:34px;height:34px}
+.rate label.on{color:var(--red)}
+.rate input:focus-visible + label{outline:2px solid var(--red);outline-offset:2px}
+.rate .rate-txt{align-self:center;margin-left:10px;font-size:14px;color:var(--grey-l)}
+.f textarea{font:400 16px/1.5 var(--sans);color:var(--black);background:#fff;border:1.5px solid var(--line-l);border-radius:14px;padding:13px 16px;width:100%;min-height:130px;resize:vertical}
+.f textarea:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 3px rgba(12,11,11,.12)}
+.f .hint{font-size:13px;color:var(--grey-l)}
+.rv-form{display:grid;gap:16px}
+.rv-form .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.rv-check{background:var(--paper);border-radius:14px;padding:16px;display:grid;gap:12px}
+.rv-check p{font-size:13px!important;color:var(--grey-l)!important}
+.rv-msg{font-size:14px;color:var(--red-dark);margin:0}
+.rv-ok{text-align:center;padding:12px 0;display:grid;gap:10px;justify-items:center}
+@media (max-width:900px){
+  .rv-head .l,.rv-head .r{grid-column:1 / -1}
+  .rv-list{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .reviews{padding-block:56px}
+  .reviews + .about .g{padding-top:44px}
+  .rv-list{grid-template-columns:1fr}
+  .rv-form .two{grid-template-columns:1fr}
+}
 
 .elevate{margin-top:24px;display:flex;justify-content:center}
 .elevate a{display:inline-flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;color:rgba(246,243,238,.55);text-decoration:none;transition:color .2s}
@@ -704,6 +755,24 @@ a.cc-img:hover img{transform:scale(1.03)}
     </div>
   </section>
 
+  <section class="paper reviews" id="recensioner" aria-labelledby="rv-h">
+    <div class="wrap">
+      <div class="rv-head">
+        <div class="l">
+          <p class="eyebrow">Recensioner</p>
+          <h2 id="rv-h">Vad tyckte ni?</h2>
+        </div>
+        <div class="r">
+          <div class="rv-score" id="rv-score" hidden></div>
+          <p class="rv-lead" id="rv-lead">Har ni spelat Valborgsmordet? Berätta vad ni tyckte. Skriv inget om lösningen, så att andra också kan spela.</p>
+          <button class="btn btn-dark" type="button" id="open-review">Skriv en recension</button>
+        </div>
+      </div>
+      <ul class="rv-list" id="rv-list" hidden></ul>
+      <button class="btn btn-ghost-d rv-more" type="button" id="rv-more" hidden>Visa fler recensioner</button>
+    </div>
+  </section>
+
   <section class="paper about" id="om">
     <div class="wrap g">
       <div class="ab-l">
@@ -896,6 +965,7 @@ a.cc-img:hover img{transform:scale(1.03)}
         <ul>
           <li><a href="#sa-funkar-det">Så funkar det</a></li>
           <li><a href="#fragor">Vanliga frågor</a></li>
+          <li><a href="#recensioner">Recensioner</a></li>
         </ul>
       </div>
       <div class="f-col">
@@ -1034,6 +1104,34 @@ a.cc-img:hover img{transform:scale(1.03)}
     <h3>Personuppgifter</h3>
     <p>Vi använder dina uppgifter enbart för att leverera ordern och kontakta dig om den.</p>
     <div class="acts"><button class="btn btn-dark btn-sm" type="button" data-close>Stäng</button></div>
+  </div>
+</dialog>
+
+<dialog id="review-dlg" aria-labelledby="review-h">
+  <div class="dlg">
+    <form class="rv-form" id="rv-form" novalidate>
+      <h2 id="review-h">Skriv en recension</h2>
+      <fieldset class="rate" id="rate"><legend>Betyg</legend><input type="radio" name="rating" id="rt-1" value="1" required><label for="rt-1" title="1 av 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg><span class="sr">1 av 5</span></label><input type="radio" name="rating" id="rt-2" value="2" required><label for="rt-2" title="2 av 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg><span class="sr">2 av 5</span></label><input type="radio" name="rating" id="rt-3" value="3" required><label for="rt-3" title="3 av 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg><span class="sr">3 av 5</span></label><input type="radio" name="rating" id="rt-4" value="4" required><label for="rt-4" title="4 av 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg><span class="sr">4 av 5</span></label><input type="radio" name="rating" id="rt-5" value="5" required><label for="rt-5" title="5 av 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg><span class="sr">5 av 5</span></label><span class="rate-txt" id="rate-txt"></span></fieldset>
+      <div class="f"><label for="rv-text">Vad tyckte ni?</label><textarea id="rv-text" maxlength="1500" required placeholder="Hur var stämningen, materialet och upplösningen? Avslöja inte mördaren."></textarea></div>
+      <div class="f"><label for="rv-name">Namn som visas</label><input id="rv-name" maxlength="60" autocomplete="given-name" required placeholder="T.ex. Anna, Uppsala"></div>
+      <div class="rv-check">
+        <p>Bara den som har köpt mordgåtan kan recensera. Skriv samma e-post och postnummer som när ni beställde. De visas inte och används bara för att hitta köpet.</p>
+        <div class="two">
+          <div class="f"><label for="rv-email">E-post</label><input id="rv-email" type="email" inputmode="email" autocomplete="email" required></div>
+          <div class="f"><label for="rv-zip">Postnummer</label><input id="rv-zip" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></div>
+        </div>
+      </div>
+      <p class="rv-msg" id="rv-msg" role="alert"></p>
+      <div class="acts">
+        <button class="btn btn-red btn-sm" type="submit" id="rv-send">Skicka recensionen</button>
+        <button class="btn btn-ghost-d btn-sm" type="button" data-close>Avbryt</button>
+      </div>
+    </form>
+    <div class="rv-ok" id="rv-ok" hidden>
+      <h2>Tack för er recension!</h2>
+      <p>Vi läser den och lägger upp den på sidan inom kort.</p>
+      <div class="acts"><button class="btn btn-dark btn-sm" type="button" data-close>Stäng</button></div>
+    </div>
   </div>
 </dialog>
 
@@ -1195,6 +1293,59 @@ a.cc-img:hover img{transform:scale(1.03)}
     d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});
   });
   $('open-terms').addEventListener('click',function(){openDlg($('terms-dlg'))});
+
+  /* ===== Recensioner ===== */
+  var STAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg>';
+  function starRow(n){var h='';for(var i=1;i<=5;i++)h+=i<=Math.round(n)?STAR:STAR.replace('<svg','<svg class="off"');return '<span class="stars" role="img" aria-label="'+String(n).replace('.',',')+' av 5 stjärnor">'+h+'</span>'}
+  var rvAll=[],rvShown=6;
+  function rvDate(s){try{return new Intl.DateTimeFormat('sv-SE',{month:'long',year:'numeric'}).format(new Date(s))}catch(e){return ''}}
+  function renderReviews(){
+    var list=$('rv-list');
+    if(!rvAll.length){list.hidden=true;$('rv-more').hidden=true;return}
+    list.innerHTML=rvAll.slice(0,rvShown).map(function(r){
+      return '<li class="rv">'+starRow(r.rating)+'<blockquote>'+esc(r.text)+'</blockquote><div class="rv-by"><b>'+esc(r.name)+'</b><span>'+rvDate(r.created_at)+'</span></div></li>';
+    }).join('');
+    list.hidden=false;$('rv-more').hidden=rvAll.length<=rvShown;
+  }
+  function loadReviews(){
+    fetch(CONFIG.apiUrl+'/api/reviews').then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.count)return;
+      rvAll=d.reviews||[];
+      $('rv-score').innerHTML='<b>'+String(d.avg.toFixed(1)).replace('.',',')+'</b><div>'+starRow(d.avg)+'<small>'+d.count+(d.count===1?' recension':' recensioner')+'</small></div>';
+      $('rv-score').hidden=false;
+      $('rv-lead').textContent='Har ni också spelat? Berätta vad ni tyckte. Skriv inget om lösningen, så att andra också kan spela.';
+      renderReviews();
+    }).catch(function(){});
+  }
+  $('rv-more').addEventListener('click',function(){rvShown+=6;renderReviews()});
+  var RATE_TXT=['','Inte bra','Sådär','Bra','Mycket bra','Fantastisk'];
+  function paintRate(v){document.querySelectorAll('#rate label').forEach(function(l,i){l.classList.toggle('on',i<v)});$('rate-txt').textContent=RATE_TXT[v]||''}
+  function curRate(){var c=document.querySelector('#rate input:checked');return c?+c.value:0}
+  $('rate').addEventListener('change',function(){paintRate(curRate());$('rv-msg').textContent=''});
+  $('rate').addEventListener('mouseover',function(e){var l=e.target.closest('label');if(l)paintRate(+l.getAttribute('for').slice(3))});
+  $('rate').addEventListener('mouseleave',function(){paintRate(curRate())});
+  $('open-review').addEventListener('click',function(){
+    $('rv-form').hidden=false;$('rv-ok').hidden=true;$('rv-msg').textContent='';
+    var em=$('c-email');if(em&&em.value&&!$('rv-email').value)$('rv-email').value=em.value;
+    var zp=$('c-zip');if(zp&&zp.value&&!$('rv-zip').value)$('rv-zip').value=zp.value;
+    openDlg($('review-dlg'));
+  });
+  $('rv-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var rating=curRate(),text=$('rv-text').value.trim(),name=$('rv-name').value.trim(),email=$('rv-email').value.trim(),zip=$('rv-zip').value.replace(/\s/g,'');
+    var m=!rating?'Välj ett betyg genom att klicka på stjärnorna.':text.length<10?'Skriv några ord om vad ni tyckte.':name.length<2?'Skriv ett namn som kan visas.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'Skriv e-postadressen ni beställde med.':!/^\d{5}$/.test(zip)?'Skriv postnumret med fem siffror.':'';
+    if(m){$('rv-msg').textContent=m;return}
+    var b=$('rv-send');b.disabled=true;b.textContent='Skickar …';$('rv-msg').textContent='';
+    fetch(CONFIG.apiUrl+'/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating:rating,text:text,name:name,email:email,zip:zip})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(x){
+        if(!x.ok){$('rv-msg').textContent=x.d.error||'Det gick inte att skicka. Försök igen.';return}
+        $('rv-form').reset();paintRate(0);$('rv-form').hidden=true;$('rv-ok').hidden=false;
+      })
+      .catch(function(){$('rv-msg').textContent='Det gick inte att skicka. Kontrollera uppkopplingen och försök igen.'})
+      .then(function(){b.disabled=false;b.textContent='Skicka recensionen'});
+  });
+  loadReviews();
 
   /* ===== Kassa: validering ===== */
   var form=$('co-form');

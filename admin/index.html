@@ -115,6 +115,26 @@ main{padding-block:28px 64px}
 @keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
 
+/* Recensioner */
+.rv-sec{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.rv-sec .head h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;margin:0;line-height:1.15}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px 24px;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.rv.new{border-color:var(--black);box-shadow:inset 4px 0 0 var(--red)}
+.rv.hid{background:#F5F3EF}
+.rv .stars{color:var(--red);letter-spacing:2px;font-size:17px}
+.rv .stars i{color:var(--line);font-style:normal}
+.rv q{display:block;quotes:none;margin-top:8px;color:#2A2522;white-space:pre-line;overflow-wrap:anywhere}
+.rv .by{margin-top:10px;font-size:13px;color:var(--grey)}
+.rv .by b{color:var(--black);font-weight:600}
+.rv .acts{display:grid;gap:8px;justify-items:end;align-content:start;text-align:right}
+.rv .acts .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn-ok{background:var(--ok);color:#fff}.btn-ok:hover{background:#185a36}
+.btn-del{border-color:var(--line);background:#fff;color:var(--red-dark)}.btn-del:hover{border-color:var(--red-dark)}
+.badge.new{background:#FBE3E5;color:var(--red-dark)}
+.jump{font-size:14px;color:var(--black);font-weight:500}
+.jump b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;margin-left:4px}
+@media (max-width:760px){.rv{grid-template-columns:1fr}.rv .acts{justify-items:start;text-align:left}.rv .acts .row{justify-content:flex-start}}
+
 @media (max-width:1000px){
   .order{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px}
   .order .c-no{grid-column:1}
@@ -164,6 +184,7 @@ main{padding-block:28px 64px}
       <div>
         <h1>Beställningar</h1>
         <p id="updated">Hämtar …</p>
+        <p><a class="jump" href="#recensioner" id="rv-jump" hidden>Recensioner att granska<b id="rv-new"></b></a></p>
       </div>
       <button class="btn btn-line" type="button" id="refresh"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Uppdatera</button>
     </div>
@@ -183,6 +204,16 @@ main{padding-block:28px 64px}
     </div>
     <div class="list" id="list"><div class="skeleton"></div><div class="skeleton"></div></div>
     <div class="foot"><span>Beställningar som läggs i kassan på decipheruf.se hamnar här.</span><span id="count"></span></div>
+
+    <section class="rv-sec" id="recensioner" aria-labelledby="rv-h">
+      <div class="head">
+        <div>
+          <h2 id="rv-h">Recensioner</h2>
+          <p>Nya recensioner syns inte på hemsidan förrän ni har publicerat dem. Bara den som har köpt och betalat kan skriva en.</p>
+        </div>
+      </div>
+      <div class="list" id="rv-list"><div class="skeleton"></div></div>
+    </section>
   </main>
 </div>
 
@@ -223,6 +254,7 @@ main{padding-block:28px 64px}
     $('login-view').hidden=true;$('panel-view').hidden=false;
     $('who').textContent='Inloggad som '+name;
     if(initial){orders=initial;stamp();render()}else{load()}
+    loadReviews();
     clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(true)},60000);
   }
   $('login-form').addEventListener('submit',async function(e){
@@ -244,6 +276,7 @@ main{padding-block:28px 64px}
     if(r.status===401){setToken('');showLogin('Du har loggats ut. Logga in igen.');return}
     if(!r.ok){if(!quiet)toast('Kunde inte hämta beställningarna. Försök igen.',true);return}
     orders=r.data.orders||[];stamp();render();
+    if(quiet)loadReviews();
   }
   function payBadge(s){
     if(s==='betald')return '<span class="badge paid">Betald</span>';
@@ -306,7 +339,52 @@ main{padding-block:28px 64px}
     render();
   })});
   $('q').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
-  $('refresh').addEventListener('click',async function(){var b=this;b.setAttribute('aria-busy','true');await load();b.removeAttribute('aria-busy');toast('Listan är uppdaterad')});
+  $('refresh').addEventListener('click',async function(){var b=this;b.setAttribute('aria-busy','true');await load();await loadReviews();b.removeAttribute('aria-busy');toast('Listan är uppdaterad')});
+
+  /* ===== Recensioner ===== */
+  var reviews=[];
+  function starTxt(n){var h='';for(var i=1;i<=5;i++)h+=i<=n?'★':'<i>★</i>';return h}
+  async function loadReviews(){
+    var r;try{r=await api('/api/admin/reviews')}catch(err){r={ok:false,status:0}}
+    if(r.status===401)return;
+    if(!r.ok){$('rv-list').innerHTML='<div class="empty"><b>Kunde inte hämta recensionerna.</b>Ladda om sidan och försök igen.</div>';return}
+    reviews=r.data.reviews||[];renderReviews();
+  }
+  function rvBadge(s){return s==='publicerad'?'<span class="badge paid">Publicerad</span>':s==='dold'?'<span class="badge wait">Dold</span>':'<span class="badge new">Ny, väntar på granskning</span>'}
+  function renderReviews(){
+    var n=reviews.filter(function(x){return x.status==='ny'}).length;
+    $('rv-new').textContent=n;$('rv-jump').hidden=!n;
+    if(!reviews.length){$('rv-list').innerHTML='<div class="empty"><b>Inga recensioner än.</b>När någon som har köpt mordgåtan skriver en recension på hemsidan hamnar den här.</div>';return}
+    var order={ny:0,publicerad:1,dold:2};
+    var rows=reviews.slice().sort(function(a,b){return (order[a.status]-order[b.status])||(a.created_at<b.created_at?1:-1)});
+    $('rv-list').innerHTML=rows.map(function(v){
+      var btns=(v.status!=='publicerad'?'<button class="btn btn-ok" type="button" data-rv="publicerad" data-id="'+v.id+'">Publicera</button>':'')+
+               (v.status!=='dold'?'<button class="btn btn-line" type="button" data-rv="dold" data-id="'+v.id+'">'+(v.status==='ny'?'Publicera inte':'Dölj')+'</button>':'');
+      return '<article class="rv'+(v.status==='ny'?' new':v.status==='dold'?' hid':'')+'">'+
+        '<div><div class="stars" aria-label="'+v.rating+' av 5">'+starTxt(v.rating)+'</div><q>'+esc(v.text)+'</q>'+
+        '<div class="by"><b>'+esc(v.name)+'</b> · skrev '+dt(v.created_at)+' · köpare '+esc(v.first_name+' '+v.last_name)+', '+esc(v.order_no)+'</div></div>'+
+        '<div class="acts">'+rvBadge(v.status)+'<div class="row">'+btns+'</div><button class="copy" type="button" data-rvdel="'+v.id+'">Ta bort</button></div>'+
+      '</article>';
+    }).join('');
+  }
+  $('rv-list').addEventListener('click',async function(e){
+    var b=e.target.closest('[data-rv]'),d=e.target.closest('[data-rvdel]');
+    if(b){
+      b.setAttribute('aria-busy','true');
+      var r;try{r=await api('/api/admin/reviews/status',{method:'POST',body:{id:b.getAttribute('data-id'),status:b.getAttribute('data-rv')}})}catch(err){r={ok:false,status:0}}
+      if(r.status===401){setToken('');showLogin('Du har loggats ut. Logga in igen.');return}
+      if(!r.ok){b.removeAttribute('aria-busy');toast('Det gick inte att spara. Försök igen.',true);return}
+      reviews=reviews.map(function(x){return x.id===r.data.review.id?Object.assign({},x,r.data.review):x});renderReviews();
+      toast(r.data.review.status==='publicerad'?'Recensionen syns nu på hemsidan':'Recensionen syns inte på hemsidan');
+    } else if(d){
+      var id=d.getAttribute('data-rvdel');
+      if(!confirm('Ta bort recensionen för gott? Det går inte att ångra.'))return;
+      var r2;try{r2=await api('/api/admin/reviews/delete',{method:'POST',body:{id:id}})}catch(err){r2={ok:false,status:0}}
+      if(r2.status===401){setToken('');showLogin('Du har loggats ut. Logga in igen.');return}
+      if(!r2.ok){toast('Det gick inte att ta bort. Försök igen.',true);return}
+      reviews=reviews.filter(function(x){return x.id!==id});renderReviews();toast('Recensionen är borttagen');
+    }
+  });
 
   boot();
 })();
