@@ -7,6 +7,7 @@
 //   POST /api/admin/login            inloggning till adminpanelen
 //   GET  /api/admin/orders           lista beställningar (kräver inloggning)
 //   POST /api/admin/orders/shipped   markera skickad / inte skickad (kräver inloggning)
+//   POST /api/discount               kontrollera en rabattkod (fri frakt)
 //   GET  /api/reviews                publicerade recensioner (för hemsidan)
 //   POST /api/reviews                ny recension; bara den som köpt och betalat (e-post + postnummer)
 //   GET  /api/admin/reviews          alla recensioner (kräver inloggning)
@@ -103,6 +104,23 @@ async function readSession(env, req) {
   } catch { return null; }
 }
 
+/* ---------- rabattkoder ---------- */
+const normCode = (v) => clean(v, 40).toUpperCase().replace(/\s/g, "");
+async function findCode(env, raw) {
+  const code = normCode(raw);
+  if (!code) return null;
+  return await env.DB.prepare("SELECT code, kind FROM discount_codes WHERE code = ?1 AND active = 1").bind(code).first();
+}
+async function checkDiscount(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const c = await findCode(env, b.code);
+  if (!c) {
+    await new Promise((r) => setTimeout(r, 300));
+    return json(req, { error: "Rabattkoden gäller inte." }, 404);
+  }
+  return json(req, { code: c.code, free_shipping: c.kind === "fri_frakt" });
+}
+
 /* ---------- endpoints ---------- */
 async function createOrder(req, env) {
   const b = await req.json().catch(() => ({}));
@@ -116,16 +134,23 @@ async function createOrder(req, env) {
   if (!first || !last || !address || !city) return json(req, { error: "Uppgifter saknas" }, 400);
   if (!/^\d{5}$/.test(zip.replace(/\s/g, ""))) return json(req, { error: "Ogiltigt postnummer" }, 400);
 
-  const total = qty * UNIT_PRICE + SHIPPING;
+  let shipping = SHIPPING, discount = null;
+  if (b.discount_code) {
+    const c = await findCode(env, b.discount_code);
+    if (!c) return json(req, { error: "Rabattkoden gäller inte.", code: "rabattkod" }, 400);
+    discount = c.code;
+    if (c.kind === "fri_frakt") shipping = 0;
+  }
+  const total = qty * UNIT_PRICE + shipping;
   const paymentStatus = b.test === true ? "test" : "väntar";
   for (let attempt = 0; attempt < 5; attempt++) {
     const orderNo = newOrderNo();
     try {
       await env.DB.prepare(
-        `INSERT INTO orders (id, order_no, qty, unit_price, shipping, total, email, phone, first_name, last_name, address, address2, zip, city, payment_status)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`
-      ).bind(crypto.randomUUID(), orderNo, qty, UNIT_PRICE, SHIPPING, total, email, phone, first, last, address, address2 || null, zip, city, paymentStatus).run();
-      return json(req, { order_no: orderNo, total });
+        `INSERT INTO orders (id, order_no, qty, unit_price, shipping, total, email, phone, first_name, last_name, address, address2, zip, city, payment_status, discount_code)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)`
+      ).bind(crypto.randomUUID(), orderNo, qty, UNIT_PRICE, shipping, total, email, phone, first, last, address, address2 || null, zip, city, paymentStatus, discount).run();
+      return json(req, { order_no: orderNo, total, shipping });
     } catch (e) {
       if (!String(e).includes("UNIQUE")) throw e;
     }
@@ -151,10 +176,13 @@ async function createCheckout(req, env) {
   p.set("line_items[0][price_data][product_data][name]", o.product || "Valborgsmordet");
   p.set("line_items[0][price_data][product_data][description]", "Mordgåta som utspelar sig i Uppsala");
   p.set("line_items[0][quantity]", String(o.qty));
-  p.set("line_items[1][price_data][currency]", "sek");
-  p.set("line_items[1][price_data][unit_amount]", String(o.shipping * 100));
-  p.set("line_items[1][price_data][product_data][name]", "Frakt PostNord");
-  p.set("line_items[1][quantity]", "1");
+  if (o.shipping > 0) {
+    p.set("line_items[1][price_data][currency]", "sek");
+    p.set("line_items[1][price_data][unit_amount]", String(o.shipping * 100));
+    p.set("line_items[1][price_data][product_data][name]", "Frakt PostNord");
+    p.set("line_items[1][quantity]", "1");
+  }
+  if (o.discount_code) p.set("metadata[rabattkod]", o.discount_code);
   p.set("customer_email", o.email);
   p.set("client_reference_id", o.order_no);
   p.set("metadata[order_no]", o.order_no);
@@ -322,6 +350,7 @@ export default {
       if (req.method === "POST" && pathname === "/api/admin/login") return await adminLogin(req, env);
       if (req.method === "GET" && pathname === "/api/admin/orders") return await adminOrders(req, env);
       if (req.method === "POST" && pathname === "/api/admin/orders/shipped") return await adminShipped(req, env);
+      if (req.method === "POST" && pathname === "/api/discount") return await checkDiscount(req, env);
       if (req.method === "GET" && pathname === "/api/reviews") return await listReviews(req, env);
       if (req.method === "POST" && pathname === "/api/reviews") return await createReview(req, env);
       if (req.method === "GET" && pathname === "/api/admin/reviews") return await adminReviews(req, env);

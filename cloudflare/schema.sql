@@ -43,3 +43,12 @@ CREATE TABLE IF NOT EXISTS reviews (
   reviewed_by TEXT
 );
 CREATE INDEX IF NOT EXISTS reviews_status_idx ON reviews (status, created_at DESC);
+-- Rabattkoder. kind 'fri_frakt' = frakten blir 0 kr. Koden jämförs utan hänsyn till stora/små bokstäver.
+CREATE TABLE IF NOT EXISTS discount_codes (
+  code TEXT PRIMARY KEY,
+  kind TEXT NOT NULL DEFAULT 'fri_frakt' CHECK (kind IN ('fri_frakt')),
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+-- ALTER TABLE orders ADD COLUMN discount_code TEXT;   (kördes 2026-12-30)
+-- INSERT INTO discount_codes (code) VALUES ('FRAKTFRITT123');

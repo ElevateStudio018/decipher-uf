@@ -499,6 +499,16 @@ a.cc-img:hover img{transform:scale(1.03)}
 
 .about + .faq .g{border-top:1px solid var(--line-l);padding-top:clamp(56px,6vw,80px)}
 .about + .faq{padding-top:0}
+/* Rabattkod */
+.promo{margin:18px 0 16px}
+.promo-open{font-size:15px}
+.promo-in{display:flex;gap:10px}
+.promo-in input{flex:1;text-transform:uppercase;letter-spacing:.04em}
+.promo-in input::placeholder{text-transform:none;letter-spacing:0}
+.promo-in .btn{min-height:52px;flex:none}
+.promo-on{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:#E3F1E8;color:#1F6F43;font-size:15px}
+.promo-on b{font-family:var(--mono);font-weight:500;letter-spacing:.04em;margin-right:8px;color:#174f31}
+.promo-on .linkish{color:#1F6F43}
 /* Recensioner */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .reviews{padding-block:clamp(80px,9vw,130px)}
@@ -1034,6 +1044,15 @@ a.cc-img:hover img{transform:scale(1.03)}
           <section class="co-sec" aria-labelledby="s3">
             <h2 id="s3"><span>3</span>Betalning</h2>
             <label class="opt" for="c-card"><input type="radio" id="c-card" name="pay" value="card" checked><span class="o-body"><b>Kort</b><small>Du skickas vidare till Stripes säkra betalsida. Vi ser aldrig dina kortuppgifter.</small><span class="cards" aria-label="Kort som tas emot"><span>VISA</span><span>MASTERCARD</span></span></span></label>
+            <div class="promo" id="promo">
+              <button class="linkish promo-open" type="button" id="promo-open" aria-expanded="false" aria-controls="promo-row">Har du en rabattkod?</button>
+              <div class="f" id="promo-row" hidden>
+                <label for="c-promo">Rabattkod</label>
+                <div class="promo-in"><input id="c-promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Skriv koden här"><button class="btn btn-dark btn-sm" type="button" id="promo-apply">Använd</button></div>
+                <p class="err" id="promo-e" role="alert"></p>
+              </div>
+              <div class="promo-on" id="promo-on" hidden><span><b id="promo-code"></b>Fri frakt</span><button class="linkish" type="button" id="promo-rm">Ta bort</button></div>
+            </div>
             <label class="terms" id="terms-wrap" for="c-terms"><input type="checkbox" id="c-terms" name="terms" required><span>Jag har läst och godkänner <button class="linkish" type="button" id="open-terms">köpvillkoren</button>.</span></label>
             <div class="pay-box">
               <p class="err-sum" id="err-sum" role="alert"></p>
@@ -1169,7 +1188,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   if(typeof cart.qty!=='number'||cart.qty<0)cart={qty:0};
   function saveCart(){store.set('decipher_cart',cart);renderAll()}
   function setQty(q){cart.qty=Math.max(0,Math.min(CONFIG.maxQty,q));saveCart()}
-  function totals(){var sub=cart.qty*CONFIG.product.price;var ship=cart.qty?CONFIG.shipping:0;return{sub:sub,ship:ship,total:sub+ship}}
+  function totals(){var sub=cart.qty*CONFIG.product.price;var ship=cart.qty&&!cart.code?CONFIG.shipping:0;return{sub:sub,ship:ship,total:sub+ship,code:cart.code||''}}
 
   function qtyCtrl(val,cls,label){
     return '<div class="qty sm '+(cls||'')+'" role="group" aria-label="'+label+'">'+
@@ -1186,7 +1205,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   }
   function sumRows(t){
     return '<div><dt class="muted">Delsumma</dt><dd>'+fmt(t.sub)+'</dd></div>'+
-      '<div><dt class="muted">Frakt, PostNord</dt><dd>'+(t.ship?fmt(t.ship):'Ingår')+'</dd></div>'+
+      '<div><dt class="muted">Frakt, PostNord'+(t.code?' · rabattkod':'')+'</dt><dd>'+(t.ship?fmt(t.ship):t.code?'Gratis':'Ingår')+'</dd></div>'+
       '<div class="total"><dt>Totalt</dt><dd>'+fmt(t.total)+'</dd></div>';
   }
 
@@ -1195,7 +1214,8 @@ a.cc-img:hover img{transform:scale(1.03)}
     c.hidden=!cart.qty;c.textContent=cart.qty;
     $('cart-open').setAttribute('aria-label','Varukorg, '+cart.qty+(cart.qty===1?' vara':' varor'));
     document.querySelectorAll('[data-price="unit"]').forEach(function(e){e.textContent=fmt(CONFIG.product.price)});
-    document.querySelectorAll('[data-price="ship"]').forEach(function(e){e.textContent=CONFIG.shipping?fmt(CONFIG.shipping):'Ingår'});
+    document.querySelectorAll('[data-price="ship"]').forEach(function(e){e.textContent=cart.code?'Gratis':CONFIG.shipping?fmt(CONFIG.shipping):'Ingår'});
+    $('promo-open').hidden=!!cart.code;$('promo-on').hidden=!cart.code;$('promo-code').textContent=cart.code||'';if(cart.code)$('promo-row').hidden=true;
     document.querySelectorAll('[data-price="total"]').forEach(function(e){e.textContent=fmt(t.total)});
     // låda
     if(cart.qty){
@@ -1294,6 +1314,25 @@ a.cc-img:hover img{transform:scale(1.03)}
   });
   $('open-terms').addEventListener('click',function(){openDlg($('terms-dlg'))});
 
+  /* ===== Rabattkod ===== */
+  $('promo-open').addEventListener('click',function(){var r=$('promo-row');r.hidden=!r.hidden;this.setAttribute('aria-expanded',String(!r.hidden));if(!r.hidden)$('c-promo').focus()});
+  function applyPromo(){
+    var v=$('c-promo').value.trim(),e=$('promo-e'),b=$('promo-apply');
+    if(!v){e.textContent='Skriv in en rabattkod.';return}
+    b.disabled=true;b.textContent='Kollar …';e.textContent='';
+    fetch(CONFIG.apiUrl+'/api/discount',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:v})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(x){
+        if(!x.ok||!x.d.code){e.textContent=x.d.error||'Rabattkoden gäller inte.';return}
+        cart.code=x.d.code;$('c-promo').value='';saveCart();
+      })
+      .catch(function(){e.textContent='Det gick inte att kolla koden. Kontrollera uppkopplingen och försök igen.'})
+      .then(function(){b.disabled=false;b.textContent='Använd'});
+  }
+  $('promo-apply').addEventListener('click',applyPromo);
+  $('c-promo').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();applyPromo()}});
+  $('promo-rm').addEventListener('click',function(){cart.code='';saveCart();$('promo-open').focus()});
+
   /* ===== Recensioner ===== */
   var STAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.8.68-4.29 3.97 1.14 5.73L10 14.38l-5.12 2.9 1.14-5.73L1.73 7.58l5.8-.68z"/></svg>';
   function starRow(n){var h='';for(var i=1;i<=5;i++)h+=i<=Math.round(n)?STAR:STAR.replace('<svg','<svg class="off"');return '<span class="stars" role="img" aria-label="'+String(n).replace('.',',')+' av 5 stjärnor">'+h+'</span>'}
@@ -1389,7 +1428,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     var t=totals(),f=form.elements;
     pending={
       id:newOrderId(),created:new Date().toISOString(),qty:cart.qty,
-      unit:CONFIG.product.price,sub:t.sub,ship:t.ship,total:t.total,
+      unit:CONFIG.product.price,sub:t.sub,ship:t.ship,total:t.total,code:t.code,
       email:f.email.value.trim(),phone:f.phone.value.trim(),
       first:f.first.value.trim(),last:f.last.value.trim(),addr:f.addr.value.trim(),co:f.co.value.trim(),
       zip:f.zip.value.trim(),city:f.city.value.trim(),test:!CONFIG.stripeCheckout
@@ -1401,7 +1440,10 @@ a.cc-img:hover img{transform:scale(1.03)}
         pending.id=no;store.set('decipher_pending_order',pending);
         b.innerHTML='<span class="spinner" aria-hidden="true"></span> Skickar dig till Stripe';
         return startCheckout(no);
-      }).then(function(url){location.href=url},function(){unbusy(b);$('err-sum').textContent='Betalningen kunde inte startas. Kontrollera uppkopplingen och försök igen.'});
+      }).then(function(url){location.href=url},function(err){
+        unbusy(b);
+        if(err&&err.code==='rabattkod'){cart.code='';saveCart();$('err-sum').textContent='Rabattkoden gäller inte längre, så frakten är tillagd igen. Tryck på Betala för att fortsätta.';return}
+        $('err-sum').textContent='Betalningen kunde inte startas. Kontrollera uppkopplingen och försök igen.'});
     }else{
       openDlg($('test-dlg'));
     }
@@ -1414,8 +1456,8 @@ a.cc-img:hover img{transform:scale(1.03)}
     return fetch(CONFIG.apiUrl+'/api/orders',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({qty:o.qty,email:o.email,phone:o.phone,first_name:o.first,last_name:o.last,address:o.addr,address2:o.co||'',zip:o.zip,city:o.city,test:isTest})
-    }).then(function(r){return r.json().then(function(d){if(!r.ok||typeof d.order_no!=='string')throw new Error(d.error||'save failed');return d.order_no})});
+      body:JSON.stringify({qty:o.qty,email:o.email,phone:o.phone,first_name:o.first,last_name:o.last,address:o.addr,address2:o.co||'',zip:o.zip,city:o.city,test:isTest,discount_code:o.code||''})
+    }).then(function(r){return r.json().then(function(d){if(!r.ok||typeof d.order_no!=='string'){var er=new Error(d.error||'save failed');er.code=d.code;throw er}return d.order_no})});
   }
 
   // Skapar Stripes betalsida på servern utifrån den sparade beställningen och returnerar adressen dit.
@@ -1432,7 +1474,7 @@ a.cc-img:hover img{transform:scale(1.03)}
       pending.id=no;
       store.set('decipher_last_order',pending);
       try{localStorage.removeItem('decipher_pending_order')}catch(e){}
-      cart.qty=0;saveCart();unbusy(b);
+      cart.qty=0;cart.code="";saveCart();unbusy(b);
       location.hash='tack';
     },function(){unbusy(b);$('err-sum').textContent='Beställningen kunde inte sparas. Kontrollera uppkopplingen och försök igen.'});
   });
@@ -1442,7 +1484,7 @@ a.cc-img:hover img{transform:scale(1.03)}
   function renderDone(){
     var o=store.get('decipher_last_order',null);
     // Efter riktig Stripe-betalning: flytta väntande order till klar
-    if(!o){var p=store.get('decipher_pending_order',null);if(p&&!p.test){o=p;store.set('decipher_last_order',p);try{localStorage.removeItem('decipher_pending_order')}catch(e){};cart.qty=0;saveCart()}}
+    if(!o){var p=store.get('decipher_pending_order',null);if(p&&!p.test){o=p;store.set('decipher_last_order',p);try{localStorage.removeItem('decipher_pending_order')}catch(e){};cart.qty=0;cart.code="";saveCart()}}
     if(!o){
       $('done-h').textContent='Ingen order att visa';
       $('done-lead').textContent='Vi hittar ingen genomförd beställning i den här webbläsaren.';
@@ -1455,7 +1497,7 @@ a.cc-img:hover img{transform:scale(1.03)}
     $('done-pay').textContent=o.test?'Testorder. Ingen betalning har dragits.':'Betalningen är genomförd via Stripe.';
     $('done-test').innerHTML=o.test?'<p class="testbar" style="margin-top:20px"><span><b>Testläge.</b> Stripe är inte kopplat ännu, så den här ordern är bara en förhandsvisning.</span></p>':'';
     $('done-items').innerHTML=lineItem(o.qty,false);
-    $('done-sum').innerHTML=sumRows({sub:o.sub,ship:o.ship,total:o.total});
+    $('done-sum').innerHTML=sumRows({sub:o.sub,ship:o.ship,total:o.total,code:o.code||''});
     $('done-addr').innerHTML='<small>Levereras till</small><span>'+esc(o.first+' '+o.last)+'</span>'+(o.co?'<span>'+esc(o.co)+'</span>':'')+'<span>'+esc(o.addr)+'</span><span>'+esc(o.zip+' '+o.city)+'</span><span class="muted" style="margin-top:6px">'+esc(o.phone)+'</span>';
   }
 
