@@ -43,20 +43,99 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;min-wi
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font-weight:600;background:var(--white);border-bottom:2px solid var(--black)}
 td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
+
+.pick{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px 20px;margin:20px 0}
+.pick-q{font-size:22px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.suspects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+@media (min-width:600px){.suspects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sus{display:flex;align-items:center;gap:12px;text-align:left;font:600 16px/1.25 var(--sans);background:var(--paper);color:var(--black);border:1.5px solid var(--black);border-radius:8px;padding:12px;min-height:64px;cursor:pointer;width:100%}
+@media (hover:hover){.sus:hover{border-color:var(--red-dark);background:#fff}}
+.sus:focus-visible,.linkbtn:focus-visible,.verdict:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ini{flex:none;width:40px;height:40px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;font:500 13px/1 var(--mono);letter-spacing:.04em}
+.who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nm{overflow-wrap:anywhere}
+@media (max-width:420px){.sus{gap:9px;padding:10px;font-size:15px}.ini{width:34px;height:34px;font-size:12px}}
+.st{font:400 12px/1.2 var(--mono);color:var(--grey);letter-spacing:.04em}
+.sus.out{background:transparent;border-color:var(--line);color:var(--grey)}
+.sus.out .nm{text-decoration:line-through}
+.sus.out .ini{background:var(--grey)}
+.sus[aria-pressed="true"]{border-color:var(--black);border-width:2px}
+.verdict{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 6px;margin:14px 0 4px}
+.verdict .no{font-size:20px;line-height:1.3;font-weight:700;color:var(--red-dark);margin:0 0 4px}
+.vl{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:16px 0 4px}
+.again{font-weight:600;margin-top:16px}
+.linkbtn{background:none;border:0;padding:10px 0;min-height:44px;font:500 15px var(--sans);color:var(--grey);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--black)}
 </style>
 </head>
 <body>
 <main class="wrap">
 <p class="kicker">Valborgsmordet · Decipher UF</p>
 <h1>Facit</h1>
-<div class="gate" id="gate">
-<p>Här står vem som mördade Emil Lund och hur man kan veta det. Öppna facit först när ni har bestämt er.</p>
-<button class="btn" id="show" type="button">Visa facit</button>
+<div class="pick" id="gate">
+<p class="pick-q">Vem mördade Emil Lund?</p>
+<p>Tryck på den ni tror är mördaren. Gissar ni fel får ni veta varför, och kan gissa igen.</p>
+<div class="suspects" role="group" aria-label="Misstänkta">
+<button class="sus" type="button" data-s="aida" aria-pressed="false"><span class="ini" aria-hidden="true">AR</span><span class="who"><span class="nm">Aida Rosén</span><span class="st"></span></span></button>
+<button class="sus" type="button" data-s="linnea" aria-pressed="false"><span class="ini" aria-hidden="true">LS</span><span class="who"><span class="nm">Linnea Stramberg</span><span class="st"></span></span></button>
+<button class="sus" type="button" data-s="linus" aria-pressed="false"><span class="ini" aria-hidden="true">LA</span><span class="who"><span class="nm">Linus Apelgård</span><span class="st"></span></span></button>
+<button class="sus" type="button" data-s="mateo" aria-pressed="false"><span class="ini" aria-hidden="true">MG</span><span class="who"><span class="nm">Matéo García</span><span class="st"></span></span></button>
+<button class="sus" type="button" data-s="susan" aria-pressed="false"><span class="ini" aria-hidden="true">SC</span><span class="who"><span class="nm">Susan Collins</span><span class="st"></span></span></button>
+<button class="sus" type="button" data-s="vincent" aria-pressed="false"><span class="ini" aria-hidden="true">VR</span><span class="who"><span class="nm">Vincent Ramqvist</span><span class="st"></span></span></button>
+</div>
+<div id="verdicts" aria-live="polite">
+<div class="verdict" id="v-aida" tabindex="-1" hidden>
+<p class="no">Nej, Aida är inte mördaren.</p>
+<p class="vl">Men hon har ett motiv</p>
+<p>Hon var kär i Emil, men han kände inte likadant. På middagen berättade hon om sina känslor, och 22.34 skriver hon: ”Glöm vad jag sa på middagen. Jag var full.”</p>
+<p class="vl">Det som gör henne misstänkt</p>
+<p>Hon gick ut runt kvart i ett med både sin och Emils jacka.</p>
+<p class="vl">Därför är det inte hon</p>
+<p>Hon var kvar inne på nationen till kvart i ett, efter att Emils steg tagit slut. Hon ringde honom 00.36 och skrev 00.41 och 01.02 utan att få svar.</p>
+<p class="again">Gissa igen.</p>
+</div>
+<div class="verdict" id="v-linnea" tabindex="-1" hidden>
+<p class="no">Nej, Linnea är inte mördaren.</p>
+<p class="vl">Men hon har ett motiv</p>
+<p>Det var viktigt för henne att hålla ihop gänget, och hon visste att Emil träffade Matéos flickvän. 00.19 skriver hon till Emil: ”Förlåt att jag blev så arg. Men tänk på Matéo. Tänk på gänget.”</p>
+<p class="vl">Det som gör henne misstänkt</p>
+<p>Hon säger i förhöret att hon inte såg Emil när hon var ute, men Linus såg dem prata på trappan. Hon minns inte var hon var när Susan ringde, och Aida hittade henne inte inne. I mars tipsade Emil henne om köksdörren på nationens baksida, där man kan gå in och ut utan att stå i kö.</p>
+<p class="vl">Därför är det inte hon</p>
+<p>Köksdörren är ett villospår. Inget i materialet visar att någon använde den på valborg, och inget knyter Linnea till bryggan. Hon skriver 00.25 att hon är tillbaka inne.</p>
+<p class="again">Gissa igen.</p>
+</div>
+<div class="verdict" id="v-linus" tabindex="-1" hidden>
+<p class="no">Nej, Linus är inte mördaren.</p>
+<p class="vl">Men han har ett motiv</p>
+<p>Han har kort stubin, är dömd för misshandel i Gävle 2019 och blev utslängd från nationen efter ett bråk. I mars bråkade han och Emil om ett grupparbete.</p>
+<p class="vl">Därför är det inte han</p>
+<p>Han satt på trappan utanför nationen till ungefär tio i ett. Vakten kollade på honom flera gånger, och både Linnea och Aida såg honom där.</p>
+<p class="again">Gissa igen.</p>
+</div>
+<div class="verdict" id="v-mateo" tabindex="-1" hidden>
+<p class="no">Nej, Matéo är inte mördaren.</p>
+<p class="vl">Men han har ett motiv</p>
+<p>På valborgsdagen fick han veta att Emil träffade hans flickvän Vendela. Han såg dem vid Slottsbacken och skrev 16.07: ”Jag såg er. Av alla människor, Emil.” Emil ringde honom 16.10, men han svarade inte.</p>
+<p class="vl">Det som gör honom misstänkt</p>
+<p>Han lämnade nationen 00.14, strax efter Emil och Vendela, och var arg (tips 5). I förhöret säger han ingenting om Vendela och påstår att han gick hem ensam.</p>
+<p class="vl">Hans alibi</p>
+<p>Runt 00.35 bråkade han och Vendela utanför hans lägenhet nära Luthagsesplanaden (tips 3). Det ligger ungefär en kilometer från Järnbron, så han kan inte ha varit på bryggan när Emils steg tar slut mellan 00.35 och 00.40.</p>
+<p class="again">Gissa igen.</p>
+</div>
+<div class="verdict" id="v-susan" tabindex="-1" hidden>
+<p class="no">Nej, Susan är inte mördaren.</p>
+<p>Hon har inget motiv.</p>
+<p class="vl">Hennes alibi</p>
+<p>Strax innan halv ett gick hon upp i trapphuset inne på nationen och videoringde sin familj i Melbourne i mer än tjugo minuter. En vakt bad henne vara tystare.</p>
+<p class="again">Gissa igen.</p>
+</div>
+</div>
+<button class="linkbtn" id="giveup" type="button">Vi ger upp, visa lösningen</button>
 </div>
 <div id="facit" hidden>
 
 <div class="killer">
-<p class="kicker">Mördaren är</p>
+<p class="kicker" id="kk">Mördaren är</p>
 <h2>Vincent Ramqvist</h2>
 <p>Vincent knuffade Emil på bryggan vid Järnbron strax efter halv ett natten till den 1 maj 2022. Emil föll bakåt och slog bakhuvudet i bryggans kantbalk.</p>
 </div>
@@ -245,7 +324,23 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <footer>Spelmaterial från Decipher UF. Alla namn, personer och händelser är fiktiva.</footer>
 </main>
 <script>
-document.getElementById("show").addEventListener("click",function(){document.getElementById("gate").hidden=true;var f=document.getElementById("facit");f.hidden=false;f.querySelector("h2,.killer").scrollIntoView({block:"start"});});
+(function(){
+var gate=document.getElementById("gate"),facit=document.getElementById("facit"),kk=document.getElementById("kk");
+var btns=document.querySelectorAll(".sus"),verdicts=document.querySelectorAll(".verdict");
+function reveal(t){kk.textContent=t;gate.hidden=true;facit.hidden=false;facit.querySelector(".killer").scrollIntoView({block:"start"});}
+btns.forEach(function(b){b.addEventListener("click",function(){
+  var s=b.getAttribute("data-s");
+  if(s==="vincent"){reveal("Rätt gissat! Mördaren är");return;}
+  verdicts.forEach(function(v){v.hidden=true;});
+  btns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+  b.setAttribute("aria-pressed","true");b.classList.add("out");
+  b.querySelector(".st").textContent="Inte mördaren";
+  var v=document.getElementById("v-"+s);v.hidden=false;
+  try{v.focus({preventScroll:true});}catch(e){v.focus();}
+  v.scrollIntoView({block:"nearest"});
+});});
+document.getElementById("giveup").addEventListener("click",function(){reveal("Mördaren är");});
+})();
 </script>
 </body>
 </html>
