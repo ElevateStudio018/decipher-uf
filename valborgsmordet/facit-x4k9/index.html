@@ -127,7 +127,6 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p class="again">Gissa igen.</p>
 </div>
 </div>
-<button class="linkbtn" id="giveup" type="button">Vi ger upp, visa lösningen</button>
 </div>
 <div id="facit" hidden>
 
@@ -308,7 +307,6 @@ btns.forEach(function(b){b.addEventListener("click",function(){
   try{v.focus({preventScroll:true});}catch(e){v.focus();}
   requestAnimationFrame(function(){v.scrollIntoView({block:"start"});});
 });});
-document.getElementById("giveup").addEventListener("click",function(){reveal("Mördaren är");});
 })();
 </script>
 </body>
