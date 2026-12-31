@@ -60,7 +60,7 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 .sus.out .nm{text-decoration:line-through}
 .sus.out .ini{background:var(--grey)}
 .sus[aria-pressed="true"]{border-color:var(--black);border-width:2px}
-.verdict{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 6px;margin:14px 0 4px}
+.verdict{scroll-margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 6px;margin:14px 0 4px}
 .verdict .no{font-size:20px;line-height:1.3;font-weight:700;color:var(--red-dark);margin:0 0 4px}
 .vl{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:16px 0 4px}
 .again{font-weight:600;margin-top:16px}
@@ -86,46 +86,43 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <div id="verdicts" aria-live="polite">
 <div class="verdict" id="v-aida" tabindex="-1" hidden>
 <p class="no">Nej, Aida är inte mördaren.</p>
-<p class="vl">Men hon har ett motiv</p>
-<p>Hon var kär i Emil, men han kände inte likadant. På middagen berättade hon om sina känslor, och 22.34 skriver hon: ”Glöm vad jag sa på middagen. Jag var full.”</p>
-<p class="vl">Det som gör henne misstänkt</p>
-<p>Hon gick ut runt kvart i ett med både sin och Emils jacka.</p>
-<p class="vl">Därför är det inte hon</p>
-<p>Hon var kvar inne på nationen till kvart i ett, efter att Emils steg tagit slut. Hon ringde honom 00.36 och skrev 00.41 och 01.02 utan att få svar.</p>
+<p class="vl">Motiv och misstankar</p>
+<p>Aida var kär i Emil, men han kände inte likadant. På middagen berättade hon om sina känslor, och 22.34 skrev hon: ”Glöm vad jag sa på middagen. Jag var full.” Hon gick dessutom ut runt kvart i ett med både sin och Emils jacka.</p>
+<p class="vl">Alibi</p>
+<p>Enligt inpasseringsloggen var Aida kvar inne på nationen till 00.44. Då hade Emils steg redan tagit slut. Hon ringde honom 00.36 och skrev 00.41 och 01.02 utan att få svar.</p>
 <p class="again">Gissa igen.</p>
 </div>
 <div class="verdict" id="v-linnea" tabindex="-1" hidden>
 <p class="no">Nej, Linnea är inte mördaren.</p>
-<p class="vl">Men hon har ett motiv</p>
-<p>Det var viktigt för henne att hålla ihop gänget, och hon visste att Emil träffade Matéos flickvän. 00.19 skriver hon till Emil: ”Förlåt att jag blev så arg. Men tänk på Matéo. Tänk på gänget.”</p>
-<p class="vl">Det som gör henne misstänkt</p>
-<p>Hon säger i förhöret att hon inte såg Emil när hon var ute, men Linus såg dem prata på trappan. Hon minns inte var hon var när Susan ringde, och Aida hittade henne inte inne. I mars tipsade Emil henne om köksdörren på nationens baksida, där man kan gå in och ut utan att stå i kö.</p>
-<p class="vl">Därför är det inte hon</p>
-<p>Köksdörren är ett villospår. Inget i materialet visar att någon använde den på valborg, och inget knyter Linnea till bryggan. Hon skriver 00.25 att hon är tillbaka inne.</p>
+<p class="vl">Motiv och misstankar</p>
+<p>Det var viktigt för Linnea att hålla ihop gänget, och hon blev arg på Emil när hon fick veta att han träffade Matéos flickvän. 00.19 skrev hon till honom: ”Förlåt att jag blev så arg. Men tänk på Matéo. Tänk på gänget.”</p>
+<p>Dessutom ljuger hon i förhöret. Hon säger att hon inte såg Emil när hon var ute, men Linus såg dem prata på trappan. Hon minns inte heller var hon var när Susan letade efter henne, och Aida hittade henne inte inne. I mars tipsade Emil henne om köksdörren på nationens baksida, där man kan gå in och ut utan att synas i inpasseringsloggen.</p>
+<p class="vl">Alibi</p>
+<p>Linnea har inget säkert alibi. Hon kom tillbaka in 00.24 och skrev 00.25 att hon var inne igen, men genom köksdörren hade hon kunnat gå ut utan att synas i loggen. Inget i materialet visar dock att någon använde dörren på valborg, och inget knyter henne till bryggan. Bara Vincent kunde veta att Emil slog i huvudet.</p>
 <p class="again">Gissa igen.</p>
 </div>
 <div class="verdict" id="v-linus" tabindex="-1" hidden>
 <p class="no">Nej, Linus är inte mördaren.</p>
-<p class="vl">Men han har ett motiv</p>
-<p>Han har kort stubin, är dömd för misshandel i Gävle 2019 och blev utslängd från nationen efter ett bråk. I mars bråkade han och Emil om ett grupparbete.</p>
-<p class="vl">Därför är det inte han</p>
-<p>Han satt på trappan utanför nationen till ungefär tio i ett. Vakten kollade på honom flera gånger, och både Linnea och Aida såg honom där.</p>
+<p class="vl">Motiv och misstankar</p>
+<p>Linus har kort stubin och är dömd för misshandel i Gävle 2019. På valborg blev han utslängd från nationen efter ett bråk vid baren, och i mars bråkade han och Emil om ett grupparbete.</p>
+<p class="vl">Alibi</p>
+<p>Linus satt på trappan utanför nationen till ungefär tio i ett. Vakten kollade till honom flera gånger, och både Linnea och Aida såg honom där.</p>
 <p class="again">Gissa igen.</p>
 </div>
 <div class="verdict" id="v-mateo" tabindex="-1" hidden>
 <p class="no">Nej, Matéo är inte mördaren.</p>
-<p class="vl">Men han har ett motiv</p>
-<p>På valborgsdagen fick han veta att Emil träffade hans flickvän Vendela. Han såg dem vid Slottsbacken och skrev 16.07: ”Jag såg er. Av alla människor, Emil.” Emil ringde honom 16.10, men han svarade inte.</p>
-<p class="vl">Det som gör honom misstänkt</p>
+<p class="vl">Motiv och misstankar</p>
+<p>På valborgsdagen fick Matéo veta att Emil träffade hans flickvän Vendela. Han såg dem vid Slottsbacken och skrev 16.07: ”Jag såg er. Av alla människor, Emil.”</p>
 <p>Han lämnade nationen 00.14, strax efter Emil och Vendela, och var arg (tips 5). I förhöret säger han ingenting om Vendela och påstår att han gick hem ensam.</p>
-<p class="vl">Hans alibi</p>
-<p>Runt 00.35 bråkade han och Vendela utanför hans lägenhet nära Luthagsesplanaden (tips 3). Det ligger ungefär en kilometer från Järnbron, så han kan inte ha varit på bryggan när Emils steg tar slut mellan 00.35 och 00.40.</p>
+<p class="vl">Alibi</p>
+<p>Runt 00.35 bråkade Matéo och Vendela utanför hans lägenhet nära Luthagsesplanaden (tips 3). Det ligger ungefär en kilometer från Järnbron, så han kan inte ha varit på bryggan när Emils steg tog slut mellan 00.35 och 00.40.</p>
 <p class="again">Gissa igen.</p>
 </div>
 <div class="verdict" id="v-susan" tabindex="-1" hidden>
 <p class="no">Nej, Susan är inte mördaren.</p>
-<p>Hon har inget motiv.</p>
-<p class="vl">Hennes alibi</p>
+<p class="vl">Motiv och misstankar</p>
+<p>Susan har inget motiv, och inget i materialet gör henne misstänkt.</p>
+<p class="vl">Alibi</p>
 <p>Strax innan halv ett gick hon upp i trapphuset inne på nationen och videoringde sin familj i Melbourne i mer än tjugo minuter. En vakt bad henne vara tystare.</p>
 <p class="again">Gissa igen.</p>
 </div>
@@ -297,7 +294,8 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 (function(){
 var gate=document.getElementById("gate"),facit=document.getElementById("facit"),kk=document.getElementById("kk");
 var btns=document.querySelectorAll(".sus"),verdicts=document.querySelectorAll(".verdict");
-function reveal(t){kk.textContent=t;gate.hidden=true;facit.hidden=false;facit.querySelector(".killer").scrollIntoView({block:"start"});}
+function toTop(){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0);});}
+function reveal(t){kk.textContent=t;gate.hidden=true;facit.hidden=false;toTop();}
 btns.forEach(function(b){b.addEventListener("click",function(){
   var s=b.getAttribute("data-s");
   if(s==="vincent"){reveal("Rätt gissat! Mördaren är");return;}
@@ -307,7 +305,7 @@ btns.forEach(function(b){b.addEventListener("click",function(){
   b.querySelector(".st").textContent="Inte mördaren";
   var v=document.getElementById("v-"+s);v.hidden=false;
   try{v.focus({preventScroll:true});}catch(e){v.focus();}
-  v.scrollIntoView({block:"nearest"});
+  requestAnimationFrame(function(){v.scrollIntoView({block:"start"});});
 });});
 document.getElementById("giveup").addEventListener("click",function(){reveal("Mördaren är");});
 })();
