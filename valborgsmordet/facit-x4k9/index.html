@@ -66,6 +66,23 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 .again{font-weight:600;margin-top:16px}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;font:500 15px var(--sans);color:var(--grey);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .linkbtn:hover{color:var(--black)}
+
+@media (max-width:600px){
+.tw{overflow:visible}
+.tw table{min-width:0;font-size:15px}
+.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+.tw thead{display:none}
+.tw tr{padding:12px 0;border-bottom:1px solid var(--line)}
+.tw td{border:0;padding:0}
+.tw td:first-child{white-space:normal;font-family:var(--sans);font-size:15px;font-weight:600;margin-bottom:2px}
+.tl td:first-child{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--red-dark)}
+.tl td:nth-child(3){font-size:13px;color:var(--grey);margin-top:4px}
+.tl td:nth-child(3)::before{content:"Syns i: "}
+}
+.backbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:10px 0;margin:0 0 10px;min-height:44px;font:600 15px var(--sans);color:var(--black);cursor:pointer}
+.backbtn:hover{color:var(--red-dark)}
+.backbtn:focus-visible,.againbtn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.againbtn{display:inline-block;font:600 15px/1 var(--sans);background:var(--black);color:var(--white);border:0;border-radius:6px;padding:12px 16px;min-height:44px;margin:14px 0 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -90,7 +107,7 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p>Aida var kär i Emil, men han kände inte likadant. På middagen berättade hon om sina känslor, och 22.34 skrev hon: ”Glöm vad jag sa på middagen. Jag var full.” Hon gick dessutom ut runt kvart i ett med både sin och Emils jacka.</p>
 <p class="vl">Alibi</p>
 <p>Enligt inpasseringsloggen var Aida kvar inne på nationen till 00.44. Då hade Emils steg redan tagit slut. Hon ringde honom 00.36 och skrev 00.41 och 01.02 utan att få svar.</p>
-<p class="again">Gissa igen.</p>
+<button class="againbtn" type="button">Gissa igen</button>
 </div>
 <div class="verdict" id="v-linnea" tabindex="-1" hidden>
 <p class="no">Nej, Linnea är inte mördaren.</p>
@@ -99,7 +116,7 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p>Dessutom ljuger hon i förhöret. Hon säger att hon inte såg Emil när hon var ute, men Linus såg dem prata på trappan. Hon minns inte heller var hon var när Susan letade efter henne, och Aida hittade henne inte inne. I mars tipsade Emil henne om köksdörren på nationens baksida, där man kan gå in och ut utan att synas i inpasseringsloggen.</p>
 <p class="vl">Alibi</p>
 <p>Linnea har inget säkert alibi. Men inget knyter henne till brottsplatsen, och det finns inga bevis för att hon skulle ha gjort det.</p>
-<p class="again">Gissa igen.</p>
+<button class="againbtn" type="button">Gissa igen</button>
 </div>
 <div class="verdict" id="v-linus" tabindex="-1" hidden>
 <p class="no">Nej, Linus är inte mördaren.</p>
@@ -107,7 +124,7 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p>Linus har kort stubin och är dömd för misshandel i Gävle 2019. På valborg blev han utslängd från nationen efter ett bråk vid baren, och i mars bråkade han och Emil om ett grupparbete.</p>
 <p class="vl">Alibi</p>
 <p>Linus satt på trappan utanför nationen till ungefär tio i ett. Vakten kollade till honom flera gånger, och både Linnea och Aida såg honom där.</p>
-<p class="again">Gissa igen.</p>
+<button class="againbtn" type="button">Gissa igen</button>
 </div>
 <div class="verdict" id="v-mateo" tabindex="-1" hidden>
 <p class="no">Nej, Matéo är inte mördaren.</p>
@@ -116,7 +133,7 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p>Han lämnade nationen 00.14, strax efter Emil och Vendela, och var arg.</p>
 <p class="vl">Alibi</p>
 <p>Runt 00.35 bråkade Matéo och Vendela utanför hans lägenhet nära Luthagsesplanaden (tips 3). Det ligger ungefär en kilometer från Järnbron, så han kan inte ha varit på bryggan när Emils steg tog slut mellan 00.35 och 00.40.</p>
-<p class="again">Gissa igen.</p>
+<button class="againbtn" type="button">Gissa igen</button>
 </div>
 <div class="verdict" id="v-susan" tabindex="-1" hidden>
 <p class="no">Nej, Susan är inte mördaren.</p>
@@ -124,11 +141,12 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p>Susan har inget motiv, och inget i materialet gör henne misstänkt.</p>
 <p class="vl">Alibi</p>
 <p>Strax innan halv ett gick hon upp i trapphuset inne på nationen och videoringde sin familj i Melbourne i mer än tjugo minuter. En vakt bad henne vara tystare.</p>
-<p class="again">Gissa igen.</p>
+<button class="againbtn" type="button">Gissa igen</button>
 </div>
 </div>
 </div>
 <div id="facit" hidden>
+<button class="backbtn" id="back" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Tillbaka till de misstänkta</button>
 
 <div class="killer">
 <p class="kicker" id="kk">Mördaren är</p>
@@ -154,41 +172,23 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 <p>Klockan 00.26 ringde Emil till Vincent, troligen för att säga att han inte tänkte vänta längre. Vincent kom till bryggan runt halv ett. De grälade, Vincent knuffade Emil, och Emil föll bakåt mot kantbalken. Emils steg tar slut mellan 00.35 och 00.40.</p>
 <p>Vincent lämnade honom där, gick till Linus lägenhet i Svartbäcken och skrev 00.52 i Gänget att han sov hos Linus och mådde illa. Klockan 01.10 sms:ade han Emil ”Kom du hem ordentligt?”, som om ingenting hade hänt.</p>
 <h2>Tidslinje</h2>
-<p>Tidslinjen visar valborgskvällen och natten till den 1 maj, i ordning, och var spelarna hittar varje sak. Det som står “Slutsats” syns inte direkt i materialet utan är lösningen.</p>
-<div class="tw"><table>
-<tr><th>Tid</th><th>Vad som händer</th><th>Var det syns</th></tr>
-<tr><td>18.56–22.33</td><td>Middag på Brasserie Fyrisbacken. Aida berättar om sina känslor för Emil.</td><td>Kartor, digitalkameran</td></tr>
-<tr><td>22.34</td><td>Aida: ”Glöm vad jag sa på middagen. Jag var full.”</td><td>Aida-chatten</td></tr>
+<p>Tidslinjen visar det viktigaste från valborgskvällen fram till att Emil dör, och var spelarna hittar varje sak. Det som står “Slutsats” syns inte direkt i materialet utan är lösningen.</p>
+<div class="tw tl"><table>
+<thead><tr><th>Tid</th><th>Vad som händer</th><th>Var det syns</th></tr></thead>
+<tbody>
 <tr><td>23.05</td><td>Gänget kommer in på Jämtlands nation.</td><td>Kartor, Gänget, inpasseringsloggen</td></tr>
 <tr><td>23.21</td><td>Vendela kommer till nationen. Emil: ”Vid baren. Kom.”</td><td>Vendela-chatten</td></tr>
-<tr><td>Runt 23.30</td><td>Emil ger tillbaka kameran till Aida.</td><td>Aidas förhör</td></tr>
-<tr><td>Strax före 24.00</td><td>Linus slängs ut efter ett bråk vid baren.</td><td>Inpasseringsloggen, förhören</td></tr>
-<tr><td>00.03</td><td>Linnea till Emil: ”Sluta undvika mig. Kom ut nu, vi måste snacka.” Hon går ut och sätter sig med Linus på trappan.</td><td>Linnea-chatten, förhören</td></tr>
-<tr><td>00.08</td><td>Emil och Vendela lämnar nationen. Linnea pratar med Emil på trappan, och han säger åt Linus att gå hem och sova.</td><td>Inpasseringsloggen, Kartor, Linus förhör</td></tr>
+<tr><td>00.08</td><td>Emil och Vendela lämnar nationen tillsammans. Linnea pratar med Emil på trappan.</td><td>Inpasseringsloggen, Kartor, Linus förhör</td></tr>
 <tr><td>00.10</td><td>Vincent hämtar jackan stressad, lånar Linus nyckel och går.</td><td>Inpasseringsloggen, Susans och Linus förhör</td></tr>
 <tr><td>00.13–00.15</td><td>Emil och Vendela går förbi Domkyrkan.</td><td>Kartor, tips 1</td></tr>
 <tr><td>00.14</td><td>Matéo lämnar nationen.</td><td>Inpasseringsloggen</td></tr>
-<tr><td>00.19</td><td>Linnea: ”Förlåt att jag blev så arg. Men tänk på Matéo. Tänk på gänget.”</td><td>Linnea-chatten</td></tr>
 <tr><td>00.20</td><td>Emil är vid Järnbron. Matéo går arg mot ån och pratar i telefon.</td><td>Kartor, tips 5</td></tr>
-<tr><td>00.25</td><td>Linnea: ”Är tillbaka inne. Var är du?”</td><td>Linnea-chatten</td></tr>
 <tr><td>00.26</td><td>Emil ringer Vincent, 1 min 12 s.</td><td>Telefon</td></tr>
 <tr><td>00.27</td><td>Vendela har lämnat Emil: ”Säg till om du vill prata. Kram.”</td><td>Vendela-chatten</td></tr>
-<tr><td>Strax före 00.30</td><td>Susan går upp i trapphuset och videoringer sin familj i mer än tjugo minuter.</td><td>Susans förhör</td></tr>
 <tr><td>Runt 00.30</td><td>Vincent kommer till bryggan. De grälar, och Vincent knuffar Emil, som faller bakåt mot kantbalken.</td><td>Slutsats</td></tr>
 <tr><td>Runt 00.35</td><td>Matéo och Vendela bråkar utanför hans lägenhet nära Luthagsesplanaden.</td><td>Tips 3</td></tr>
-<tr><td>00.35–00.40</td><td>Emils steg tar slut.</td><td>Hälsa</td></tr>
-<tr><td>00.36</td><td>Aida ringer Emil och lämnar ett röstmeddelande. 00.41 sms:ar hon.</td><td>Telefon, Aida-chatten</td></tr>
-<tr><td>Runt 00.45</td><td>Aida går ut med båda jackorna. Hon hittade inte Linnea inne.</td><td>Aidas förhör</td></tr>
-<tr><td>Runt 00.50</td><td>Linus lämnar trappan och går hem.</td><td>Linus förhör</td></tr>
-<tr><td>00.52</td><td>Vincent i Gänget: ”Sover hos Linus, mådde illa.”</td><td>Gänget</td></tr>
-<tr><td>00.55</td><td>Aida i Gänget: ”Har någon sett Emil? Jag har hans jacka.”</td><td>Gänget</td></tr>
-<tr><td>00.59</td><td>Ett par hittar Emil på bryggan och ringer 112.</td><td>Förundersökningsprotokollet</td></tr>
-<tr><td>01.02</td><td>Aida: ”Jag har din jacka. Var är du?”</td><td>Aida-chatten</td></tr>
-<tr><td>01.10</td><td>Vincent: ”Kom du hem ordentligt?”</td><td>Vincent-chatten</td></tr>
-<tr><td>01.15</td><td>Linus kommer hem. Vincent ligger på soffan och verkar sova.</td><td>Linus förhör</td></tr>
-<tr><td>01.21–01.46</td><td>Linnea och Matéo försöker nå Emil.</td><td>Gänget, Telefon</td></tr>
-<tr><td>01.30</td><td>Linnea och Susan går ut. Aida sitter på trappan.</td><td>Förhören</td></tr>
-</table></div>
+<tr><td>00.35–00.40</td><td>Emils steg tar slut. Emil dör.</td><td>Hälsa</td></tr>
+</tbody></table></div>
 <h2>Varför Emil ville berätta</h2>
 <p>Emil hade burit på skulden sedan olyckan. En vecka före valborg kom mardrömmarna tillbaka, och på Alfreds födelsedag blev det för mycket. Det syns på flera ställen:</p>
 <ul>
@@ -294,11 +294,13 @@ td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
 (function(){
 var gate=document.getElementById("gate"),facit=document.getElementById("facit"),kk=document.getElementById("kk");
 var btns=document.querySelectorAll(".sus"),verdicts=document.querySelectorAll(".verdict");
+var grid=document.querySelector(".suspects");
 function toTop(){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0);});}
-function reveal(t){kk.textContent=t;gate.hidden=true;facit.hidden=false;toTop();}
+function showFacit(){gate.hidden=true;facit.hidden=false;toTop();}
+function showGate(){facit.hidden=true;gate.hidden=false;toTop();}
 btns.forEach(function(b){b.addEventListener("click",function(){
   var s=b.getAttribute("data-s");
-  if(s==="vincent"){reveal("Rätt gissat! Mördaren är");return;}
+  if(s==="vincent"){kk.textContent="Rätt gissat! Mördaren är";try{history.pushState({facit:1},"");}catch(e){}showFacit();return;}
   verdicts.forEach(function(v){v.hidden=true;});
   btns.forEach(function(x){x.setAttribute("aria-pressed","false");});
   b.setAttribute("aria-pressed","true");b.classList.add("out");
@@ -307,6 +309,15 @@ btns.forEach(function(b){b.addEventListener("click",function(){
   try{v.focus({preventScroll:true});}catch(e){v.focus();}
   requestAnimationFrame(function(){v.scrollIntoView({block:"start"});});
 });});
+document.querySelectorAll(".againbtn").forEach(function(a){a.addEventListener("click",function(){
+  verdicts.forEach(function(v){v.hidden=true;});
+  btns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+  gate.scrollIntoView({block:"start"});
+});});
+document.getElementById("back").addEventListener("click",function(){
+  if(history.state&&history.state.facit){history.back();}else{showGate();}
+});
+window.addEventListener("popstate",function(){if(!facit.hidden){showGate();}});
 })();
 </script>
 </body>
